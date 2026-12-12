@@ -860,6 +860,58 @@
                     <div id="macroForwardCheckBox"
                         class="hidden mt-5 p-4 rounded-xl bg-slate-50 border border-slate-200 space-y-2.5">
                     </div>
+
+                    <!-- Gold-Implied USD/EGP ("Sagha Dollar") Interactive Calculator -->
+                    <div id="macroSaghaCard"
+                        class="mt-5 p-4 sm:p-5 rounded-xl bg-slate-50 border border-amber-200/80 space-y-3.5">
+                        <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2">
+                            <div>
+                                <div class="flex flex-wrap items-center gap-2">
+                                    <h4 class="text-xs sm:text-sm font-bold text-slate-900">Gold-Implied USD/EGP (&ldquo;Sagha Dollar&rdquo;) &amp; Parallel Spread</h4>
+                                    <span id="macroSaghaStatusBadge"
+                                        class="px-2 py-0.5 rounded-full text-[10px] font-bold uppercase tracking-wider bg-emerald-50 text-emerald-700 border border-emerald-200">UNIFIED</span>
+                                </div>
+                                <p class="text-[11px] text-slate-500 font-mono mt-0.5">Formula: Egypt 24K Gold (EGP/g) &divide; (Global Gold USD/oz &divide; 31.1035)</p>
+                            </div>
+                            <button id="macroSaghaResetBtn" type="button"
+                                class="self-start sm:self-auto px-2.5 py-1 rounded-lg text-[11px] font-semibold bg-white text-slate-700 hover:bg-slate-100 border border-slate-200 transition cursor-pointer">
+                                Sync to Selected Point
+                            </button>
+                        </div>
+
+                        <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+                            <div>
+                                <label for="macroSaghaGoldEgpInput" class="block text-[10px] font-bold uppercase tracking-wider text-slate-500 mb-1">Egypt 24K Gold (EGP/g)</label>
+                                <input id="macroSaghaGoldEgpInput" type="number" step="1" min="1"
+                                    class="w-full px-3 py-1.5 rounded-lg text-sm font-mono font-bold bg-white border border-slate-200 text-slate-900 focus:outline-none focus:ring-2 focus:ring-amber-500 tabular-nums" />
+                            </div>
+                            <div>
+                                <label for="macroSaghaGoldUsdInput" class="block text-[10px] font-bold uppercase tracking-wider text-slate-500 mb-1">Global Gold (USD/oz)</label>
+                                <input id="macroSaghaGoldUsdInput" type="number" step="1" min="1"
+                                    class="w-full px-3 py-1.5 rounded-lg text-sm font-mono font-bold bg-white border border-slate-200 text-slate-900 focus:outline-none focus:ring-2 focus:ring-amber-500 tabular-nums" />
+                            </div>
+                            <div>
+                                <label for="macroSaghaOfficialInput" class="block text-[10px] font-bold uppercase tracking-wider text-slate-500 mb-1">Official USD/EGP</label>
+                                <input id="macroSaghaOfficialInput" type="number" step="0.01" min="0.01"
+                                    class="w-full px-3 py-1.5 rounded-lg text-sm font-mono font-bold bg-white border border-slate-200 text-slate-900 focus:outline-none focus:ring-2 focus:ring-amber-500 tabular-nums" />
+                            </div>
+                        </div>
+
+                        <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5 text-xs font-mono">
+                            <div class="p-2.5 rounded-lg bg-white border border-slate-200">
+                                <span class="text-[10px] text-slate-400 block">GOLD-IMPLIED USD/EGP</span>
+                                <strong id="macroSaghaImpliedVal" class="text-base text-amber-700">—</strong>
+                            </div>
+                            <div class="p-2.5 rounded-lg bg-white border border-slate-200">
+                                <span class="text-[10px] text-slate-400 block">IMPLIED FX SPREAD %</span>
+                                <strong id="macroSaghaSpreadVal" class="text-base text-emerald-700">—</strong>
+                            </div>
+                            <div class="p-2.5 rounded-lg bg-white border border-slate-200">
+                                <span class="text-[10px] text-slate-400 block">EGP GAP PER $1</span>
+                                <strong id="macroSaghaDiffVal" class="text-base text-slate-800">—</strong>
+                            </div>
+                        </div>
+                    </div>
                 </div>
             </div>
 
@@ -885,11 +937,10 @@
                                 Leading FX Indicator
                             </span>
                             <h4 class="text-sm sm:text-base font-bold text-slate-900 mt-1">
-                                Banking Sector Net Foreign Assets (NFA $B) vs. USD/EGP
+                                Banking Sector NFAs ($B) vs. Official &amp; Gold-Implied USD/EGP
                             </h4>
                             <p class="text-xs text-slate-500 mt-0.5">
-                                2021–2023 NFA collapse (-$27.2B) signaled forced devaluation; 2024–2026 surplus
-                                (+$19.8B) anchors FX stability.
+                                Dashed amber line shows Gold-Implied USD/EGP (&ldquo;Sagha Dollar&rdquo;) exposing 2016 &amp; 2022–2023 parallel FX spreads.
                             </p>
                         </div>
                         <div class="macro-chart-sub mt-3">
@@ -2976,29 +3027,31 @@
             // =========================================================================
             // EGYPT MACRO HEALTH, LIQUIDITY & PORTFOLIO TERMINAL MODULE
             // =========================================================================
+            const TROY_OZ_GRAMS = 31.1034768;
+
             const MACRO_RAW_ASSET_DATA = [
-                { year: 2005, usdRate: 5.74, usdGain: -5.9, goldPrice: 95, goldGain: 9.0, egxClose: 6324.70, egxPriceGain: 146.29, grossDivYield: 4.1, cbeRate: 8.75, note: 'Corridor launched; CI30 / EGX 30 surged +149.1% net TR while EGP firmed' },
-                { year: 2006, usdRate: 5.71, usdGain: -0.5, goldPrice: 117, goldGain: 22.4, egxClose: 6973.41, egxPriceGain: 10.26, grossDivYield: 4.3, cbeRate: 8.75, note: 'Global gold rally lifted 24K bullion +22.4% ahead of CI30 (+13.3%)' },
-                { year: 2007, usdRate: 5.53, usdGain: -3.2, goldPrice: 148, goldGain: 26.7, egxClose: 10549.74, egxPriceGain: 51.29, grossDivYield: 4.0, cbeRate: 9.00, note: 'Pre-GFC equity bull surge (+54.0% net TR) outpaced gold (+26.7%)' },
-                { year: 2008, usdRate: 5.51, usdGain: -0.4, goldPrice: 155, goldGain: 5.1, egxClose: 4596.49, egxPriceGain: -56.43, grossDivYield: 5.5, cbeRate: 11.50, note: 'GFC equity crash (-52.2% net TR); CBE deposit yield (11.50%) led all assets' },
-                { year: 2009, usdRate: 5.48, usdGain: -0.5, goldPrice: 193, goldGain: 24.2, egxClose: 6208.77, egxPriceGain: 35.08, grossDivYield: 4.8, cbeRate: 8.25, note: 'Post-GFC rebound lifted CI30 Index Fund (+38.6% net TR) and Gold (+24.2%)' },
-                { year: 2010, usdRate: 5.80, usdGain: 5.8, goldPrice: 264, goldGain: 36.8, egxClose: 7142.14, egxPriceGain: 15.03, grossDivYield: 4.5, cbeRate: 8.25, note: 'Gold surged +36.8% as USD/EGP ticked up +5.8%' },
-                { year: 2011, usdRate: 6.03, usdGain: 4.0, goldPrice: 302, goldGain: 14.4, egxClose: 3622.35, egxPriceGain: -49.28, grossDivYield: 5.4, cbeRate: 9.25, note: '2011 Revolution shock; Gold (+14.4%) and CBE cash preserved capital' },
-                { year: 2012, usdRate: 6.36, usdGain: 5.5, goldPrice: 331, goldGain: 9.7, egxClose: 5462.42, egxPriceGain: 50.80, grossDivYield: 4.6, cbeRate: 9.25, note: 'EGX relief rally propelled CI30 Index Fund (+54.2% net TR) to #1' },
-                { year: 2013, usdRate: 6.95, usdGain: 9.3, goldPrice: 267, goldGain: -19.5, egxClose: 6782.84, egxPriceGain: 24.17, grossDivYield: 4.4, cbeRate: 8.25, note: 'Global gold slump (-19.5%) contrasted with +27.3% CI30 net total return' },
-                { year: 2014, usdRate: 7.15, usdGain: 2.9, goldPrice: 272, goldGain: 1.9, egxClose: 8926.58, egxPriceGain: 31.61, grossDivYield: 4.2, cbeRate: 9.25, note: 'Subsidy reforms & optimism propelled CI30 Index Fund +34.1% net TR' },
-                { year: 2015, usdRate: 7.83, usdGain: 9.5, goldPrice: 266, goldGain: -2.0, egxClose: 7089.06, egxPriceGain: -20.58, grossDivYield: 4.8, cbeRate: 9.25, note: 'FX liquidity crunch; USD (+9.5%) and CBE Deposit (9.25%) led' },
-                { year: 2016, usdRate: 18.13, usdGain: 131.5, goldPrice: 668, goldGain: 150.7, egxClose: 12344.89, egxPriceGain: 76.20, grossDivYield: 4.1, cbeRate: 14.75, note: 'Nov 2016 EGP Float: Gold (+150.7%) and USD (+131.5%) surged; CI30 +78.6%' },
-                { year: 2017, usdRate: 17.78, usdGain: -1.9, goldPrice: 744, goldGain: 11.3, egxClose: 15019.14, egxPriceGain: 21.66, grossDivYield: 4.3, cbeRate: 18.75, note: 'CI30 Index Fund (+24.3% net TR) beat 18.75% CBE Deposit carry; USD dipped' },
-                { year: 2018, usdRate: 17.91, usdGain: 0.7, goldPrice: 737, goldGain: -0.9, egxClose: 13035.77, egxPriceGain: -13.21, grossDivYield: 4.7, cbeRate: 16.75, note: 'High-yield carry regime: CBE Deposit (16.75%) crushed all risk assets' },
-                { year: 2019, usdRate: 16.05, usdGain: -10.4, goldPrice: 782, goldGain: 6.2, egxClose: 13961.56, egxPriceGain: 7.10, grossDivYield: 4.9, cbeRate: 12.25, note: 'EGP firmed 10.4%; CBE Deposit (12.25%) edged out CI30 (+10.3% net TR)' },
-                { year: 2020, usdRate: 15.73, usdGain: -2.0, goldPrice: 959, goldGain: 22.6, egxClose: 10845.26, egxPriceGain: -22.32, grossDivYield: 5.2, cbeRate: 8.25, note: 'COVID-19 safe-haven demand pushed 24K Gold up +22.6%' },
-                { year: 2021, usdRate: 15.71, usdGain: -0.1, goldPrice: 923, goldGain: -3.7, egxClose: 11949.18, egxPriceGain: 10.18, grossDivYield: 5.0, cbeRate: 8.25, note: 'CI30 Index Fund (+13.4% net TR) outpaced 8.25% CBE floor with flat USD/EGP' },
-                { year: 2022, usdRate: 24.75, usdGain: 57.5, goldPrice: 1451, goldGain: 57.2, egxClose: 14598.53, egxPriceGain: 22.17, grossDivYield: 5.1, cbeRate: 16.25, note: '2022 EGP devaluations drove USD (+57.5%) & Gold (+57.2%) neck-and-neck' },
-                { year: 2023, usdRate: 30.90, usdGain: 24.8, goldPrice: 2053, goldGain: 41.5, egxClose: 24894.26, egxPriceGain: 70.53, grossDivYield: 4.4, cbeRate: 19.25, note: 'Inflation hedge boom propelled CI30 Index Fund (+73.2% net TR) ahead of Gold' },
-                { year: 2024, usdRate: 50.85, usdGain: 64.6, goldPrice: 4258, goldGain: 107.4, egxClose: 29740.58, egxPriceGain: 19.47, grossDivYield: 4.6, cbeRate: 27.25, note: 'March 2024 float & global bullion surge propelled Gold +107.4%' },
-                { year: 2025, usdRate: 47.60, usdGain: -6.4, goldPrice: 6677, goldGain: 56.8, egxClose: 42026.50, egxPriceGain: 41.31, grossDivYield: 4.5, cbeRate: 20.00, note: 'Global gold rally (+56.8% in EGP) & CI30 Index Fund (+44.1% net TR) led' },
-                { year: 2026, usdRate: 54.37, usdGain: 14.2, goldPrice: 6506, goldGain: -2.6, egxClose: 50725.00, egxPriceGain: 20.70, grossDivYield: 4.4, cbeRate: 20.00, note: 'Dec 2026: CI30 Index Fund (+23.4% net TR) beat 20.0% CBE yield & consolidating gold' }
+                { year: 2005, usdRate: 5.74, usdGain: -5.9, goldPrice: 95, goldUsdOz: 515, goldGain: 9.0, egxClose: 6324.70, egxPriceGain: 146.29, grossDivYield: 4.1, cbeRate: 8.75, note: 'Corridor launched; CI30 / EGX 30 surged +149.1% net TR while EGP firmed' },
+                { year: 2006, usdRate: 5.71, usdGain: -0.5, goldPrice: 117, goldUsdOz: 637, goldGain: 22.4, egxClose: 6973.41, egxPriceGain: 10.26, grossDivYield: 4.3, cbeRate: 8.75, note: 'Global gold rally lifted 24K bullion +22.4% ahead of CI30 (+13.3%)' },
+                { year: 2007, usdRate: 5.53, usdGain: -3.2, goldPrice: 148, goldUsdOz: 833, goldGain: 26.7, egxClose: 10549.74, egxPriceGain: 51.29, grossDivYield: 4.0, cbeRate: 9.00, note: 'Pre-GFC equity bull surge (+54.0% net TR) outpaced gold (+26.7%)' },
+                { year: 2008, usdRate: 5.51, usdGain: -0.4, goldPrice: 155, goldUsdOz: 875, goldGain: 5.1, egxClose: 4596.49, egxPriceGain: -56.43, grossDivYield: 5.5, cbeRate: 11.50, note: 'GFC equity crash (-52.2% net TR); CBE deposit yield (11.50%) led all assets' },
+                { year: 2009, usdRate: 5.48, usdGain: -0.5, goldPrice: 193, goldUsdOz: 1096, goldGain: 24.2, egxClose: 6208.77, egxPriceGain: 35.08, grossDivYield: 4.8, cbeRate: 8.25, note: 'Post-GFC rebound lifted CI30 Index Fund (+38.6% net TR) and Gold (+24.2%)' },
+                { year: 2010, usdRate: 5.80, usdGain: 5.8, goldPrice: 264, goldUsdOz: 1416, goldGain: 36.8, egxClose: 7142.14, egxPriceGain: 15.03, grossDivYield: 4.5, cbeRate: 8.25, note: 'Gold surged +36.8% as USD/EGP ticked up +5.8%' },
+                { year: 2011, usdRate: 6.03, usdGain: 4.0, goldPrice: 302, goldUsdOz: 1558, goldGain: 14.4, egxClose: 3622.35, egxPriceGain: -49.28, grossDivYield: 5.4, cbeRate: 9.25, note: '2011 Revolution shock; Gold (+14.4%) and CBE cash preserved capital' },
+                { year: 2012, usdRate: 6.36, usdGain: 5.5, goldPrice: 331, goldUsdOz: 1619, goldGain: 9.7, egxClose: 5462.42, egxPriceGain: 50.80, grossDivYield: 4.6, cbeRate: 9.25, note: 'EGX relief rally propelled CI30 Index Fund (+54.2% net TR) to #1' },
+                { year: 2013, usdRate: 6.95, usdGain: 9.3, goldPrice: 267, goldUsdOz: 1195, goldGain: -19.5, egxClose: 6782.84, egxPriceGain: 24.17, grossDivYield: 4.4, cbeRate: 8.25, note: 'Global gold slump (-19.5%) contrasted with +27.3% CI30 net total return' },
+                { year: 2014, usdRate: 7.15, usdGain: 2.9, goldPrice: 272, goldUsdOz: 1183, goldGain: 1.9, egxClose: 8926.58, egxPriceGain: 31.61, grossDivYield: 4.2, cbeRate: 9.25, note: 'Subsidy reforms & optimism propelled CI30 Index Fund +34.1% net TR' },
+                { year: 2015, usdRate: 7.83, usdGain: 9.5, goldPrice: 266, goldUsdOz: 1057, goldGain: -2.0, egxClose: 7089.06, egxPriceGain: -20.58, grossDivYield: 4.8, cbeRate: 9.25, note: 'FX liquidity crunch; USD (+9.5%) and CBE Deposit (9.25%) led' },
+                { year: 2016, usdRate: 18.13, usdGain: 131.5, goldPrice: 668, goldUsdOz: 1146, goldGain: 150.7, egxClose: 12344.89, egxPriceGain: 76.20, grossDivYield: 4.1, cbeRate: 14.75, note: 'Nov 2016 EGP Float: Gold (+150.7%) and USD (+131.5%) surged; CI30 +78.6%' },
+                { year: 2017, usdRate: 17.78, usdGain: -1.9, goldPrice: 744, goldUsdOz: 1302, goldGain: 11.3, egxClose: 15019.14, egxPriceGain: 21.66, grossDivYield: 4.3, cbeRate: 18.75, note: 'CI30 Index Fund (+24.3% net TR) beat 18.75% CBE Deposit carry; USD dipped' },
+                { year: 2018, usdRate: 17.91, usdGain: 0.7, goldPrice: 737, goldUsdOz: 1280, goldGain: -0.9, egxClose: 13035.77, egxPriceGain: -13.21, grossDivYield: 4.7, cbeRate: 16.75, note: 'High-yield carry regime: CBE Deposit (16.75%) crushed all risk assets' },
+                { year: 2019, usdRate: 16.05, usdGain: -10.4, goldPrice: 782, goldUsdOz: 1515, goldGain: 6.2, egxClose: 13961.56, egxPriceGain: 7.10, grossDivYield: 4.9, cbeRate: 12.25, note: 'EGP firmed 10.4%; CBE Deposit (12.25%) edged out CI30 (+10.3% net TR)' },
+                { year: 2020, usdRate: 15.73, usdGain: -2.0, goldPrice: 959, goldUsdOz: 1896, goldGain: 22.6, egxClose: 10845.26, egxPriceGain: -22.32, grossDivYield: 5.2, cbeRate: 8.25, note: 'COVID-19 safe-haven demand pushed 24K Gold up +22.6%' },
+                { year: 2021, usdRate: 15.71, usdGain: -0.1, goldPrice: 923, goldUsdOz: 1828, goldGain: -3.7, egxClose: 11949.18, egxPriceGain: 10.18, grossDivYield: 5.0, cbeRate: 8.25, note: 'CI30 Index Fund (+13.4% net TR) outpaced 8.25% CBE floor with flat USD/EGP' },
+                { year: 2022, usdRate: 24.75, usdGain: 57.5, goldPrice: 1451, goldUsdOz: 1824, goldGain: 57.2, egxClose: 14598.53, egxPriceGain: 22.17, grossDivYield: 5.1, cbeRate: 16.25, note: '2022 EGP devaluations drove USD (+57.5%) & Gold (+57.2%) neck-and-neck' },
+                { year: 2023, usdRate: 30.90, usdGain: 24.8, goldPrice: 2053, goldUsdOz: 2063, goldGain: 41.5, egxClose: 24894.26, egxPriceGain: 70.53, grossDivYield: 4.4, cbeRate: 19.25, note: 'Inflation hedge boom propelled CI30 Index Fund (+73.2% net TR) ahead of Gold' },
+                { year: 2024, usdRate: 50.85, usdGain: 64.6, goldPrice: 4258, goldUsdOz: 2605, goldGain: 107.4, egxClose: 29740.58, egxPriceGain: 19.47, grossDivYield: 4.6, cbeRate: 27.25, note: 'March 2024 float & global bullion surge propelled Gold +107.4%' },
+                { year: 2025, usdRate: 47.60, usdGain: -6.4, goldPrice: 6677, goldUsdOz: 4363, goldGain: 56.8, egxClose: 42026.50, egxPriceGain: 41.31, grossDivYield: 4.5, cbeRate: 20.00, note: 'Global gold rally (+56.8% in EGP) & CI30 Index Fund (+44.1% net TR) led' },
+                { year: 2026, usdRate: 54.37, usdGain: 14.2, goldPrice: 6506, goldUsdOz: 3893, goldGain: -2.6, egxClose: 50725.00, egxPriceGain: 20.70, grossDivYield: 4.4, cbeRate: 20.00, note: 'Dec 2026: CI30 Index Fund (+23.4% net TR) beat 20.0% CBE yield & consolidating gold' }
             ];
 
             function getMacroAssetData() {
@@ -3015,6 +3068,7 @@
                         usdRate: Number(d.usdRate) || 0,
                         usdGain: Number(d.usdGain) || 0,
                         goldPrice: Number(d.goldPrice) || 0,
+                        goldUsdOz: Number(d.goldUsdOz) || 0,
                         goldGain: Number(d.goldGain) || 0,
                         egxClose: Number(d.egxClose) || 0,
                         egxPriceGain,
@@ -3028,29 +3082,29 @@
             }
 
             const MACRO_RAW_LIQUIDITY_DATA = [
-                { idx: 0, date: 'Oct 2016', shortLabel: 'Oct 16', era: 'float1', nir: 19.0, nfa: -11.8, hotMoney: 0.3, usdEgp: 8.88, context: 'Pre-float FX controls (8.88 EGP/USD); banking NFAs deep in deficit (-$11.8B)' },
-                { idx: 1, date: 'Dec 2016', shortLabel: 'Dec 16', era: 'float1', nir: 24.3, nfa: -6.2, hotMoney: 1.1, usdEgp: 18.13, context: 'Nov 3, 2016 EGP float (+104.2% USD/EGP) + 300 bps hike narrows NFA deficit' },
-                { idx: 2, date: 'Jun 2017', shortLabel: 'Jun 17', era: 'float1', nir: 31.3, nfa: 3.1, hotMoney: 10.4, usdEgp: 18.09, context: 'Banking NFAs turn positive (+$3.1B) as CBE hikes deposit rate to 18.75%' },
-                { idx: 3, date: 'Mar 2018', shortLabel: 'Mar 18', era: 'float1', nir: 42.6, nfa: 17.5, hotMoney: 23.1, usdEgp: 17.65, context: 'First-cycle peak ($23.1B Hot Money; +$17.5B NFAs) prior to EM selloff' },
-                { idx: 4, date: 'Dec 2018', shortLabel: 'Dec 18', era: 'float1', nir: 42.6, nfa: 9.8, hotMoney: 12.1, usdEgp: 17.91, context: 'EM contagion triggers -47.6% carry outflow; commercial bank NFAs absorb shock' },
-                { idx: 5, date: 'Dec 2019', shortLabel: 'Dec 19', era: 'float1', nir: 45.4, nfa: 21.4, hotMoney: 22.5, usdEgp: 16.05, context: 'Disinflation & EGP appreciation (-10.4% USD/EGP) lift banking NFAs to +$21.4B' },
-                { idx: 6, date: 'Feb 2020', shortLabel: 'Feb 20', era: 'crunch', nir: 45.5, nfa: 22.8, hotMoney: 27.8, usdEgp: 15.60, context: 'Pre-COVID peak in reserves ($45.5B), banking NFAs (+$22.8B) & carry ($27.8B)' },
-                { idx: 7, date: 'May 2020', shortLabel: 'May 20', era: 'crunch', nir: 36.0, nfa: 3.2, hotMoney: 10.4, usdEgp: 15.84, context: 'COVID-19 panic sparks -$17.4B Hot Money exit; banking NFAs plunge -$19.6B' },
-                { idx: 8, date: 'Dec 2020', shortLabel: 'Dec 20', era: 'crunch', nir: 40.1, nfa: 15.6, hotMoney: 25.4, usdEgp: 15.73, context: 'IMF SBA program & high real yields fuel V-shaped rebound in NFAs (+$15.6B)' },
-                { idx: 9, date: 'Sep 2021', shortLabel: 'Sep 21', era: 'crunch', nir: 40.8, nfa: 10.8, hotMoney: 34.1, usdEgp: 15.70, context: 'Peak vulnerability: Hot money hits 83.6% of NIR while NFAs begin rolling over' },
-                { idx: 10, date: 'Dec 2021', shortLabel: 'Dec 21', era: 'crunch', nir: 40.9, nfa: 3.4, hotMoney: 28.9, usdEgp: 15.71, context: 'Early Fed pivot drains -$5.2B carry; commercial banks subsidize exits at 15.71' },
-                { idx: 11, date: 'Mar 2022', shortLabel: 'Mar 22', era: 'crunch', nir: 37.1, nfa: -12.1, hotMoney: 13.5, usdEgp: 18.25, context: 'Ukraine war flight flips banking NFAs negative (-$12.1B) & forces Mar devaluation' },
-                { idx: 12, date: 'Aug 2022', shortLabel: 'Aug 22', era: 'crunch', nir: 33.1, nfa: -19.8, hotMoney: 7.6, usdEgp: 19.22, context: 'NIR troughs at $33.1B while banking NFA deficit deepens toward -$20B' },
-                { idx: 13, date: 'Jun 2023', shortLabel: 'Jun 23', era: 'crunch', nir: 34.8, nfa: -27.2, hotMoney: 9.8, usdEgp: 30.90, context: 'All-time worst banking NFA deficit (-$27.2B) & parallel FX freeze at 30.90' },
-                { idx: 14, date: 'Dec 2023', shortLabel: 'Dec 23', era: 'crunch', nir: 35.2, nfa: -27.0, hotMoney: 11.2, usdEgp: 30.90, context: 'Pre-Ras Al-Hikma & pre-float baseline with -$27.0B banking NFA deficit' },
-                { idx: 15, date: 'Mar 2024', shortLabel: 'Mar 24', era: 'post24', nir: 40.4, nfa: -4.2, hotMoney: 25.6, usdEgp: 47.30, context: 'Mar 6 EGP float (+53.1%), 600 bps hike & Ras Al-Hikma slash NFA deficit by $22.8B' },
-                { idx: 16, date: 'Jun 2024', shortLabel: 'Jun 24', era: 'post24', nir: 46.4, nfa: 13.0, hotMoney: 27.7, usdEgp: 48.03, context: 'Banking NFAs swing firmly positive (+$13.0B) for first time since Jan 2022' },
-                { idx: 17, date: 'Dec 2024', shortLabel: 'Dec 24', era: 'post24', nir: 47.1, nfa: 10.6, hotMoney: 30.5, usdEgp: 50.85, context: 'FX unification & positive banking NFA surplus (+$10.6B) anchor carry confidence' },
-                { idx: 18, date: 'Dec 2025', shortLabel: 'Dec 25', era: 'post24', nir: 51.5, nfa: 14.5, hotMoney: 35.8, usdEgp: 47.60, context: 'Remittances +29.6% lift NFAs to +$14.5B & firm EGP to 47.60 as NIR tops $51B' },
-                { idx: 19, date: 'Feb 2026', shortLabel: 'Feb 26', era: 'post24', nir: 52.8, nfa: 15.2, hotMoney: 39.1, usdEgp: 48.50, context: 'All-time record $39.1B carry stock & +$15.2B NFA buffer ahead of regional shock' },
-                { idx: 20, date: 'Apr 2026', shortLabel: 'Apr 26', era: 'post24', nir: 52.6, nfa: 9.4, hotMoney: 22.2, usdEgp: 53.20, context: 'Regional conflict triggers -$16.9B carry exit; flexible FX & NFA surplus absorb shock!' },
-                { idx: 21, date: 'Jun 2026', shortLabel: 'Jun 26', era: 'post24', nir: 53.1, nfa: 24.8, hotMoney: 36.4, usdEgp: 50.40, context: 'Post-de-escalation inflows rebuild NFAs to +$24.8B & pull USD/EGP back to 50.40' },
-                { idx: 22, date: 'Nov 2026', shortLabel: 'Nov 26', era: 'post24', nir: 57.57, nfa: 19.8, hotMoney: 35.2, usdEgp: 49.20, context: 'Record $57.57B NIR & +$19.8B banking NFA surplus (after Aug 2026 $31.2B 6-yr peak)' }
+                { idx: 0, date: 'Oct 2016', shortLabel: 'Oct 16', era: 'float1', nir: 19.0, nfa: -11.8, hotMoney: 0.3, usdEgp: 8.88, goldEgp: 676, goldUsdOz: 1275, context: 'Pre-float FX controls (8.88 EGP/USD); banking NFAs deep in deficit (-$11.8B)' },
+                { idx: 1, date: 'Dec 2016', shortLabel: 'Dec 16', era: 'float1', nir: 24.3, nfa: -6.2, hotMoney: 1.1, usdEgp: 18.13, goldEgp: 668, goldUsdOz: 1146, context: 'Nov 3, 2016 EGP float (+104.2% USD/EGP) + 300 bps hike narrows NFA deficit' },
+                { idx: 2, date: 'Jun 2017', shortLabel: 'Jun 17', era: 'float1', nir: 31.3, nfa: 3.1, hotMoney: 10.4, usdEgp: 18.09, goldEgp: 724, goldUsdOz: 1245, context: 'Banking NFAs turn positive (+$3.1B) as CBE hikes deposit rate to 18.75%' },
+                { idx: 3, date: 'Mar 2018', shortLabel: 'Mar 18', era: 'float1', nir: 42.6, nfa: 17.5, hotMoney: 23.1, usdEgp: 17.65, goldEgp: 752, goldUsdOz: 1325, context: 'First-cycle peak ($23.1B Hot Money; +$17.5B NFAs) prior to EM selloff' },
+                { idx: 4, date: 'Dec 2018', shortLabel: 'Dec 18', era: 'float1', nir: 42.6, nfa: 9.8, hotMoney: 12.1, usdEgp: 17.91, goldEgp: 737, goldUsdOz: 1280, context: 'EM contagion triggers -47.6% carry outflow; commercial bank NFAs absorb shock' },
+                { idx: 5, date: 'Dec 2019', shortLabel: 'Dec 19', era: 'float1', nir: 45.4, nfa: 21.4, hotMoney: 22.5, usdEgp: 16.05, goldEgp: 782, goldUsdOz: 1515, context: 'Disinflation & EGP appreciation (-10.4% USD/EGP) lift banking NFAs to +$21.4B' },
+                { idx: 6, date: 'Feb 2020', shortLabel: 'Feb 20', era: 'crunch', nir: 45.5, nfa: 22.8, hotMoney: 27.8, usdEgp: 15.60, goldEgp: 795, goldUsdOz: 1586, context: 'Pre-COVID peak in reserves ($45.5B), banking NFAs (+$22.8B) & carry ($27.8B)' },
+                { idx: 7, date: 'May 2020', shortLabel: 'May 20', era: 'crunch', nir: 36.0, nfa: 3.2, hotMoney: 10.4, usdEgp: 15.84, goldEgp: 881, goldUsdOz: 1730, context: 'COVID-19 panic sparks -$17.4B Hot Money exit; banking NFAs plunge -$19.6B' },
+                { idx: 8, date: 'Dec 2020', shortLabel: 'Dec 20', era: 'crunch', nir: 40.1, nfa: 15.6, hotMoney: 25.4, usdEgp: 15.73, goldEgp: 959, goldUsdOz: 1896, context: 'IMF SBA program & high real yields fuel V-shaped rebound in NFAs (+$15.6B)' },
+                { idx: 9, date: 'Sep 2021', shortLabel: 'Sep 21', era: 'crunch', nir: 40.8, nfa: 10.8, hotMoney: 34.1, usdEgp: 15.70, goldEgp: 887, goldUsdOz: 1757, context: 'Peak vulnerability: Hot money hits 83.6% of NIR while NFAs begin rolling over' },
+                { idx: 10, date: 'Dec 2021', shortLabel: 'Dec 21', era: 'crunch', nir: 40.9, nfa: 3.4, hotMoney: 28.9, usdEgp: 15.71, goldEgp: 923, goldUsdOz: 1828, context: 'Early Fed pivot drains -$5.2B carry; commercial banks subsidize exits at 15.71' },
+                { idx: 11, date: 'Mar 2022', shortLabel: 'Mar 22', era: 'crunch', nir: 37.1, nfa: -12.1, hotMoney: 13.5, usdEgp: 18.25, goldEgp: 1149, goldUsdOz: 1937, context: 'Ukraine war flight flips banking NFAs negative (-$12.1B) & forces Mar devaluation' },
+                { idx: 12, date: 'Aug 2022', shortLabel: 'Aug 22', era: 'crunch', nir: 33.1, nfa: -19.8, hotMoney: 7.6, usdEgp: 19.22, goldEgp: 1232, goldUsdOz: 1711, context: 'NIR troughs at $33.1B while banking NFA deficit deepens toward -$20B' },
+                { idx: 13, date: 'Jun 2023', shortLabel: 'Jun 23', era: 'crunch', nir: 34.8, nfa: -27.2, hotMoney: 9.8, usdEgp: 30.90, goldEgp: 2480, goldUsdOz: 1919, context: 'All-time worst banking NFA deficit (-$27.2B) & parallel FX freeze at 30.90' },
+                { idx: 14, date: 'Dec 2023', shortLabel: 'Dec 23', era: 'crunch', nir: 35.2, nfa: -27.0, hotMoney: 11.2, usdEgp: 30.90, goldEgp: 3600, goldUsdOz: 2063, context: 'Pre-Ras Al-Hikma & pre-float baseline with -$27.0B banking NFA deficit' },
+                { idx: 15, date: 'Mar 2024', shortLabel: 'Mar 24', era: 'post24', nir: 40.4, nfa: -4.2, hotMoney: 25.6, usdEgp: 47.30, goldEgp: 3429, goldUsdOz: 2230, context: 'Mar 6 EGP float (+53.1%), 600 bps hike & Ras Al-Hikma slash NFA deficit by $22.8B' },
+                { idx: 16, date: 'Jun 2024', shortLabel: 'Jun 24', era: 'post24', nir: 46.4, nfa: 13.0, hotMoney: 27.7, usdEgp: 48.03, goldEgp: 3600, goldUsdOz: 2326, context: 'Banking NFAs swing firmly positive (+$13.0B) for first time since Jan 2022' },
+                { idx: 17, date: 'Dec 2024', shortLabel: 'Dec 24', era: 'post24', nir: 47.1, nfa: 10.6, hotMoney: 30.5, usdEgp: 50.85, goldEgp: 4258, goldUsdOz: 2605, context: 'FX unification & positive banking NFA surplus (+$10.6B) anchor carry confidence' },
+                { idx: 18, date: 'Dec 2025', shortLabel: 'Dec 25', era: 'post24', nir: 51.5, nfa: 14.5, hotMoney: 35.8, usdEgp: 47.60, goldEgp: 6677, goldUsdOz: 4363, context: 'Remittances +29.6% lift NFAs to +$14.5B & firm EGP to 47.60 as NIR tops $51B' },
+                { idx: 19, date: 'Feb 2026', shortLabel: 'Feb 26', era: 'post24', nir: 52.8, nfa: 15.2, hotMoney: 39.1, usdEgp: 48.50, goldEgp: 6393, goldUsdOz: 4100, context: 'All-time record $39.1B carry stock & +$15.2B NFA buffer ahead of regional shock' },
+                { idx: 20, date: 'Apr 2026', shortLabel: 'Apr 26', era: 'post24', nir: 52.6, nfa: 9.4, hotMoney: 22.2, usdEgp: 53.20, goldEgp: 6880, goldUsdOz: 3980, context: 'Regional conflict triggers -$16.9B carry exit; flexible FX & NFA surplus absorb shock!' },
+                { idx: 21, date: 'Jun 2026', shortLabel: 'Jun 26', era: 'post24', nir: 53.1, nfa: 24.8, hotMoney: 36.4, usdEgp: 50.40, goldEgp: 6352, goldUsdOz: 3920, context: 'Post-de-escalation inflows rebuild NFAs to +$24.8B & pull USD/EGP back to 50.40' },
+                { idx: 22, date: 'Nov 2026', shortLabel: 'Nov 26', era: 'post24', nir: 57.57, nfa: 19.8, hotMoney: 35.2, usdEgp: 49.20, goldEgp: 6158, goldUsdOz: 3893, context: 'Record $57.57B NIR & +$19.8B banking NFA surplus (after Aug 2026 $31.2B 6-yr peak)' }
             ];
 
             function getMacroLiquidityData() {
@@ -3060,9 +3114,17 @@
                     const nfa = Number(d.nfa) || 0;
                     const hotMoney = Number(d.hotMoney) || 0;
                     const usdEgp = Number(d.usdEgp) || 0;
+                    const goldEgp = Number(d.goldEgp) || 0;
+                    const goldUsdOz = Number(d.goldUsdOz) || 0;
                     const ratio = nir > 0 ? Number(((hotMoney / nir) * 100).toFixed(1)) : 0;
                     const cushion = Number((nir - hotMoney).toFixed(2));
                     const cushionPct = nir > 0 ? Number(((cushion / nir) * 100).toFixed(1)) : 0;
+                    const impliedUsdEgp = (goldEgp > 0 && goldUsdOz > 0)
+                        ? Number((goldEgp / (goldUsdOz / TROY_OZ_GRAMS)).toFixed(2))
+                        : usdEgp;
+                    const fxSpreadPct = usdEgp > 0
+                        ? Number((((impliedUsdEgp - usdEgp) / usdEgp) * 100).toFixed(1))
+                        : 0;
                     return {
                         idx: d.idx != null ? Number(d.idx) : i,
                         date: String(d.date || ''),
@@ -3072,6 +3134,10 @@
                         nfa,
                         hotMoney,
                         usdEgp,
+                        goldEgp,
+                        goldUsdOz,
+                        impliedUsdEgp,
+                        fxSpreadPct,
                         context: String(d.context || ''),
                         ratio,
                         cushion,
@@ -3095,7 +3161,10 @@
                 hotMoneyPct: '61.1%',
                 hotMoneyBadge: 'WATCH (61%)',
                 netCushion: '$22.37B',
-                cagrLeader: '+21.7%'
+                cagrLeader: '+21.7%',
+                gold24kEgp: 6806,
+                goldUsdOz: 3893,
+                officialUsdEgp: 54.37
             };
 
             const macroState = {
@@ -3247,6 +3316,64 @@
                 if (endLbl) {
                     endLbl.textContent = liq[liq.length - 1].shortLabel || liq[liq.length - 1].date;
                 }
+            }
+
+            function recalcSaghaCalculator() {
+                const goldEgp = Number(document.getElementById('macroSaghaGoldEgpInput')?.value) || 0;
+                const goldUsdOz = Number(document.getElementById('macroSaghaGoldUsdInput')?.value) || 0;
+                const official = Number(document.getElementById('macroSaghaOfficialInput')?.value) || 0;
+                const impliedEl = document.getElementById('macroSaghaImpliedVal');
+                const spreadEl = document.getElementById('macroSaghaSpreadVal');
+                const diffEl = document.getElementById('macroSaghaDiffVal');
+                const badgeEl = document.getElementById('macroSaghaStatusBadge');
+                if (!impliedEl || !spreadEl || !diffEl || !badgeEl) return;
+
+                if (goldEgp <= 0 || goldUsdOz <= 0 || official <= 0) {
+                    impliedEl.textContent = '—';
+                    spreadEl.textContent = '—';
+                    diffEl.textContent = '—';
+                    return;
+                }
+
+                const implied = goldEgp / (goldUsdOz / TROY_OZ_GRAMS);
+                const diff = implied - official;
+                const spreadPct = (diff / official) * 100;
+
+                impliedEl.textContent = `${implied.toFixed(2)} EGP`;
+                spreadEl.textContent = `${spreadPct >= 0 ? '+' : ''}${spreadPct.toFixed(1)}%`;
+                diffEl.textContent = `${diff >= 0 ? '+' : '-'}${Math.abs(diff).toFixed(2)} EGP`;
+
+                if (Math.abs(spreadPct) >= 15) {
+                    badgeEl.textContent = 'PARALLEL DISTORTION';
+                    badgeEl.className = 'px-2 py-0.5 rounded-full text-[10px] font-bold uppercase tracking-wider bg-rose-50 text-rose-700 border border-rose-200';
+                    spreadEl.className = 'text-base text-rose-600';
+                } else if (Math.abs(spreadPct) >= 5) {
+                    badgeEl.textContent = 'MILD PREMIUM';
+                    badgeEl.className = 'px-2 py-0.5 rounded-full text-[10px] font-bold uppercase tracking-wider bg-amber-50 text-amber-700 border border-amber-200';
+                    spreadEl.className = 'text-base text-amber-600';
+                } else {
+                    badgeEl.textContent = 'UNIFIED FX';
+                    badgeEl.className = 'px-2 py-0.5 rounded-full text-[10px] font-bold uppercase tracking-wider bg-emerald-50 text-emerald-700 border border-emerald-200';
+                    spreadEl.className = 'text-base text-emerald-700';
+                }
+            }
+
+            function syncSaghaInputsFromPoint(point, isLatest, kpiObj) {
+                const egpEl = document.getElementById('macroSaghaGoldEgpInput');
+                const usdEl = document.getElementById('macroSaghaGoldUsdInput');
+                const fxEl = document.getElementById('macroSaghaOfficialInput');
+                if (!egpEl || !usdEl || !fxEl || !point) return;
+
+                if (isLatest && kpiObj && Number(kpiObj.gold24kEgp) > 0 && Number(kpiObj.goldUsdOz) > 0) {
+                    egpEl.value = Number(kpiObj.gold24kEgp);
+                    usdEl.value = Number(kpiObj.goldUsdOz);
+                    fxEl.value = Number(kpiObj.officialUsdEgp) > 0 ? Number(kpiObj.officialUsdEgp) : point.usdEgp;
+                } else {
+                    egpEl.value = point.goldEgp > 0 ? point.goldEgp : '';
+                    usdEl.value = point.goldUsdOz > 0 ? point.goldUsdOz : '';
+                    fxEl.value = point.usdEgp > 0 ? point.usdEgp : '';
+                }
+                recalcSaghaCalculator();
             }
 
             function renderMacroForwardRealityBox(liq, idx, assets) {
@@ -3468,6 +3595,7 @@
                 });
 
                 renderMacroForwardRealityBox(liq, idx, assets);
+                syncSaghaInputsFromPoint(point, isLatest, k);
 
                 const syncLbl = document.getElementById('macroLastSyncLabel');
                 if (syncLbl) {
@@ -3689,6 +3817,18 @@
                                 order: 0
                             },
                             {
+                                type: 'line',
+                                label: 'Gold-Implied USD/EGP',
+                                data: data.map(d => d.impliedUsdEgp),
+                                yAxisID: 'yFx',
+                                borderColor: '#D97706',
+                                borderWidth: 2,
+                                borderDash: [5, 3],
+                                tension: 0.2,
+                                pointRadius: 2,
+                                order: 0
+                            },
+                            {
                                 type: 'bar',
                                 label: 'Banking NFAs ($B)',
                                 data: data.map(d => d.nfa),
@@ -3717,8 +3857,11 @@
                                     title: (items) => data[items[0].dataIndex].date,
                                     label: (ctx) => {
                                         const row = data[ctx.dataIndex];
+                                        if (ctx.dataset.label === 'Gold-Implied USD/EGP') {
+                                            return ` Gold-Implied FX: ${row.impliedUsdEgp.toFixed(2)} EGP (${row.fxSpreadPct >= 0 ? '+' : ''}${row.fxSpreadPct.toFixed(1)}%)`;
+                                        }
                                         return ctx.dataset.yAxisID === 'yFx'
-                                            ? ` USD/EGP: ${row.usdEgp.toFixed(2)} EGP`
+                                            ? ` Official USD/EGP: ${row.usdEgp.toFixed(2)} EGP`
                                             : ` Banking NFA: ${macroFormatBillions(row.nfa, 1, true)}`;
                                     },
                                     afterBody: (items) => ['', data[items[0].dataIndex].context]
@@ -4094,6 +4237,7 @@
                                     <th class="py-3 px-3.5 text-right">Hot Money / NIR</th>
                                     <th class="py-3 px-3.5 text-right">Net Cushion</th>
                                     <th class="py-3 px-3.5 text-right">USD/EGP</th>
+                                    <th class="py-3 px-3.5 text-right">Implied FX (Spread)</th>
                                     <th class="py-3 px-3.5">Regime Event</th>
                                 </tr>
                             </thead>
@@ -4107,6 +4251,7 @@
                                         <td class="py-2.5 px-3.5 text-right font-bold ${r.ratio >= 70 ? 'text-rose-600' : 'text-slate-700'}">${r.ratio.toFixed(1)}%</td>
                                         <td class="py-2.5 px-3.5 text-right text-emerald-600">${r.cushionPct.toFixed(1)}% ($${r.cushion.toFixed(2)}B)</td>
                                         <td class="py-2.5 px-3.5 text-right text-violet-600">${r.usdEgp.toFixed(2)}</td>
+                                        <td class="py-2.5 px-3.5 text-right font-semibold ${Math.abs(r.fxSpreadPct) >= 15 ? 'text-rose-600' : Math.abs(r.fxSpreadPct) >= 5 ? 'text-amber-600' : 'text-slate-600'}">${r.impliedUsdEgp.toFixed(2)} (${r.fxSpreadPct >= 0 ? '+' : ''}${r.fxSpreadPct.toFixed(1)}%)</td>
                                         <td class="py-2.5 px-3.5 font-sans text-slate-600">${escapeHtml(r.context)}</td>
                                     </tr>
                                 `).join('')}
@@ -4126,8 +4271,8 @@
                     csv = [headers.join(','), ...lines].join('\n');
                 } else {
                     filename = 'egypt_nfa_hot_money_reserves_2016_2026.csv';
-                    const headers = ['Date', 'CBE_NIR_USD_B', 'Banking_NFA_USD_B', 'Hot_Money_USD_B', 'Hot_Money_Pct_NIR', 'Net_Cushion_USD_B', 'USD_EGP', 'Context'];
-                    const lines = getMacroLiquidityData().map(d => [`"${d.date}"`, d.nir, d.nfa, d.hotMoney, d.ratio, d.cushion, d.usdEgp, `"${d.context.replace(/"/g, '""')}"`].join(','));
+                    const headers = ['Date', 'CBE_NIR_USD_B', 'Banking_NFA_USD_B', 'Hot_Money_USD_B', 'Hot_Money_Pct_NIR', 'Net_Cushion_USD_B', 'USD_EGP', 'Implied_USD_EGP', 'FX_Spread_Pct', 'Context'];
+                    const lines = getMacroLiquidityData().map(d => [`"${d.date}"`, d.nir, d.nfa, d.hotMoney, d.ratio, d.cushion, d.usdEgp, d.impliedUsdEgp, d.fxSpreadPct, `"${d.context.replace(/"/g, '""')}"`].join(','));
                     csv = [headers.join(','), ...lines].join('\n');
                 }
                 downloadFile(filename, csv, 'text/csv;charset=utf-8;');
@@ -4343,6 +4488,18 @@
                         renderMacroHealthKpis();
                     });
                 });
+
+                ['macroSaghaGoldEgpInput', 'macroSaghaGoldUsdInput', 'macroSaghaOfficialInput'].forEach(id => {
+                    const el = document.getElementById(id);
+                    if (el) el.addEventListener('input', recalcSaghaCalculator);
+                });
+
+                const saghaResetBtn = document.getElementById('macroSaghaResetBtn');
+                if (saghaResetBtn) {
+                    saghaResetBtn.addEventListener('click', () => {
+                        renderMacroHealthKpis();
+                    });
+                }
             }
 
             // Init
