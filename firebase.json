@@ -4,6 +4,7 @@
     "ignore": [
       "firebase.json",
       "deploy.js",
+      "apps-script-macro.gs",
       "README.md",
       "LICENSE",
       "**/.*",

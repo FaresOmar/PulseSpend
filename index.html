@@ -30,6 +30,34 @@
         ::-webkit-scrollbar-track {
             background: transparent;
         }
+
+        .macro-chart-main {
+            position: relative;
+            width: 100%;
+            height: 380px;
+        }
+
+        .macro-chart-sub {
+            position: relative;
+            width: 100%;
+            height: 320px;
+        }
+
+        .macro-chart-donut {
+            position: relative;
+            width: 100%;
+            height: 260px;
+        }
+
+        @media (max-width: 640px) {
+            .macro-chart-main {
+                height: 300px;
+            }
+
+            .macro-chart-sub {
+                height: 260px;
+            }
+        }
     </style>
 </head>
 
@@ -78,8 +106,11 @@
                 <button data-tab="import"
                     class="tab-btn px-3 py-1.5 rounded-lg text-xs sm:text-sm font-medium transition whitespace-nowrap">Import
                     &amp; Export</button>
+                <button data-tab="macro"
+                    class="tab-btn px-3 py-1.5 rounded-lg text-xs sm:text-sm font-medium transition whitespace-nowrap">Egypt
+                    Macro</button>
             </nav>
-            <div class="flex items-center gap-2 py-1.5 shrink-0">
+            <div id="headerPeriodControl" class="flex items-center gap-2 py-1.5 shrink-0">
                 <span class="text-xs text-slate-500 hidden md:inline">Period:</span>
                 <button id="periodPickerBtn" type="button" aria-haspopup="dialog" aria-expanded="false"
                     aria-label="Filter by date period"
@@ -559,6 +590,633 @@
             </div>
         </section>
 
+        <!-- EGYPT MACRO TAB -->
+        <section id="tab-macro" class="tab-panel hidden space-y-6">
+            <!-- Macro Header & Sub-Tab Bar -->
+            <div
+                class="bg-white rounded-2xl border border-slate-200 p-4 sm:p-5 shadow-sm flex flex-col lg:flex-row lg:items-center lg:justify-between gap-4">
+                <div>
+                    <div class="flex flex-wrap items-center gap-2">
+                        <span id="macroHeaderBadge"
+                            class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-emerald-50 text-emerald-700 border border-emerald-200 tracking-wider uppercase">
+                            <span class="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse"></span>
+                            RESILIENT · 78/100
+                        </span>
+                        <span id="macroHeaderMeta" class="text-xs text-slate-500 font-mono">As of Q4 2026 (Dec 2026) · 22-Year EGP Dataset ·
+                            CBE, EGX 30 / CI30 &amp; Bullion</span>
+                    </div>
+                    <div class="flex flex-wrap items-center gap-3 mt-1">
+                        <h2 class="text-lg sm:text-xl font-bold tracking-tight text-slate-900">
+                            Egypt Macro Health &amp; Investment Terminal
+                        </h2>
+                        <button id="macroSyncBtn" type="button"
+                            class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg text-xs font-medium bg-slate-100 text-slate-700 hover:bg-slate-200 border border-slate-200 transition cursor-pointer"
+                            title="Fetch latest cached macro data from Google Sheet (?type=macro)">
+                            <i data-lucide="refresh-cw" class="w-3.5 h-3.5"></i>
+                            <span>Sync Macro</span>
+                        </button>
+                        <span id="macroLastSyncLabel" class="text-[11px] text-slate-400 font-mono">Using cached baseline</span>
+                    </div>
+                </div>
+
+                <nav aria-label="Egypt Macro Sections"
+                    class="flex flex-wrap items-center gap-1 bg-slate-100 p-1 rounded-xl border border-slate-200">
+                    <button type="button" data-macro-tab="health"
+                        class="macro-subtab-btn px-3 py-1.5 rounded-lg text-xs font-semibold transition cursor-pointer bg-emerald-600 text-white shadow-sm">
+                        1. Health &amp; KPIs
+                    </button>
+                    <button type="button" data-macro-tab="liquidity"
+                        class="macro-subtab-btn px-3 py-1.5 rounded-lg text-xs font-medium transition cursor-pointer text-slate-600 hover:text-slate-900 hover:bg-slate-200/60">
+                        2. NFAs &amp; Hot Money
+                    </button>
+                    <button type="button" data-macro-tab="assets"
+                        class="macro-subtab-btn px-3 py-1.5 rounded-lg text-xs font-medium transition cursor-pointer text-slate-600 hover:text-slate-900 hover:bg-slate-200/60">
+                        3. 4-Asset Returns
+                    </button>
+                    <button type="button" data-macro-tab="recommendations"
+                        class="macro-subtab-btn px-3 py-1.5 rounded-lg text-xs font-medium transition cursor-pointer text-slate-600 hover:text-slate-900 hover:bg-slate-200/60">
+                        4. DCA Planner
+                    </button>
+                    <button type="button" data-macro-tab="appendix"
+                        class="macro-subtab-btn px-3 py-1.5 rounded-lg text-xs font-medium transition cursor-pointer text-slate-600 hover:text-slate-900 hover:bg-slate-200/60">
+                        5. Appendix &amp; Ledgers
+                    </button>
+                </nav>
+            </div>
+
+            <!-- SUB-SECTION 1: CURRENT MACRO HEALTH & MAIN KPIs (Q4 2026) -->
+            <div id="macro-sec-health" class="macro-subpanel space-y-6">
+                <div class="bg-white rounded-2xl border border-slate-200 p-5 sm:p-6 shadow-sm">
+                    <div class="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-6">
+                        <div class="space-y-2 max-w-3xl">
+                            <div class="flex flex-wrap items-center gap-2">
+                                <span id="macroRegimeDateBadge"
+                                    class="px-2.5 py-0.5 rounded-md text-[11px] font-bold uppercase tracking-wider bg-emerald-50 text-emerald-700 border border-emerald-200">
+                                    Current Macro Regime · Dec 2026
+                                </span>
+                                <span id="macroRegimeNameBadge"
+                                    class="px-2.5 py-0.5 rounded-md text-[11px] font-mono font-semibold bg-sky-50 text-sky-700 border border-sky-200">
+                                    Regime 2: High-Yield Flexible FX Stabilization
+                                </span>
+                            </div>
+                            <h3 class="text-xl sm:text-2xl font-bold text-slate-900">
+                                Egypt External Liquidity &amp; Monetary Health Scorecard
+                            </h3>
+                            <p class="text-xs sm:text-sm text-slate-600 leading-relaxed">
+                                Unlike 2021–2023—when a frozen USD/EGP peg drained banking NFAs to <strong
+                                    class="text-rose-600">-$27.2B</strong> and made devaluation inevitable—Egypt enters
+                                end-2026 with <strong class="text-emerald-600">+$19.8B in Banking NFAs</strong>, record
+                                <strong class="text-sky-600">$57.57B in CBE Reserves</strong>, a <strong
+                                    class="text-emerald-600">38.9% unencumbered reserve cushion ($22.37B)</strong>, and
+                                a <strong class="text-amber-600">20.00% CBE Deposit Rate</strong> providing positive
+                                real yield over ~12–13% inflation.
+                            </p>
+                        </div>
+
+                        <!-- Composite Health Score Gauge Card -->
+                        <div
+                            class="shrink-0 bg-slate-50 rounded-xl border border-emerald-200 p-4 sm:p-5 flex items-center gap-4 min-w-[260px]">
+                            <div
+                                class="relative w-16 h-16 flex items-center justify-center rounded-full border-4 border-emerald-200 bg-emerald-50">
+                                <span class="text-xl font-extrabold font-mono text-emerald-700"><span id="macroHealthScoreVal">78</span><span
+                                        class="text-xs">/100</span></span>
+                            </div>
+                            <div>
+                                <div class="text-[11px] font-bold uppercase tracking-wider text-slate-500">Composite
+                                    Health</div>
+                                <div id="macroHealthStatusLabel" class="text-base font-bold text-emerald-700">RESILIENT / CONSTRUCTIVE</div>
+                                <div id="macroHealthPrevLabel" class="text-[11px] font-mono text-slate-500 mt-0.5">Up from 24/100 in Jun 2023
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- 6 Main Current KPIs Grid -->
+                    <div
+                        class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-6 gap-3.5 mt-6 pt-6 border-t border-slate-200">
+                        <!-- KPI 1: CBE Deposit Rate -->
+                        <div class="bg-slate-50 rounded-xl border border-slate-200 p-3.5 flex flex-col justify-between">
+                            <div class="flex items-center justify-between">
+                                <span class="text-[10px] font-bold uppercase tracking-wider text-slate-500">CBE Deposit
+                                    Rate</span>
+                                <span id="macroKpiCbeLend"
+                                    class="px-1.5 py-0.5 rounded text-[10px] font-mono bg-indigo-50 text-indigo-700 border border-indigo-200">21%
+                                    Lend</span>
+                            </div>
+                            <div class="mt-2">
+                                <div id="macroKpiCbeRate" class="text-2xl font-bold font-mono text-indigo-600 tabular-nums">20.00%</div>
+                                <p class="text-[11px] text-slate-500 mt-1">Positive real yield (~+7% over inflation);
+                                    cut 725 bps from 27.25% peak.</p>
+                            </div>
+                        </div>
+
+                        <!-- KPI 2: Banking Sector NFAs -->
+                        <div class="bg-slate-50 rounded-xl border border-cyan-200 p-3.5 flex flex-col justify-between">
+                            <div class="flex items-center justify-between">
+                                <span class="text-[10px] font-bold uppercase tracking-wider text-slate-500">Banking
+                                    NFAs</span>
+                                <span
+                                    class="px-1.5 py-0.5 rounded text-[10px] font-mono bg-emerald-50 text-emerald-700 border border-emerald-200">SURPLUS</span>
+                            </div>
+                            <div class="mt-2">
+                                <div id="macroKpiNfa" class="text-2xl font-bold font-mono text-cyan-700 tabular-nums">+$19.8B</div>
+                                <p class="text-[11px] text-slate-500 mt-1">Swung +$47.0B from Jun 2023 (-$27.2B); peaked
+                                    at +$31.2B in Aug 2026.</p>
+                            </div>
+                        </div>
+
+                        <!-- KPI 3: CBE Net Reserves -->
+                        <div class="bg-slate-50 rounded-xl border border-slate-200 p-3.5 flex flex-col justify-between">
+                            <div class="flex items-center justify-between">
+                                <span class="text-[10px] font-bold uppercase tracking-wider text-slate-500">CBE Net
+                                    Reserves</span>
+                                <span
+                                    class="px-1.5 py-0.5 rounded text-[10px] font-mono bg-sky-50 text-sky-700 border border-sky-200">ALL-TIME
+                                    HIGH</span>
+                            </div>
+                            <div class="mt-2">
+                                <div id="macroKpiNir" class="text-2xl font-bold font-mono text-sky-600 tabular-nums">$57.57B</div>
+                                <p class="text-[11px] text-slate-500 mt-1">Covers ~8+ months of imports; absorbed Apr
+                                    2026 shock without depletion.</p>
+                            </div>
+                        </div>
+
+                        <!-- KPI 4: Hot Money & Vulnerability -->
+                        <div class="bg-slate-50 rounded-xl border border-amber-200 p-3.5 flex flex-col justify-between">
+                            <div class="flex items-center justify-between">
+                                <span class="text-[10px] font-bold uppercase tracking-wider text-slate-500">Hot Money /
+                                    NIR</span>
+                                <span id="macroKpiHotMoneyBadge"
+                                    class="px-1.5 py-0.5 rounded text-[10px] font-mono bg-amber-50 text-amber-700 border border-amber-200">WATCH
+                                    (61%)</span>
+                            </div>
+                            <div class="mt-2">
+                                <div id="macroKpiHotMoneyPct" class="text-2xl font-bold font-mono text-amber-600 tabular-nums">61.1%</div>
+                                <p class="text-[11px] text-slate-500 mt-1">$35.2B foreign T-bills; safely below 70%
+                                    danger threshold (was 83.6% in 2021).</p>
+                            </div>
+                        </div>
+
+                        <!-- KPI 5: Unencumbered Cushion -->
+                        <div
+                            class="bg-slate-50 rounded-xl border border-emerald-200 p-3.5 flex flex-col justify-between">
+                            <div class="flex items-center justify-between">
+                                <span class="text-[10px] font-bold uppercase tracking-wider text-slate-500">Net
+                                    Cushion</span>
+                                <span
+                                    class="px-1.5 py-0.5 rounded text-[10px] font-mono bg-emerald-50 text-emerald-700 border border-emerald-200">3.3×
+                                    2021</span>
+                            </div>
+                            <div class="mt-2">
+                                <div id="macroKpiCushion" class="text-2xl font-bold font-mono text-emerald-600 tabular-nums">$22.37B</div>
+                                <p class="text-[11px] text-slate-500 mt-1">38.9% of NIR unencumbered by carry debt (vs.
+                                    just $6.7B / 16.4% in Sep 2021).</p>
+                            </div>
+                        </div>
+
+                        <!-- KPI 6: 22-Yr Compounded Leaders -->
+                        <div class="bg-slate-50 rounded-xl border border-slate-200 p-3.5 flex flex-col justify-between">
+                            <div class="flex items-center justify-between">
+                                <span class="text-[10px] font-bold uppercase tracking-wider text-slate-500">22-Yr CAGR
+                                    Leader</span>
+                                <span
+                                    class="px-1.5 py-0.5 rounded text-[10px] font-mono bg-amber-50 text-amber-700 border border-amber-200">2005–2026</span>
+                            </div>
+                            <div class="mt-2">
+                                <div id="macroKpiCagrLeader" class="text-2xl font-bold font-mono text-amber-600 tabular-nums">+21.7%</div>
+                                <p class="text-[11px] text-slate-500 mt-1">Gold 24K (+21.7% CAGR) &amp; CI30 Net TR Fund
+                                    (+17.8% CAGR) beat inflation.</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- 5-Pillar Live Diagnostic Traffic Lights -->
+                    <div class="mt-6 grid grid-cols-1 md:grid-cols-5 gap-3">
+                        <div class="p-3.5 rounded-xl bg-emerald-50 border border-emerald-200">
+                            <div class="flex items-center justify-between text-xs font-bold text-emerald-800">
+                                <span>1. FX Flexibility</span>
+                                <span>GREEN</span>
+                            </div>
+                            <p class="text-[11px] text-slate-700 mt-1">
+                                Proven in Apr 2026: USD/EGP flexed +9.7% during -$16.9B carry exit instead of freezing,
+                                then mean-reverted.
+                            </p>
+                        </div>
+
+                        <div class="p-3.5 rounded-xl bg-emerald-50 border border-emerald-200">
+                            <div class="flex items-center justify-between text-xs font-bold text-emerald-800">
+                                <span>2. Banking NFAs</span>
+                                <span>GREEN</span>
+                            </div>
+                            <p class="text-[11px] text-slate-700 mt-1">
+                                +$19.8B system surplus means commercial banks hold net foreign liquidity rather than
+                                subsidizing exits.
+                            </p>
+                        </div>
+
+                        <div class="p-3.5 rounded-xl bg-amber-50 border border-amber-200">
+                            <div class="flex items-center justify-between text-xs font-bold text-amber-800">
+                                <span>3. Carry Concentration</span>
+                                <span>AMBER</span>
+                            </div>
+                            <p class="text-[11px] text-slate-700 mt-1">
+                                $35.2B (61.1% of NIR) is healthy today, but approaching the 70% caution zone—keep
+                                Gold/USD hedges active.
+                            </p>
+                        </div>
+
+                        <div class="p-3.5 rounded-xl bg-emerald-50 border border-emerald-200">
+                            <div class="flex items-center justify-between text-xs font-bold text-emerald-800">
+                                <span>4. Real Interest Yield</span>
+                                <span>GREEN</span>
+                            </div>
+                            <p class="text-[11px] text-slate-700 mt-1">
+                                20.0% CBE deposit rate exceeds ~12.3% inflation by ~750 bps, rewarding T-bills &amp;
+                                Money Market Funds.
+                            </p>
+                        </div>
+
+                        <div class="p-3.5 rounded-xl bg-sky-50 border border-sky-200">
+                            <div class="flex items-center justify-between text-xs font-bold text-sky-800">
+                                <span>5. Equity Earnings</span>
+                                <span>BULLISH</span>
+                            </div>
+                            <p class="text-[11px] text-slate-700 mt-1">
+                                CI30 Index Fund (+23.4% in 2026) benefits from gradual rate normalization and reinvested
+                                ~4.5% dividends.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- SUB-SECTION 2: EXTERNAL LIQUIDITY — BANKING NFAs & HOT MONEY (2016–2026) -->
+            <div id="macro-sec-liquidity" class="macro-subpanel hidden space-y-6">
+                <div
+                    class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 bg-white p-4 rounded-2xl border border-slate-200 shadow-sm">
+                    <div>
+                        <h3 class="text-base sm:text-lg font-bold text-slate-900">External Liquidity &amp; Devaluation
+                            Early-Warning Charts</h3>
+                        <p class="text-xs text-slate-500">Filter by macro cycle to inspect how Banking NFAs &amp; Hot
+                            Money/NIR ratios behaved before and after floats.</p>
+                    </div>
+                    <div id="macroLiqEraPills" class="flex flex-wrap gap-1.5"></div>
+                </div>
+
+                <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+                    <!-- Chart A: Banking Sector NFAs vs USD/EGP -->
+                    <div class="bg-white rounded-2xl border border-slate-200 p-4 sm:p-5 shadow-sm">
+                        <div class="pb-3 border-b border-slate-100">
+                            <span
+                                class="px-2 py-0.5 rounded text-[10px] font-bold uppercase tracking-wider bg-cyan-50 text-cyan-700 border border-cyan-200">
+                                Leading FX Indicator
+                            </span>
+                            <h4 class="text-sm sm:text-base font-bold text-slate-900 mt-1">
+                                Banking Sector Net Foreign Assets (NFA $B) vs. USD/EGP
+                            </h4>
+                            <p class="text-xs text-slate-500 mt-0.5">
+                                2021–2023 NFA collapse (-$27.2B) signaled forced devaluation; 2024–2026 surplus
+                                (+$19.8B) anchors FX stability.
+                            </p>
+                        </div>
+                        <div class="macro-chart-sub mt-3">
+                            <canvas id="macroNfaChart"></canvas>
+                        </div>
+                    </div>
+
+                    <!-- Chart B: Hot Money % of NIR vs USD/EGP -->
+                    <div class="bg-white rounded-2xl border border-slate-200 p-4 sm:p-5 shadow-sm">
+                        <div class="pb-3 border-b border-slate-100 flex items-start justify-between gap-2">
+                            <div>
+                                <span
+                                    class="px-2 py-0.5 rounded text-[10px] font-bold uppercase tracking-wider bg-amber-50 text-amber-700 border border-amber-200">
+                                    Vulnerability Threshold
+                                </span>
+                                <h4 class="text-sm sm:text-base font-bold text-slate-900 mt-1">
+                                    Hot Money (% of NIR) vs. Unencumbered Cushion (%) &amp; FX
+                                </h4>
+                                <p class="text-xs text-slate-500 mt-0.5">
+                                    Crossing 70% Hot Money / NIR (red dashed line) marks heightened sensitivity to
+                                    global shocks.
+                                </p>
+                            </div>
+                        </div>
+                        <div class="macro-chart-sub mt-3">
+                            <canvas id="macroVulnerabilityChart"></canvas>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- SUB-SECTION 3: 4-ASSET EGP PERFORMANCE BENCHMARK (2005–2026) -->
+            <div id="macro-sec-assets" class="macro-subpanel hidden space-y-6">
+                <!-- Chart C: Compounded 100 EGP Wealth Growth -->
+                <div class="bg-white rounded-2xl border border-slate-200 p-4 sm:p-6 shadow-sm">
+                    <div
+                        class="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-4 pb-4 border-b border-slate-100">
+                        <div>
+                            <span
+                                class="px-2 py-0.5 rounded text-[10px] font-bold uppercase tracking-wider bg-amber-50 text-amber-700 border border-amber-200">
+                                22-Year Compounding Engine
+                            </span>
+                            <h3 class="text-base sm:text-lg font-bold text-slate-900 mt-1">
+                                Compounded 100 EGP Wealth: Gold 24K vs. CI30 Fund (Net TR) vs. CBE Cash vs. USD
+                            </h3>
+                            <p class="text-xs text-slate-500 mt-0.5">
+                                Includes reinvested net dividends in <strong>CI30 Index Fund</strong> (~3,693 EGP vs.
+                                1,974 EGP ex-dividend price index).
+                            </p>
+                        </div>
+
+                        <div class="flex flex-wrap items-center gap-2">
+                            <select id="macroWealthStartYearSelect" aria-label="Select compounding base year"
+                                class="bg-slate-50 text-slate-900 text-xs font-mono font-semibold px-2.5 py-1.5 rounded-lg border border-slate-200 cursor-pointer focus:outline-none focus:ring-2 focus:ring-emerald-500">
+                                <option value="2005">Base: 2005 (22 Yrs)</option>
+                                <option value="2011">Base: 2011 (16 Yrs)</option>
+                                <option value="2016">Base: 2016 (11 Yrs)</option>
+                                <option value="2022">Base: 2022 (5 Yrs)</option>
+                            </select>
+
+                            <div class="inline-flex rounded-lg bg-slate-100 p-0.5 border border-slate-200">
+                                <button id="macroWealthLinearBtn" type="button"
+                                    class="px-2.5 py-1 rounded-md text-xs font-semibold bg-white text-slate-900 shadow-sm cursor-pointer">Linear</button>
+                                <button id="macroWealthLogBtn" type="button"
+                                    class="px-2.5 py-1 rounded-md text-xs font-semibold text-slate-500 hover:text-slate-900 cursor-pointer">Log</button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Live Terminal Wealth Pills -->
+                    <div
+                        class="grid grid-cols-2 sm:grid-cols-4 gap-2.5 py-3.5 border-b border-slate-100 text-xs font-mono">
+                        <div class="p-2.5 rounded-xl bg-amber-50 border border-amber-200">
+                            <span class="text-slate-500 block text-[10px]">GOLD 24K (EGP/g)</span>
+                            <strong id="macroWealthValGold" class="text-amber-700 text-sm">—</strong>
+                        </div>
+                        <div class="p-2.5 rounded-xl bg-emerald-50 border border-emerald-200">
+                            <span class="text-slate-500 block text-[10px]">CI30 FUND (NET TR)</span>
+                            <strong id="macroWealthValEgxFund" class="text-emerald-700 text-sm">—</strong>
+                        </div>
+                        <div class="p-2.5 rounded-xl bg-indigo-50 border border-indigo-200">
+                            <span class="text-slate-500 block text-[10px]">CBE DEPOSIT CASH</span>
+                            <strong id="macroWealthValCbe" class="text-indigo-700 text-sm">—</strong>
+                        </div>
+                        <div class="p-2.5 rounded-xl bg-sky-50 border border-sky-200">
+                            <span class="text-slate-500 block text-[10px]">USD CASH (EGP)</span>
+                            <strong id="macroWealthValUsd" class="text-sky-700 text-sm">—</strong>
+                        </div>
+                    </div>
+
+                    <div class="macro-chart-main mt-3">
+                        <canvas id="macroWealthChart"></canvas>
+                    </div>
+                </div>
+
+                <!-- Chart D: Annual Asset Winner Quilt Matrix (2005–2026) -->
+                <div class="bg-white rounded-2xl border border-slate-200 p-4 sm:p-6 shadow-sm">
+                    <div
+                        class="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-3 pb-4 border-b border-slate-100">
+                        <div>
+                            <span
+                                class="px-2 py-0.5 rounded text-[10px] font-bold uppercase tracking-wider bg-indigo-50 text-indigo-700 border border-indigo-200">
+                                Regime Rotation Proof
+                            </span>
+                            <h3 class="text-base sm:text-lg font-bold text-slate-900 mt-1">
+                                Annual Asset Winner Quilt Matrix (2005–2026)
+                            </h3>
+                            <p class="text-xs text-slate-500">
+                                Demonstrates why chasing last year's winner fails—and why systematic rebalancing wins
+                                across regimes.
+                            </p>
+                        </div>
+                        <div id="macroQuiltWinCounts" class="flex flex-wrap items-center gap-2 text-xs font-mono"></div>
+                    </div>
+
+                    <div class="mt-4 overflow-x-auto pb-2">
+                        <div id="macroQuiltMatrixContainer" class="min-w-[980px]"></div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- SUB-SECTION 4: ACTIONABLE RECOMMENDATIONS & INTERACTIVE DCA SIMULATOR -->
+            <div id="macro-sec-recommendations" class="macro-subpanel hidden space-y-6">
+                <div class="bg-white rounded-2xl border border-slate-200 p-5 sm:p-6 shadow-sm space-y-6">
+                    <div
+                        class="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-4 pb-4 border-b border-slate-100">
+                        <div>
+                            <span
+                                class="px-2.5 py-0.5 rounded-md text-[11px] font-bold uppercase tracking-wider bg-amber-50 text-amber-700 border border-amber-200">
+                                Actionable EGP Playbook
+                            </span>
+                            <h3 class="text-lg sm:text-xl font-bold text-slate-900 mt-1">
+                                Regime-Balanced Portfolio Builder &amp; Monthly DCA Planner
+                            </h3>
+                            <p class="text-xs text-slate-500 mt-0.5">
+                                Select your risk profile and enter your monthly investable savings (after a 3–6 month
+                                emergency fund) to calculate exact EGP bucket allocations and vehicles.
+                            </p>
+                        </div>
+
+                        <!-- Profile Selector Pills -->
+                        <div class="flex flex-wrap items-center gap-2" id="macroProfileSelector">
+                            <button type="button" data-macro-profile="conservative"
+                                class="macro-profile-btn px-3 py-1.5 rounded-lg text-xs font-semibold border transition cursor-pointer bg-slate-50 text-slate-600 border-slate-200 hover:bg-slate-100">
+                                Conservative (Capital Shield)
+                            </button>
+                            <button type="button" data-macro-profile="balanced"
+                                class="macro-profile-btn px-3 py-1.5 rounded-lg text-xs font-semibold border transition cursor-pointer bg-emerald-600 text-white border-emerald-600 shadow-sm">
+                                Balanced (Recommended)
+                            </button>
+                            <button type="button" data-macro-profile="growth"
+                                class="macro-profile-btn px-3 py-1.5 rounded-lg text-xs font-semibold border transition cursor-pointer bg-slate-50 text-slate-600 border-slate-200 hover:bg-slate-100">
+                                Growth (3–5+ Yr Horizon)
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Interactive Input + Donut + Bucket Breakdown -->
+                    <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-center">
+                        <!-- Left: Controls & Donut -->
+                        <div class="lg:col-span-5 space-y-4">
+                            <div class="bg-slate-50 p-4 rounded-xl border border-slate-200 space-y-3">
+                                <div>
+                                    <label for="macroMonthlySavingsInput"
+                                        class="block text-xs font-bold uppercase tracking-wider text-slate-500">
+                                        Monthly Investable Savings (EGP)
+                                    </label>
+                                    <div class="mt-2 flex items-center gap-2">
+                                        <input id="macroMonthlySavingsInput" type="number" min="1000" step="500"
+                                            value="20000"
+                                            class="w-full px-3.5 py-2 rounded-lg font-mono font-bold text-base bg-white border border-slate-200 text-slate-900 focus:outline-none focus:ring-2 focus:ring-emerald-500 tabular-nums" />
+                                        <span class="text-xs font-mono font-bold text-slate-500">EGP/mo</span>
+                                    </div>
+                                    <div class="flex flex-wrap gap-1.5 mt-2.5">
+                                        <button type="button" data-macro-preset="10000"
+                                            class="macro-preset-amt px-2.5 py-1 rounded-md text-[11px] font-mono bg-white border border-slate-200 hover:bg-emerald-50 hover:border-emerald-200 text-slate-700 cursor-pointer transition">10,000</button>
+                                        <button type="button" data-macro-preset="20000"
+                                            class="macro-preset-amt px-2.5 py-1 rounded-md text-[11px] font-mono bg-white border border-slate-200 hover:bg-emerald-50 hover:border-emerald-200 text-slate-700 cursor-pointer transition">20,000</button>
+                                        <button type="button" data-macro-preset="50000"
+                                            class="macro-preset-amt px-2.5 py-1 rounded-md text-[11px] font-mono bg-white border border-slate-200 hover:bg-emerald-50 hover:border-emerald-200 text-slate-700 cursor-pointer transition">50,000</button>
+                                        <button type="button" data-macro-preset="100000"
+                                            class="macro-preset-amt px-2.5 py-1 rounded-md text-[11px] font-mono bg-white border border-slate-200 hover:bg-emerald-50 hover:border-emerald-200 text-slate-700 cursor-pointer transition">100,000</button>
+                                    </div>
+                                </div>
+
+                                <!-- Live PulseSpend Budget Surplus Integration -->
+                                <div id="macroPulseSpendSyncBox"
+                                    class="pt-3 border-t border-slate-200/80 flex items-center justify-between gap-2">
+                                    <div class="min-w-0">
+                                        <span
+                                            class="block text-[10px] font-bold uppercase tracking-wider text-emerald-700">PulseSpend
+                                            Budget Remaining (This Month)</span>
+                                        <span id="macroPulseSpendSurplusText"
+                                            class="text-xs font-mono font-semibold text-slate-700">E£ 0</span>
+                                    </div>
+                                    <button id="macroUseSurplusBtn" type="button"
+                                        class="shrink-0 inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg text-[11px] font-semibold bg-emerald-600 text-white hover:bg-emerald-700 transition cursor-pointer">
+                                        <i data-lucide="arrow-up-right" class="w-3.5 h-3.5"></i>
+                                        <span>Use Budget Surplus</span>
+                                    </button>
+                                </div>
+                            </div>
+
+                            <div class="macro-chart-donut">
+                                <canvas id="macroAllocationDonutChart"></canvas>
+                            </div>
+                        </div>
+
+                        <!-- Right: 4 Actionable Execution Cards -->
+                        <div id="macroAllocationCards" class="lg:col-span-7 grid grid-cols-1 sm:grid-cols-2 gap-4">
+                            <!-- Injected dynamically via JS -->
+                        </div>
+                    </div>
+
+                    <!-- 4 Golden Rules Strip -->
+                    <div class="pt-4 border-t border-slate-100 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
+                        <div class="p-3.5 rounded-xl bg-slate-50 border border-slate-200">
+                            <div class="text-xs font-bold text-amber-700">Rule 1 · Watch the 70% + NFA Trigger</div>
+                            <p class="text-[11px] text-slate-600 mt-1 leading-relaxed">
+                                When Hot Money / NIR approaches 70%+ <strong>and</strong> Banking NFAs start falling
+                                while FX is frozen, trim fixed EGP cash into Gold &amp; export stocks early.
+                            </p>
+                        </div>
+                        <div class="p-3.5 rounded-xl bg-slate-50 border border-slate-200">
+                            <div class="text-xs font-bold text-emerald-700">Rule 2 · Buy Accumulating Index Funds</div>
+                            <p class="text-[11px] text-slate-600 mt-1 leading-relaxed">
+                                Use open-ended accumulating NAV funds (like <strong>CI30</strong>) rather than raw price
+                                charts so ~4.5% annual dividends compound automatically inside NAV.
+                            </p>
+                        </div>
+                        <div class="p-3.5 rounded-xl bg-slate-50 border border-slate-200">
+                            <div class="text-xs font-bold text-indigo-700">Rule 3 · Don't Chase Flexible FX Spikes</div>
+                            <p class="text-[11px] text-slate-600 mt-1 leading-relaxed">
+                                As April 2026 proved, under a flexible FX regime, +8–10% spikes during temporary
+                                geopolitical outflows tend to mean-revert once carry inflows return.
+                            </p>
+                        </div>
+                        <div class="p-3.5 rounded-xl bg-slate-50 border border-slate-200">
+                            <div class="text-xs font-bold text-sky-700">Rule 4 · Semi-Annual Rebalancing</div>
+                            <p class="text-[11px] text-slate-600 mt-1 leading-relaxed">
+                                Every 6 months, trim whichever bucket surged +10% above its target weight and redeploy
+                                into the lagging bucket—systematically selling high and buying low.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- SUB-SECTION 5: APPENDIX — MACRO PLAYBOOK, GLOSSARY & FULL LEDGERS -->
+            <div id="macro-sec-appendix" class="macro-subpanel hidden space-y-6">
+                <!-- Appendix Part A: Structured Macro Playbook & Key Lessons -->
+                <div class="bg-white rounded-2xl border border-slate-200 p-5 sm:p-6 shadow-sm space-y-5">
+                    <div class="pb-3 border-b border-slate-100">
+                        <span
+                            class="px-2.5 py-0.5 rounded-md text-[11px] font-bold uppercase tracking-wider bg-sky-50 text-sky-700 border border-sky-200">
+                            Appendix · Research Synthesis &amp; Glossary
+                        </span>
+                        <h3 class="text-lg sm:text-xl font-bold text-slate-900 mt-1">
+                            Key Analytical Takeaways, Macro Regimes &amp; Official Data Sources
+                        </h3>
+                    </div>
+
+                    <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+                        <div class="p-4 rounded-xl bg-slate-50 border border-slate-200 space-y-2">
+                            <h4 class="text-sm font-bold text-slate-900">A. The 3 Egyptian Macro Regimes</h4>
+                            <ul class="text-xs text-slate-600 space-y-1.5 leading-relaxed">
+                                <li><strong class="text-amber-700">1. FX / Inflation Shock (2016, 2022–24):</strong> EGP
+                                    devalues sharply; <strong>Gold &amp; USD</strong> reprice first, followed by
+                                    asset-heavy <strong>EGX 30</strong> exporters.</li>
+                                <li><strong class="text-indigo-700">2. High-Yield Stabilization (2018–19,
+                                        2025–26):</strong> FX stabilizes while CBE rates remain high (~16–20%+);
+                                    <strong>T-Bills &amp; Money Market Funds</strong> deliver high real yield.</li>
+                                <li><strong class="text-emerald-700">3. Rate-Cut Expansion (2005–07, 2012,
+                                        2026):</strong> Easing borrowing costs rotate liquidity from bank deposits into
+                                    <strong>EGX equities</strong>.</li>
+                            </ul>
+                        </div>
+
+                        <div class="p-4 rounded-xl bg-slate-50 border border-slate-200 space-y-2">
+                            <h4 class="text-sm font-bold text-slate-900">B. Why 2021 Predicted 2022–2024</h4>
+                            <p class="text-xs text-slate-600 leading-relaxed">
+                                In Sep 2021, foreign T-bill holdings hit <strong>$34.1B (83.6% of NIR)</strong> while
+                                USD/EGP stayed frozen at <strong>15.70</strong>. As Fed hikes triggered outflows,
+                                Egyptian commercial banks burned through their own foreign currency to keep the peg
+                                flat—collapsing Banking NFAs from <strong>+$10.8B</strong> to <strong>-$27.2B</strong>
+                                and making multi-step devaluation unavoidable.
+                            </p>
+                        </div>
+
+                        <div class="p-4 rounded-xl bg-slate-50 border border-slate-200 space-y-2">
+                            <h4 class="text-sm font-bold text-slate-900">C. Official Data Series &amp; Methodology</h4>
+                            <ul class="text-xs text-slate-600 space-y-1.5 leading-relaxed">
+                                <li><strong>CBE Monthly Statistical Bulletin:</strong> Tracks <em>Net International
+                                        Reserves (NIR)</em>, <em>Banking Sector NFAs</em>, and <em>Foreigners'
+                                        Investments in T-Bills</em>.</li>
+                                <li><strong>CI30 Net TR Modeling:</strong> Combines EGX 30 price return with
+                                    cycle-adjusted dividend yields (~4.0–5.5%), net of 10% dividend WHT (2014+) and
+                                    1.25% TER.</li>
+                                <li><strong>Unencumbered Cushion:</strong> <code
+                                        class="font-mono bg-slate-200/70 px-1 rounded">NIR − Hot Money</code> ($22.37B /
+                                    38.9% in Nov 2026).</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Appendix Part B: Complete Interactive Ledgers with Switcher & CSV Export -->
+                <div class="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden">
+                    <div
+                        class="p-4 sm:p-6 border-b border-slate-100 flex flex-col lg:flex-row lg:items-center lg:justify-between gap-4">
+                        <div class="flex flex-wrap items-center gap-2">
+                            <button type="button" id="macroLedgerAssetsBtn"
+                                class="px-3.5 py-2 rounded-lg text-xs font-bold bg-emerald-600 text-white shadow-sm cursor-pointer">
+                                Dataset 1: 4-Asset EGP Returns (2005–2026)
+                            </button>
+                            <button type="button" id="macroLedgerLiquidityBtn"
+                                class="px-3.5 py-2 rounded-lg text-xs font-bold bg-slate-100 text-slate-700 border border-slate-200 hover:bg-slate-200/70 cursor-pointer">
+                                Dataset 2: NFAs, Hot Money &amp; Reserves (2016–2026)
+                            </button>
+                        </div>
+
+                        <div class="flex flex-wrap items-center gap-2.5">
+                            <input id="macroAppendixSearchInput" type="text"
+                                placeholder="Search year, date, or macro event..."
+                                class="px-3 py-1.5 text-xs rounded-lg border border-slate-200 bg-slate-50 text-slate-900 focus:outline-none focus:ring-2 focus:ring-emerald-500" />
+                            <button id="macroExportActiveCsvBtn" type="button"
+                                class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold bg-slate-900 text-white hover:bg-slate-800 cursor-pointer transition">
+                                <i data-lucide="file-down" class="w-3.5 h-3.5 text-emerald-400"></i>
+                                Export Active CSV
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="overflow-x-auto">
+                        <div id="macroAppendixTableContainer"></div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
     </main>
 
     <!-- Footer -->
@@ -786,7 +1444,13 @@
                                 budgets: Object.assign({}, DEFAULT_BUDGETS, parsed.budgets || {}),
                                 sheetUrl: parsed.sheetUrl || '',
                                 sheetToken: parsed.sheetToken || '',
-                                lastSync: parsed.lastSync || ''
+                                lastSync: parsed.lastSync || '',
+                                macroProfile: parsed.macroProfile || 'balanced',
+                                macroMonthlySavings: Number(parsed.macroMonthlySavings) > 0 ? Number(parsed.macroMonthlySavings) : 20000,
+                                macroAssets: Array.isArray(parsed.macroAssets) && parsed.macroAssets.length ? parsed.macroAssets : null,
+                                macroLiquidity: Array.isArray(parsed.macroLiquidity) && parsed.macroLiquidity.length ? parsed.macroLiquidity : null,
+                                macroKpis: parsed.macroKpis && typeof parsed.macroKpis === 'object' ? parsed.macroKpis : null,
+                                macroLastSync: parsed.macroLastSync || ''
                             };
                         }
                     }
@@ -797,7 +1461,13 @@
                     budgets: Object.assign({}, DEFAULT_BUDGETS),
                     sheetUrl: '',
                     sheetToken: '',
-                    lastSync: ''
+                    lastSync: '',
+                    macroProfile: 'balanced',
+                    macroMonthlySavings: 20000,
+                    macroAssets: null,
+                    macroLiquidity: null,
+                    macroKpis: null,
+                    macroLastSync: ''
                 };
             }
 
@@ -1129,7 +1799,7 @@
             }
 
             function switchTab(tabName) {
-                const validTabs = ['overview', 'transactions', 'budgets', 'import'];
+                const validTabs = ['overview', 'transactions', 'budgets', 'import', 'macro'];
                 const targetTab = validTabs.includes(tabName) ? tabName : 'overview';
                 activeTab = targetTab;
                 try { localStorage.setItem('pulsespend_active_tab', targetTab); } catch (e) { }
@@ -1142,6 +1812,14 @@
                         btn.className = 'tab-btn px-3 py-1.5 rounded-lg text-xs sm:text-sm font-medium text-slate-600 hover:text-slate-900 hover:bg-slate-100 transition whitespace-nowrap';
                     }
                 });
+                const periodCtrl = document.getElementById('headerPeriodControl');
+                if (periodCtrl) {
+                    periodCtrl.classList.toggle('hidden', targetTab === 'macro');
+                }
+                if (targetTab === 'macro') {
+                    closePeriodPopover();
+                    requestAnimationFrame(() => renderActiveMacroSubtab());
+                }
             }
 
             function populateCardFilter() {
@@ -1165,6 +1843,8 @@
                 renderOverview();
                 renderTransactionsTable();
                 renderBudgets();
+                renderMacroHealthKpis();
+                updateMacroPulseSpendSurplus();
                 if (state.lastSync) {
                     document.getElementById('lastSyncLabel').textContent = 'Last synced: ' + state.lastSync;
                 }
@@ -2119,6 +2799,7 @@
                     statusEl.className = 'text-xs font-medium text-emerald-600';
                     statusEl.textContent = `Sync successful! Synced ${state.transactions.length} transactions.`;
                     showToast(`Sync successful! (${state.transactions.length} transactions)`);
+                    syncMacroFromGoogleSheet(true);
                 } catch (err) {
                     statusEl.className = 'text-xs font-medium text-rose-600';
                     statusEl.textContent = 'Sync failed: ' + (err.message || 'Check URL and token');
@@ -2278,8 +2959,980 @@
                 closeConfirm();
             });
 
+            // =========================================================================
+            // EGYPT MACRO HEALTH, LIQUIDITY & PORTFOLIO TERMINAL MODULE
+            // =========================================================================
+            const MACRO_RAW_ASSET_DATA = [
+                { year: 2005, usdRate: 5.74, usdGain: -5.9, goldPrice: 95, goldGain: 9.0, egxClose: 6324.70, egxPriceGain: 146.29, grossDivYield: 4.1, cbeRate: 8.75, note: 'Corridor launched; CI30 / EGX 30 surged +149.1% net TR while EGP firmed' },
+                { year: 2006, usdRate: 5.71, usdGain: -0.5, goldPrice: 117, goldGain: 22.4, egxClose: 6973.41, egxPriceGain: 10.26, grossDivYield: 4.3, cbeRate: 8.75, note: 'Global gold rally lifted 24K bullion +22.4% ahead of CI30 (+13.3%)' },
+                { year: 2007, usdRate: 5.53, usdGain: -3.2, goldPrice: 148, goldGain: 26.7, egxClose: 10549.74, egxPriceGain: 51.29, grossDivYield: 4.0, cbeRate: 9.00, note: 'Pre-GFC equity bull surge (+54.0% net TR) outpaced gold (+26.7%)' },
+                { year: 2008, usdRate: 5.51, usdGain: -0.4, goldPrice: 155, goldGain: 5.1, egxClose: 4596.49, egxPriceGain: -56.43, grossDivYield: 5.5, cbeRate: 11.50, note: 'GFC equity crash (-52.2% net TR); CBE deposit yield (11.50%) led all assets' },
+                { year: 2009, usdRate: 5.48, usdGain: -0.5, goldPrice: 193, goldGain: 24.2, egxClose: 6208.77, egxPriceGain: 35.08, grossDivYield: 4.8, cbeRate: 8.25, note: 'Post-GFC rebound lifted CI30 Index Fund (+38.6% net TR) and Gold (+24.2%)' },
+                { year: 2010, usdRate: 5.80, usdGain: 5.8, goldPrice: 264, goldGain: 36.8, egxClose: 7142.14, egxPriceGain: 15.03, grossDivYield: 4.5, cbeRate: 8.25, note: 'Gold surged +36.8% as USD/EGP ticked up +5.8%' },
+                { year: 2011, usdRate: 6.03, usdGain: 4.0, goldPrice: 302, goldGain: 14.4, egxClose: 3622.35, egxPriceGain: -49.28, grossDivYield: 5.4, cbeRate: 9.25, note: '2011 Revolution shock; Gold (+14.4%) and CBE cash preserved capital' },
+                { year: 2012, usdRate: 6.36, usdGain: 5.5, goldPrice: 331, goldGain: 9.7, egxClose: 5462.42, egxPriceGain: 50.80, grossDivYield: 4.6, cbeRate: 9.25, note: 'EGX relief rally propelled CI30 Index Fund (+54.2% net TR) to #1' },
+                { year: 2013, usdRate: 6.95, usdGain: 9.3, goldPrice: 267, goldGain: -19.5, egxClose: 6782.84, egxPriceGain: 24.17, grossDivYield: 4.4, cbeRate: 8.25, note: 'Global gold slump (-19.5%) contrasted with +27.3% CI30 net total return' },
+                { year: 2014, usdRate: 7.15, usdGain: 2.9, goldPrice: 272, goldGain: 1.9, egxClose: 8926.58, egxPriceGain: 31.61, grossDivYield: 4.2, cbeRate: 9.25, note: 'Subsidy reforms & optimism propelled CI30 Index Fund +34.1% net TR' },
+                { year: 2015, usdRate: 7.83, usdGain: 9.5, goldPrice: 266, goldGain: -2.0, egxClose: 7089.06, egxPriceGain: -20.58, grossDivYield: 4.8, cbeRate: 9.25, note: 'FX liquidity crunch; USD (+9.5%) and CBE Deposit (9.25%) led' },
+                { year: 2016, usdRate: 18.13, usdGain: 131.5, goldPrice: 668, goldGain: 150.7, egxClose: 12344.89, egxPriceGain: 76.20, grossDivYield: 4.1, cbeRate: 14.75, note: 'Nov 2016 EGP Float: Gold (+150.7%) and USD (+131.5%) surged; CI30 +78.6%' },
+                { year: 2017, usdRate: 17.78, usdGain: -1.9, goldPrice: 744, goldGain: 11.3, egxClose: 15019.14, egxPriceGain: 21.66, grossDivYield: 4.3, cbeRate: 18.75, note: 'CI30 Index Fund (+24.3% net TR) beat 18.75% CBE Deposit carry; USD dipped' },
+                { year: 2018, usdRate: 17.91, usdGain: 0.7, goldPrice: 737, goldGain: -0.9, egxClose: 13035.77, egxPriceGain: -13.21, grossDivYield: 4.7, cbeRate: 16.75, note: 'High-yield carry regime: CBE Deposit (16.75%) crushed all risk assets' },
+                { year: 2019, usdRate: 16.05, usdGain: -10.4, goldPrice: 782, goldGain: 6.2, egxClose: 13961.56, egxPriceGain: 7.10, grossDivYield: 4.9, cbeRate: 12.25, note: 'EGP firmed 10.4%; CBE Deposit (12.25%) edged out CI30 (+10.3% net TR)' },
+                { year: 2020, usdRate: 15.73, usdGain: -2.0, goldPrice: 959, goldGain: 22.6, egxClose: 10845.26, egxPriceGain: -22.32, grossDivYield: 5.2, cbeRate: 8.25, note: 'COVID-19 safe-haven demand pushed 24K Gold up +22.6%' },
+                { year: 2021, usdRate: 15.71, usdGain: -0.1, goldPrice: 923, goldGain: -3.7, egxClose: 11949.18, egxPriceGain: 10.18, grossDivYield: 5.0, cbeRate: 8.25, note: 'CI30 Index Fund (+13.4% net TR) outpaced 8.25% CBE floor with flat USD/EGP' },
+                { year: 2022, usdRate: 24.75, usdGain: 57.5, goldPrice: 1451, goldGain: 57.2, egxClose: 14598.53, egxPriceGain: 22.17, grossDivYield: 5.1, cbeRate: 16.25, note: '2022 EGP devaluations drove USD (+57.5%) & Gold (+57.2%) neck-and-neck' },
+                { year: 2023, usdRate: 30.90, usdGain: 24.8, goldPrice: 2053, goldGain: 41.5, egxClose: 24894.26, egxPriceGain: 70.53, grossDivYield: 4.4, cbeRate: 19.25, note: 'Inflation hedge boom propelled CI30 Index Fund (+73.2% net TR) ahead of Gold' },
+                { year: 2024, usdRate: 50.85, usdGain: 64.6, goldPrice: 4258, goldGain: 107.4, egxClose: 29740.58, egxPriceGain: 19.47, grossDivYield: 4.6, cbeRate: 27.25, note: 'March 2024 float & global bullion surge propelled Gold +107.4%' },
+                { year: 2025, usdRate: 47.60, usdGain: -6.4, goldPrice: 6677, goldGain: 56.8, egxClose: 42026.50, egxPriceGain: 41.31, grossDivYield: 4.5, cbeRate: 20.00, note: 'Global gold rally (+56.8% in EGP) & CI30 Index Fund (+44.1% net TR) led' },
+                { year: 2026, usdRate: 54.37, usdGain: 14.2, goldPrice: 6506, goldGain: -2.6, egxClose: 50725.00, egxPriceGain: 20.70, grossDivYield: 4.4, cbeRate: 20.00, note: 'Dec 2026: CI30 Index Fund (+23.4% net TR) beat 20.0% CBE yield & consolidating gold' }
+            ];
+
+            function getMacroAssetData() {
+                const raw = Array.isArray(state.macroAssets) && state.macroAssets.length ? state.macroAssets : MACRO_RAW_ASSET_DATA;
+                return raw.map(d => {
+                    const divTaxRate = Number(d.year) >= 2014 ? 0.10 : 0.0;
+                    const terFee = 1.25;
+                    const grossDivYield = Number(d.grossDivYield) || 0;
+                    const egxPriceGain = Number(d.egxPriceGain) || 0;
+                    const netDivLift = Number((grossDivYield * (1 - divTaxRate) - terFee).toFixed(2));
+                    const egxFundGain = Number((egxPriceGain + netDivLift).toFixed(2));
+                    return {
+                        year: Number(d.year),
+                        usdRate: Number(d.usdRate) || 0,
+                        usdGain: Number(d.usdGain) || 0,
+                        goldPrice: Number(d.goldPrice) || 0,
+                        goldGain: Number(d.goldGain) || 0,
+                        egxClose: Number(d.egxClose) || 0,
+                        egxPriceGain,
+                        grossDivYield,
+                        cbeRate: Number(d.cbeRate) || 0,
+                        note: String(d.note || ''),
+                        netDivLift,
+                        egxFundGain
+                    };
+                });
+            }
+
+            const MACRO_RAW_LIQUIDITY_DATA = [
+                { idx: 0, date: 'Oct 2016', shortLabel: 'Oct 16', era: 'float1', nir: 19.0, nfa: -11.8, hotMoney: 0.3, usdEgp: 8.88, context: 'Pre-float FX controls (8.88 EGP/USD); banking NFAs deep in deficit (-$11.8B)' },
+                { idx: 1, date: 'Dec 2016', shortLabel: 'Dec 16', era: 'float1', nir: 24.3, nfa: -6.2, hotMoney: 1.1, usdEgp: 18.13, context: 'Nov 3, 2016 EGP float (+104.2% USD/EGP) + 300 bps hike narrows NFA deficit' },
+                { idx: 2, date: 'Jun 2017', shortLabel: 'Jun 17', era: 'float1', nir: 31.3, nfa: 3.1, hotMoney: 10.4, usdEgp: 18.09, context: 'Banking NFAs turn positive (+$3.1B) as CBE hikes deposit rate to 18.75%' },
+                { idx: 3, date: 'Mar 2018', shortLabel: 'Mar 18', era: 'float1', nir: 42.6, nfa: 17.5, hotMoney: 23.1, usdEgp: 17.65, context: 'First-cycle peak ($23.1B Hot Money; +$17.5B NFAs) prior to EM selloff' },
+                { idx: 4, date: 'Dec 2018', shortLabel: 'Dec 18', era: 'float1', nir: 42.6, nfa: 9.8, hotMoney: 12.1, usdEgp: 17.91, context: 'EM contagion triggers -47.6% carry outflow; commercial bank NFAs absorb shock' },
+                { idx: 5, date: 'Dec 2019', shortLabel: 'Dec 19', era: 'float1', nir: 45.4, nfa: 21.4, hotMoney: 22.5, usdEgp: 16.05, context: 'Disinflation & EGP appreciation (-10.4% USD/EGP) lift banking NFAs to +$21.4B' },
+                { idx: 6, date: 'Feb 2020', shortLabel: 'Feb 20', era: 'crunch', nir: 45.5, nfa: 22.8, hotMoney: 27.8, usdEgp: 15.60, context: 'Pre-COVID peak in reserves ($45.5B), banking NFAs (+$22.8B) & carry ($27.8B)' },
+                { idx: 7, date: 'May 2020', shortLabel: 'May 20', era: 'crunch', nir: 36.0, nfa: 3.2, hotMoney: 10.4, usdEgp: 15.84, context: 'COVID-19 panic sparks -$17.4B Hot Money exit; banking NFAs plunge -$19.6B' },
+                { idx: 8, date: 'Dec 2020', shortLabel: 'Dec 20', era: 'crunch', nir: 40.1, nfa: 15.6, hotMoney: 25.4, usdEgp: 15.73, context: 'IMF SBA program & high real yields fuel V-shaped rebound in NFAs (+$15.6B)' },
+                { idx: 9, date: 'Sep 2021', shortLabel: 'Sep 21', era: 'crunch', nir: 40.8, nfa: 10.8, hotMoney: 34.1, usdEgp: 15.70, context: 'Peak vulnerability: Hot money hits 83.6% of NIR while NFAs begin rolling over' },
+                { idx: 10, date: 'Dec 2021', shortLabel: 'Dec 21', era: 'crunch', nir: 40.9, nfa: 3.4, hotMoney: 28.9, usdEgp: 15.71, context: 'Early Fed pivot drains -$5.2B carry; commercial banks subsidize exits at 15.71' },
+                { idx: 11, date: 'Mar 2022', shortLabel: 'Mar 22', era: 'crunch', nir: 37.1, nfa: -12.1, hotMoney: 13.5, usdEgp: 18.25, context: 'Ukraine war flight flips banking NFAs negative (-$12.1B) & forces Mar devaluation' },
+                { idx: 12, date: 'Aug 2022', shortLabel: 'Aug 22', era: 'crunch', nir: 33.1, nfa: -19.8, hotMoney: 7.6, usdEgp: 19.22, context: 'NIR troughs at $33.1B while banking NFA deficit deepens toward -$20B' },
+                { idx: 13, date: 'Jun 2023', shortLabel: 'Jun 23', era: 'crunch', nir: 34.8, nfa: -27.2, hotMoney: 9.8, usdEgp: 30.90, context: 'All-time worst banking NFA deficit (-$27.2B) & parallel FX freeze at 30.90' },
+                { idx: 14, date: 'Dec 2023', shortLabel: 'Dec 23', era: 'crunch', nir: 35.2, nfa: -27.0, hotMoney: 11.2, usdEgp: 30.90, context: 'Pre-Ras Al-Hikma & pre-float baseline with -$27.0B banking NFA deficit' },
+                { idx: 15, date: 'Mar 2024', shortLabel: 'Mar 24', era: 'post24', nir: 40.4, nfa: -4.2, hotMoney: 25.6, usdEgp: 47.30, context: 'Mar 6 EGP float (+53.1%), 600 bps hike & Ras Al-Hikma slash NFA deficit by $22.8B' },
+                { idx: 16, date: 'Jun 2024', shortLabel: 'Jun 24', era: 'post24', nir: 46.4, nfa: 13.0, hotMoney: 27.7, usdEgp: 48.03, context: 'Banking NFAs swing firmly positive (+$13.0B) for first time since Jan 2022' },
+                { idx: 17, date: 'Dec 2024', shortLabel: 'Dec 24', era: 'post24', nir: 47.1, nfa: 10.6, hotMoney: 30.5, usdEgp: 50.85, context: 'FX unification & positive banking NFA surplus (+$10.6B) anchor carry confidence' },
+                { idx: 18, date: 'Dec 2025', shortLabel: 'Dec 25', era: 'post24', nir: 51.5, nfa: 14.5, hotMoney: 35.8, usdEgp: 47.60, context: 'Remittances +29.6% lift NFAs to +$14.5B & firm EGP to 47.60 as NIR tops $51B' },
+                { idx: 19, date: 'Feb 2026', shortLabel: 'Feb 26', era: 'post24', nir: 52.8, nfa: 15.2, hotMoney: 39.1, usdEgp: 48.50, context: 'All-time record $39.1B carry stock & +$15.2B NFA buffer ahead of regional shock' },
+                { idx: 20, date: 'Apr 2026', shortLabel: 'Apr 26', era: 'post24', nir: 52.6, nfa: 9.4, hotMoney: 22.2, usdEgp: 53.20, context: 'Regional conflict triggers -$16.9B carry exit; flexible FX & NFA surplus absorb shock!' },
+                { idx: 21, date: 'Jun 2026', shortLabel: 'Jun 26', era: 'post24', nir: 53.1, nfa: 24.8, hotMoney: 36.4, usdEgp: 50.40, context: 'Post-de-escalation inflows rebuild NFAs to +$24.8B & pull USD/EGP back to 50.40' },
+                { idx: 22, date: 'Nov 2026', shortLabel: 'Nov 26', era: 'post24', nir: 57.57, nfa: 19.8, hotMoney: 35.2, usdEgp: 49.20, context: 'Record $57.57B NIR & +$19.8B banking NFA surplus (after Aug 2026 $31.2B 6-yr peak)' }
+            ];
+
+            function getMacroLiquidityData() {
+                const raw = Array.isArray(state.macroLiquidity) && state.macroLiquidity.length ? state.macroLiquidity : MACRO_RAW_LIQUIDITY_DATA;
+                return raw.map((d, i) => {
+                    const nir = Number(d.nir) || 0;
+                    const nfa = Number(d.nfa) || 0;
+                    const hotMoney = Number(d.hotMoney) || 0;
+                    const usdEgp = Number(d.usdEgp) || 0;
+                    const ratio = nir > 0 ? Number(((hotMoney / nir) * 100).toFixed(1)) : 0;
+                    const cushion = Number((nir - hotMoney).toFixed(2));
+                    const cushionPct = nir > 0 ? Number(((cushion / nir) * 100).toFixed(1)) : 0;
+                    return {
+                        idx: d.idx != null ? Number(d.idx) : i,
+                        date: String(d.date || ''),
+                        shortLabel: String(d.shortLabel || d.date || ''),
+                        era: String(d.era || 'post24'),
+                        nir,
+                        nfa,
+                        hotMoney,
+                        usdEgp,
+                        context: String(d.context || ''),
+                        ratio,
+                        cushion,
+                        cushionPct
+                    };
+                });
+            }
+
+            const MACRO_DEFAULT_KPIS = {
+                asOfLabel: 'As of Q4 2026 (Dec 2026) · 22-Year EGP Dataset · CBE, EGX 30 / CI30 & Bullion',
+                regimeDateBadge: 'Current Macro Regime · Dec 2026',
+                regimeNameBadge: 'Regime 2: High-Yield Flexible FX Stabilization',
+                healthScore: 78,
+                healthStatusShort: 'RESILIENT',
+                healthStatusLabel: 'RESILIENT / CONSTRUCTIVE',
+                healthPrevLabel: 'Up from 24/100 in Jun 2023',
+                cbeDepositRate: '20.00%',
+                cbeLendBadge: '21% Lend',
+                bankingNfa: '+$19.8B',
+                cbeNir: '$57.57B',
+                hotMoneyPct: '61.1%',
+                hotMoneyBadge: 'WATCH (61%)',
+                netCushion: '$22.37B',
+                cagrLeader: '+21.7%'
+            };
+
+            function renderMacroHealthKpis() {
+                const k = Object.assign({}, MACRO_DEFAULT_KPIS, state.macroKpis || {});
+                const setText = (id, val) => {
+                    const el = document.getElementById(id);
+                    if (el && val != null && val !== '') el.textContent = val;
+                };
+                const badgeEl = document.getElementById('macroHeaderBadge');
+                if (badgeEl) {
+                    badgeEl.innerHTML = `<span class="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse"></span> ${escapeHtml(k.healthStatusShort)} · ${escapeHtml(String(k.healthScore))}/100`;
+                }
+                setText('macroHeaderMeta', k.asOfLabel);
+                setText('macroRegimeDateBadge', k.regimeDateBadge);
+                setText('macroRegimeNameBadge', k.regimeNameBadge);
+                setText('macroHealthScoreVal', String(k.healthScore));
+                setText('macroHealthStatusLabel', k.healthStatusLabel);
+                setText('macroHealthPrevLabel', k.healthPrevLabel);
+                setText('macroKpiCbeRate', k.cbeDepositRate);
+                setText('macroKpiCbeLend', k.cbeLendBadge);
+                setText('macroKpiNfa', k.bankingNfa);
+                setText('macroKpiNir', k.cbeNir);
+                setText('macroKpiHotMoneyPct', k.hotMoneyPct);
+                setText('macroKpiHotMoneyBadge', k.hotMoneyBadge);
+                setText('macroKpiCushion', k.netCushion);
+                setText('macroKpiCagrLeader', k.cagrLeader);
+
+                const syncLbl = document.getElementById('macroLastSyncLabel');
+                if (syncLbl) {
+                    syncLbl.textContent = state.macroLastSync
+                        ? `Sheet cached: ${state.macroLastSync}`
+                        : 'Using cached baseline';
+                }
+            }
+
+            let isSyncingMacro = false;
+            async function syncMacroFromGoogleSheet(silent = false) {
+                if (isSyncingMacro) return;
+                const url = (state.sheetUrl || (urlInput && urlInput.value.trim()) || '').trim();
+                const token = (state.sheetToken || (tokenInput && tokenInput.value.trim()) || '').trim();
+                if (!url) {
+                    if (!silent) {
+                        switchTab('import');
+                        showToast('Enter your Google Apps Script Web App URL first');
+                    }
+                    return;
+                }
+
+                const btn = document.getElementById('macroSyncBtn');
+                const setBtnSpinning = (spinning) => {
+                    if (!btn) return;
+                    btn.disabled = spinning;
+                    btn.classList.toggle('opacity-60', spinning);
+                    btn.classList.toggle('cursor-not-allowed', spinning);
+                    const icon = btn.querySelector('svg, i');
+                    if (icon) icon.classList.toggle('animate-spin', spinning);
+                    const lbl = btn.querySelector('span');
+                    if (lbl) lbl.textContent = spinning ? 'Syncing...' : 'Sync Macro';
+                };
+
+                isSyncingMacro = true;
+                if (!silent) setBtnSpinning(true);
+                try {
+                    const sep = url.includes('?') ? '&' : '?';
+                    const fetchUrl = `${url}${sep}type=macro${token ? '&token=' + encodeURIComponent(token) : ''}`;
+                    const res = await fetch(fetchUrl);
+                    if (!res.ok) throw new Error('HTTP ' + res.status);
+                    const data = await res.json();
+                    if (data.error) throw new Error(data.error);
+
+                    const hasAssets = Array.isArray(data.assets) && data.assets.length > 0;
+                    const hasLiq = Array.isArray(data.liquidity) && data.liquidity.length > 0;
+                    const hasKpis = data.kpis && typeof data.kpis === 'object' && Object.keys(data.kpis).length > 0;
+
+                    if (!hasAssets && !hasLiq && !hasKpis) {
+                        if (!silent) showToast('Sheet returned no macro data (check ?type=macro handler)');
+                        return;
+                    }
+
+                    if (hasAssets) state.macroAssets = data.assets;
+                    if (hasLiq) state.macroLiquidity = data.liquidity;
+                    if (hasKpis) state.macroKpis = data.kpis;
+                    state.macroLastSync = data.lastUpdated ? String(data.lastUpdated) : new Date().toLocaleString();
+                    saveState();
+                    renderMacroHealthKpis();
+                    if (activeTab === 'macro') renderActiveMacroSubtab();
+                    if (!silent) showToast('Macro data synced & cached from Google Sheet');
+                } catch (err) {
+                    if (!silent) showToast('Macro sync failed: ' + (err.message || 'Check Apps Script'));
+                } finally {
+                    isSyncingMacro = false;
+                    if (!silent) setBtnSpinning(false);
+                }
+            }
+
+            const MACRO_PROFILES = {
+                conservative: {
+                    label: 'Conservative (Capital Preservation)',
+                    buckets: [
+                        { name: 'Fixed Income & Liquidity', pct: 55, color: '#6366F1', bg: 'bg-indigo-50 border-indigo-200 text-indigo-800', vehicles: '3M–12M Egyptian T-Bills, Daily Money Market Funds (AZ-Savings, BSecure), Bank CDs', role: 'Locks in ~20% nominal yield (~7.5% real) with daily/quarterly liquidity and minimal volatility.' },
+                        { name: 'Gold (24K / Gold Funds)', pct: 25, color: '#F59E0B', bg: 'bg-amber-50 border-amber-200 text-amber-800', vehicles: 'AZ-Gold / CI Gold Funds (monthly DCA) or 24K Bullion Bars (BTC / Selema for 3+ yr hold)', role: 'Long-term EGP purchasing-power shield (+21.7% CAGR since 2005).' },
+                        { name: 'EGX 30 Accumulating Fund', pct: 10, color: '#10B981', bg: 'bg-emerald-50 border-emerald-200 text-emerald-800', vehicles: 'CI30 (CI Capital EGX 30 Index Fund) or AZ-Equity via Thndr / Rumble / Bank', role: 'Captures dividend compounding (~4.5% gross yield) and rate-cut upside.' },
+                        { name: 'Hard Currency (USD)', pct: 10, color: '#0EA5E9', bg: 'bg-sky-50 border-sky-200 text-sky-800', vehicles: 'USD Money Market Funds, USD Bank Certificates, or Global S&P 500 ETFs', role: 'Emergency international liquidity buffer without idle paper-cash inflation drag.' }
+                    ]
+                },
+                balanced: {
+                    label: 'Balanced (Recommended Core)',
+                    buckets: [
+                        { name: 'Fixed Income & Liquidity', pct: 40, color: '#6366F1', bg: 'bg-indigo-50 border-indigo-200 text-indigo-800', vehicles: '3M–12M Egyptian T-Bills & Daily Money Market Funds (AZ-Savings, BSecure)', role: 'Captures high positive real yields today and supplies dry powder to rebalance into dips.' },
+                        { name: 'Gold (24K / Gold Funds)', pct: 25, color: '#F59E0B', bg: 'bg-amber-50 border-amber-200 text-amber-800', vehicles: 'AZ-Gold / CI Gold Funds (zero masna\'eya spread for monthly DCA) + 24K Bars', role: 'Protects against sudden external shocks whenever Hot Money / NIR nears 70%+.' },
+                        { name: 'EGX 30 Accumulating Fund', pct: 25, color: '#10B981', bg: 'bg-emerald-50 border-emerald-200 text-emerald-800', vehicles: 'CI30 Open-Ended EGX 30 Index Fund (reinvests dividends net of 10% WHT)', role: 'Compounding growth engine (+17.8% CAGR since 2005) as CBE eases rates.' },
+                        { name: 'Hard Currency (USD)', pct: 10, color: '#0EA5E9', bg: 'bg-sky-50 border-sky-200 text-sky-800', vehicles: 'USD Money Market Funds or Global Index ETFs', role: 'Dedicated FX buffer for imported goods, travel, or external tail risks.' }
+                    ]
+                },
+                growth: {
+                    label: 'Growth (3–5+ Year Horizon)',
+                    buckets: [
+                        { name: 'EGX 30 Accumulating Fund', pct: 40, color: '#10B981', bg: 'bg-emerald-50 border-emerald-200 text-emerald-800', vehicles: 'CI30 Index Fund + USD-earning EGX exporters (fertilizers, petrochemicals, logistics)', role: 'Maximum equity compounding & reinvested dividends across rate-cutting cycles.' },
+                        { name: 'Gold (24K / Gold Funds)', pct: 25, color: '#F59E0B', bg: 'bg-amber-50 border-amber-200 text-amber-800', vehicles: '24K Bullion Bars (BTC / Selema) & Gold Mutual Funds', role: 'Uncorrelated macro hedge against currency devaluation waves.' },
+                        { name: 'Fixed Income & Liquidity', pct: 25, color: '#6366F1', bg: 'bg-indigo-50 border-indigo-200 text-indigo-800', vehicles: 'Daily Money Market Funds & 91-Day T-Bills', role: 'Tactical cash reserve deployed into EGX pullbacks (-10% to -15% dips).' },
+                        { name: 'Hard Currency (USD)', pct: 10, color: '#0EA5E9', bg: 'bg-sky-50 border-sky-200 text-sky-800', vehicles: 'USD Money Market Funds / Global ETFs', role: 'Hard-currency diversification anchor.' }
+                    ]
+                }
+            };
+
+            const macroState = {
+                subtab: 'health',
+                liqEra: 'all',
+                wealthStartYear: 2005,
+                wealthScale: 'linear',
+                appendixDataset: 'assets',
+                appendixSearch: ''
+            };
+
+            let macroNfaChartInstance = null;
+            let macroVulnChartInstance = null;
+            let macroWealthChartInstance = null;
+            let macroDonutChartInstance = null;
+
+            function macroFormatPct(val, includePlus = true) {
+                const sign = val > 0 && includePlus ? '+' : '';
+                return `${sign}${val.toFixed(1)}%`;
+            }
+
+            function macroFormatBillions(val, decimals = 1, includePlus = false) {
+                const sign = val > 0 && includePlus ? '+' : val < 0 ? '-' : '';
+                return `${sign}$${Math.abs(val).toFixed(decimals)}B`;
+            }
+
+            function macroFormatNumber(val, decimals = 0) {
+                return Number(val).toLocaleString('en-US', {
+                    minimumFractionDigits: decimals,
+                    maximumFractionDigits: decimals
+                });
+            }
+
+            function getMacroTheme() {
+                return {
+                    grid: 'rgba(15, 23, 42, 0.08)',
+                    zero: 'rgba(15, 23, 42, 0.35)',
+                    tick: '#475569',
+                    tipBg: '#FFFFFF',
+                    tipTitle: '#0F172A',
+                    tipBody: '#334155',
+                    tipBorder: '#CBD5E1'
+                };
+            }
+
+            function getPulseSpendMonthlySurplus() {
+                const now = new Date();
+                const ymPrefix = `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, '0')}`;
+                const totalBudget = Object.values(state.budgets || {}).reduce((acc, v) => acc + (Number(v) || 0), 0);
+                const thisMonthSpent = state.transactions
+                    .filter(t => (t.date || '').slice(0, 7) === ymPrefix)
+                    .reduce((acc, t) => acc + (Number(t.amount) || 0), 0);
+                return totalBudget - thisMonthSpent;
+            }
+
+            function updateMacroPulseSpendSurplus() {
+                const textEl = document.getElementById('macroPulseSpendSurplusText');
+                const btnEl = document.getElementById('macroUseSurplusBtn');
+                if (!textEl || !btnEl) return;
+
+                const surplus = getPulseSpendMonthlySurplus();
+                if (surplus > 0) {
+                    textEl.textContent = formatMoney(surplus);
+                    textEl.className = 'text-xs font-mono font-semibold text-emerald-700';
+                    btnEl.disabled = false;
+                    btnEl.className = 'shrink-0 inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg text-[11px] font-semibold bg-emerald-600 text-white hover:bg-emerald-700 transition cursor-pointer';
+                } else {
+                    textEl.textContent = 'Current month budget fully used — enter a custom amount';
+                    textEl.className = 'text-[11px] text-slate-500';
+                    btnEl.disabled = true;
+                    btnEl.className = 'shrink-0 inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg text-[11px] font-semibold bg-slate-200 text-slate-400 cursor-not-allowed';
+                }
+            }
+
+            function renderMacroLiquidityEraPills() {
+                const eras = [
+                    { id: 'all', label: 'All (2016–2026)' },
+                    { id: 'float1', label: '2016–2019 Float' },
+                    { id: 'crunch', label: '2020–2023 Crunch' },
+                    { id: 'post24', label: '2024–2026 Resilience' }
+                ];
+                const container = document.getElementById('macroLiqEraPills');
+                if (!container) return;
+                container.innerHTML = '';
+                eras.forEach(e => {
+                    const active = macroState.liqEra === e.id;
+                    const btn = document.createElement('button');
+                    btn.type = 'button';
+                    btn.textContent = e.label;
+                    btn.className = active
+                        ? 'px-2.5 py-1 rounded-lg text-xs font-semibold bg-emerald-600 text-white shadow-sm cursor-pointer transition'
+                        : 'px-2.5 py-1 rounded-lg text-xs font-medium bg-slate-100 text-slate-600 hover:bg-slate-200 border border-slate-200 cursor-pointer transition';
+                    btn.addEventListener('click', () => {
+                        macroState.liqEra = e.id;
+                        renderMacroLiquidityEraPills();
+                        updateMacroLiquidityCharts();
+                    });
+                    container.appendChild(btn);
+                });
+            }
+
+            function updateMacroLiquidityCharts() {
+                const nfaCanvas = document.getElementById('macroNfaChart');
+                const vulnCanvas = document.getElementById('macroVulnerabilityChart');
+                if (!nfaCanvas || !vulnCanvas) return;
+
+                const theme = getMacroTheme();
+                const allLiquidity = getMacroLiquidityData();
+                const data = macroState.liqEra === 'all'
+                    ? allLiquidity
+                    : allLiquidity.filter(d => d.era === macroState.liqEra);
+
+                const labels = data.map(d => d.shortLabel);
+
+                if (macroNfaChartInstance) macroNfaChartInstance.destroy();
+                macroNfaChartInstance = new Chart(nfaCanvas.getContext('2d'), {
+                    type: 'bar',
+                    data: {
+                        labels,
+                        datasets: [
+                            {
+                                type: 'line',
+                                label: 'USD/EGP Spot',
+                                data: data.map(d => d.usdEgp),
+                                yAxisID: 'yFx',
+                                borderColor: '#7C3AED',
+                                borderWidth: 2.5,
+                                tension: 0.2,
+                                pointRadius: 3,
+                                order: 0
+                            },
+                            {
+                                type: 'bar',
+                                label: 'Banking NFAs ($B)',
+                                data: data.map(d => d.nfa),
+                                yAxisID: 'yNfa',
+                                backgroundColor: data.map(d => d.nfa >= 0 ? 'rgba(16, 185, 129, 0.8)' : 'rgba(244, 63, 94, 0.8)'),
+                                borderColor: data.map(d => d.nfa >= 0 ? '#059669' : '#E11D48'),
+                                borderWidth: 1,
+                                borderRadius: 4,
+                                order: 1
+                            }
+                        ]
+                    },
+                    options: {
+                        responsive: true,
+                        maintainAspectRatio: false,
+                        interaction: { mode: 'index', intersect: false },
+                        plugins: {
+                            legend: { display: false },
+                            tooltip: {
+                                backgroundColor: theme.tipBg,
+                                titleColor: theme.tipTitle,
+                                bodyColor: theme.tipBody,
+                                borderColor: theme.tipBorder,
+                                borderWidth: 1,
+                                callbacks: {
+                                    title: (items) => data[items[0].dataIndex].date,
+                                    label: (ctx) => {
+                                        const row = data[ctx.dataIndex];
+                                        return ctx.dataset.yAxisID === 'yFx'
+                                            ? ` USD/EGP: ${row.usdEgp.toFixed(2)} EGP`
+                                            : ` Banking NFA: ${macroFormatBillions(row.nfa, 1, true)}`;
+                                    },
+                                    afterBody: (items) => ['', data[items[0].dataIndex].context]
+                                }
+                            }
+                        },
+                        scales: {
+                            x: { grid: { display: false }, ticks: { color: theme.tick, font: { family: 'monospace', size: 10 }, maxRotation: 45 } },
+                            yNfa: {
+                                position: 'left',
+                                min: -32,
+                                max: 32,
+                                grid: {
+                                    color: (c) => (c.tick && c.tick.value === 0 ? theme.zero : theme.grid),
+                                    lineWidth: (c) => (c.tick && c.tick.value === 0 ? 2 : 1)
+                                },
+                                ticks: { color: theme.tick, font: { family: 'monospace', size: 10 }, callback: (v) => `${v > 0 ? '+' : v < 0 ? '-' : ''}$${Math.abs(v)}B` }
+                            },
+                            yFx: {
+                                position: 'right',
+                                min: 0,
+                                max: 60,
+                                grid: { drawOnChartArea: false },
+                                ticks: { color: '#7C3AED', font: { family: 'monospace', size: 10 }, callback: (v) => `${v} EGP` }
+                            }
+                        }
+                    }
+                });
+
+                if (macroVulnChartInstance) macroVulnChartInstance.destroy();
+                macroVulnChartInstance = new Chart(vulnCanvas.getContext('2d'), {
+                    type: 'line',
+                    data: {
+                        labels,
+                        datasets: [
+                            {
+                                label: 'Hot Money % of NIR',
+                                data: data.map(d => d.ratio),
+                                yAxisID: 'yPct',
+                                borderColor: '#D97706',
+                                backgroundColor: 'rgba(245, 158, 11, 0.14)',
+                                fill: true,
+                                borderWidth: 2.5,
+                                tension: 0.22,
+                                pointRadius: 3
+                            },
+                            {
+                                label: 'Unencumbered Cushion %',
+                                data: data.map(d => d.cushionPct),
+                                yAxisID: 'yPct',
+                                borderColor: '#059669',
+                                borderWidth: 2,
+                                borderDash: [4, 4],
+                                tension: 0.22,
+                                pointRadius: 2.5
+                            },
+                            {
+                                label: '70% Danger Threshold',
+                                data: data.map(() => 70),
+                                yAxisID: 'yPct',
+                                borderColor: 'rgba(225, 29, 72, 0.8)',
+                                borderWidth: 1.5,
+                                borderDash: [6, 4],
+                                pointRadius: 0
+                            },
+                            {
+                                label: 'USD/EGP Spot',
+                                data: data.map(d => d.usdEgp),
+                                yAxisID: 'yFx',
+                                borderColor: '#7C3AED',
+                                borderWidth: 2.25,
+                                tension: 0.18,
+                                pointRadius: 3
+                            }
+                        ]
+                    },
+                    options: {
+                        responsive: true,
+                        maintainAspectRatio: false,
+                        interaction: { mode: 'index', intersect: false },
+                        plugins: {
+                            legend: { display: false },
+                            tooltip: {
+                                backgroundColor: theme.tipBg,
+                                titleColor: theme.tipTitle,
+                                bodyColor: theme.tipBody,
+                                borderColor: theme.tipBorder,
+                                borderWidth: 1,
+                                filter: (i) => i.dataset.label !== '70% Danger Threshold',
+                                callbacks: {
+                                    title: (items) => data[items[0].dataIndex].date,
+                                    label: (ctx) => {
+                                        const row = data[ctx.dataIndex];
+                                        if (ctx.dataset.yAxisID === 'yFx') return ` USD/EGP: ${row.usdEgp.toFixed(2)} EGP`;
+                                        if (ctx.dataset.label.includes('Hot Money')) return ` Hot Money / NIR: ${row.ratio.toFixed(1)}% ($${row.hotMoney.toFixed(1)}B / $${row.nir.toFixed(2)}B)`;
+                                        return ` Net Cushion: ${row.cushionPct.toFixed(1)}% ($${row.cushion.toFixed(2)}B)`;
+                                    }
+                                }
+                            }
+                        },
+                        scales: {
+                            x: { grid: { display: false }, ticks: { color: theme.tick, font: { family: 'monospace', size: 10 }, maxRotation: 45 } },
+                            yPct: {
+                                position: 'left',
+                                min: 0,
+                                max: 100,
+                                grid: { color: theme.grid },
+                                ticks: { color: theme.tick, font: { family: 'monospace', size: 10 }, callback: (v) => `${v}%` }
+                            },
+                            yFx: {
+                                position: 'right',
+                                min: 0,
+                                max: 60,
+                                grid: { drawOnChartArea: false },
+                                ticks: { color: '#7C3AED', font: { family: 'monospace', size: 10 }, callback: (v) => `${v} EGP` }
+                            }
+                        }
+                    }
+                });
+            }
+
+            function updateMacroWealthChart() {
+                const canvas = document.getElementById('macroWealthChart');
+                if (!canvas) return;
+                const theme = getMacroTheme();
+                const subset = getMacroAssetData().filter(d => d.year >= macroState.wealthStartYear);
+                const labels = [`Start (${macroState.wealthStartYear})`, ...subset.map(d => String(d.year))];
+
+                const goldSeries = [100];
+                const egxFundSeries = [100];
+                const egxPriceSeries = [100];
+                const cbeSeries = [100];
+                const usdSeries = [100];
+
+                let curGold = 100, curFund = 100, curPrice = 100, curCbe = 100, curUsd = 100;
+                subset.forEach(d => {
+                    curGold *= (1 + d.goldGain / 100);
+                    curFund *= (1 + d.egxFundGain / 100);
+                    curPrice *= (1 + d.egxPriceGain / 100);
+                    curCbe *= (1 + d.cbeRate / 100);
+                    curUsd *= (1 + d.usdGain / 100);
+                    goldSeries.push(Number(curGold.toFixed(1)));
+                    egxFundSeries.push(Number(curFund.toFixed(1)));
+                    egxPriceSeries.push(Number(curPrice.toFixed(1)));
+                    cbeSeries.push(Number(curCbe.toFixed(1)));
+                    usdSeries.push(Number(curUsd.toFixed(1)));
+                });
+
+                document.getElementById('macroWealthValGold').textContent = `${macroFormatNumber(curGold, 0)} EGP`;
+                document.getElementById('macroWealthValEgxFund').textContent = `${macroFormatNumber(curFund, 0)} EGP`;
+                document.getElementById('macroWealthValCbe').textContent = `${macroFormatNumber(curCbe, 0)} EGP`;
+                document.getElementById('macroWealthValUsd').textContent = `${macroFormatNumber(curUsd, 0)} EGP`;
+
+                if (macroWealthChartInstance) macroWealthChartInstance.destroy();
+                macroWealthChartInstance = new Chart(canvas.getContext('2d'), {
+                    type: 'line',
+                    data: {
+                        labels,
+                        datasets: [
+                            { label: 'Gold 24K (EGP)', data: goldSeries, borderColor: '#D97706', borderWidth: 2.75, tension: 0.2, pointRadius: 2.5 },
+                            { label: 'CI30 Index Fund (Net TR)', data: egxFundSeries, borderColor: '#059669', borderWidth: 2.75, tension: 0.2, pointRadius: 2.5 },
+                            { label: 'EGX 30 Ex-Div Ref', data: egxPriceSeries, borderColor: '#0D9488', borderWidth: 1.75, borderDash: [4, 4], tension: 0.2, pointRadius: 0 },
+                            { label: 'CBE Deposit Cash', data: cbeSeries, borderColor: '#4F46E5', borderWidth: 2.25, borderDash: [6, 3], tension: 0.2, pointRadius: 2 },
+                            { label: 'USD Cash (EGP)', data: usdSeries, borderColor: '#0284C7', borderWidth: 2.25, tension: 0.2, pointRadius: 2 }
+                        ]
+                    },
+                    options: {
+                        responsive: true,
+                        maintainAspectRatio: false,
+                        interaction: { mode: 'index', intersect: false },
+                        plugins: {
+                            legend: {
+                                position: 'top',
+                                labels: { color: theme.tick, font: { family: 'monospace', size: 11 }, boxWidth: 14 }
+                            },
+                            tooltip: {
+                                backgroundColor: theme.tipBg,
+                                titleColor: theme.tipTitle,
+                                bodyColor: theme.tipBody,
+                                borderColor: theme.tipBorder,
+                                borderWidth: 1,
+                                itemSort: (a, b) => b.parsed.y - a.parsed.y,
+                                callbacks: {
+                                    label: (ctx) => ` ${ctx.dataset.label}: ${macroFormatNumber(ctx.parsed.y, 1)} EGP (${macroFormatPct(((ctx.parsed.y - 100) / 100) * 100)})`
+                                }
+                            }
+                        },
+                        scales: {
+                            x: { grid: { display: false }, ticks: { color: theme.tick, font: { family: 'monospace', size: 10 }, maxRotation: 45 } },
+                            y: {
+                                type: macroState.wealthScale,
+                                grid: { color: theme.grid },
+                                ticks: { color: theme.tick, font: { family: 'monospace', size: 10 }, callback: (v) => `${Number(v).toLocaleString('en-US')} EGP` }
+                            }
+                        }
+                    }
+                });
+            }
+
+            function renderMacroQuiltMatrix() {
+                const container = document.getElementById('macroQuiltMatrixContainer');
+                const winCountsEl = document.getElementById('macroQuiltWinCounts');
+                if (!container || !winCountsEl) return;
+
+                const meta = {
+                    gold: { short: 'Gold 24K', cls: 'bg-amber-50 text-amber-900 border-amber-200', dot: '#D97706' },
+                    egxFund: { short: 'CI30 Fund', cls: 'bg-emerald-50 text-emerald-900 border-emerald-200', dot: '#059669' },
+                    cbe: { short: 'CBE Cash', cls: 'bg-indigo-50 text-indigo-900 border-indigo-200', dot: '#4F46E5' },
+                    usd: { short: 'USD/EGP', cls: 'bg-sky-50 text-sky-900 border-sky-200', dot: '#0284C7' }
+                };
+                const wins = { gold: 0, egxFund: 0, cbe: 0, usd: 0 };
+
+                const rows = getMacroAssetData().map(d => {
+                    const ranked = [
+                        { k: 'gold', val: d.goldGain },
+                        { k: 'egxFund', val: d.egxFundGain },
+                        { k: 'cbe', val: d.cbeRate },
+                        { k: 'usd', val: d.usdGain }
+                    ].sort((a, b) => b.val - a.val);
+                    wins[ranked[0].k] += 1;
+                    return { year: d.year, ranked };
+                });
+
+                winCountsEl.innerHTML = Object.keys(meta).map(k => `
+                    <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md border ${meta[k].cls}">
+                        <span class="w-2 h-2 rounded-full" style="background-color:${meta[k].dot}"></span>
+                        <span>${meta[k].short}: <strong>${wins[k]}× #1</strong></span>
+                    </span>
+                `).join('');
+
+                let html = `<table class="w-full border-separate border-spacing-1 text-center"><thead><tr>
+                    <th class="w-16 text-[10px] font-bold uppercase text-slate-400 text-left pl-1">Rank</th>
+                    ${rows.map(r => `<th class="text-[11px] font-mono font-bold text-slate-700 py-1">${String(r.year).slice(2)}'<span class="block text-[9px] font-normal text-slate-400">${r.year}</span></th>`).join('')}
+                </tr></thead><tbody>`;
+
+                const labels = ['#1 Best', '#2', '#3', '#4 Lag'];
+                for (let i = 0; i < 4; i++) {
+                    html += `<tr><td class="text-left pl-1 text-[11px] font-mono font-semibold ${i === 0 ? 'text-amber-600' : 'text-slate-400'}">${labels[i]}</td>`;
+                    rows.forEach(r => {
+                        const item = r.ranked[i];
+                        const m = meta[item.k];
+                        html += `<td class="rounded-md border px-1 py-1.5 ${m.cls} ${i === 0 ? 'ring-1 ring-amber-400 font-bold' : 'opacity-90'}">
+                            <div class="text-[10px] leading-tight truncate">${m.short}</div>
+                            <div class="text-[10px] font-mono leading-tight mt-0.5">${macroFormatPct(item.val)}</div>
+                        </td>`;
+                    });
+                    html += `</tr>`;
+                }
+                html += `</tbody></table>`;
+                container.innerHTML = html;
+            }
+
+            function syncMacroProfileButtons() {
+                document.querySelectorAll('.macro-profile-btn').forEach(btn => {
+                    const active = btn.getAttribute('data-macro-profile') === state.macroProfile;
+                    btn.className = active
+                        ? 'macro-profile-btn px-3 py-1.5 rounded-lg text-xs font-semibold border transition cursor-pointer bg-emerald-600 text-white border-emerald-600 shadow-sm'
+                        : 'macro-profile-btn px-3 py-1.5 rounded-lg text-xs font-semibold border transition cursor-pointer bg-slate-50 text-slate-600 border-slate-200 hover:bg-slate-100';
+                });
+            }
+
+            function renderMacroRecommendations() {
+                const cardsEl = document.getElementById('macroAllocationCards');
+                const donutCanvas = document.getElementById('macroAllocationDonutChart');
+                if (!cardsEl || !donutCanvas) return;
+
+                const prof = MACRO_PROFILES[state.macroProfile] || MACRO_PROFILES.balanced;
+                const monthly = Math.max(0, Number(state.macroMonthlySavings) || 0);
+
+                cardsEl.innerHTML = prof.buckets.map(b => {
+                    const egpAmt = Math.round((monthly * b.pct) / 100);
+                    const annualAmt = egpAmt * 12;
+                    return `
+                        <div class="p-4 rounded-xl border ${b.bg} flex flex-col justify-between space-y-2">
+                            <div>
+                                <div class="flex items-center justify-between gap-2">
+                                    <span class="text-xs font-extrabold uppercase tracking-wider">${b.name}</span>
+                                    <span class="px-2 py-0.5 rounded font-mono text-xs font-bold bg-white/80 border border-slate-200/70">${b.pct}%</span>
+                                </div>
+                                <div class="mt-2 flex items-baseline justify-between font-mono">
+                                    <span class="text-xl font-extrabold text-slate-900 tabular-nums">${macroFormatNumber(egpAmt)} EGP<span class="text-xs font-normal text-slate-500">/mo</span></span>
+                                    <span class="text-[11px] text-slate-500 tabular-nums">${macroFormatNumber(annualAmt)} EGP/yr</span>
+                                </div>
+                            </div>
+                            <div class="text-[11px] text-slate-700 pt-2 border-t border-slate-200/80 space-y-1">
+                                <div><strong>Where to execute:</strong> ${b.vehicles}</div>
+                                <div class="text-slate-600"><strong>Macro role:</strong> ${b.role}</div>
+                            </div>
+                        </div>
+                    `;
+                }).join('');
+
+                const theme = getMacroTheme();
+                if (macroDonutChartInstance) macroDonutChartInstance.destroy();
+                macroDonutChartInstance = new Chart(donutCanvas.getContext('2d'), {
+                    type: 'doughnut',
+                    data: {
+                        labels: prof.buckets.map(b => `${b.name} (${b.pct}%)`),
+                        datasets: [{
+                            data: prof.buckets.map(b => b.pct),
+                            backgroundColor: prof.buckets.map(b => b.color),
+                            borderColor: '#FFFFFF',
+                            borderWidth: 3
+                        }]
+                    },
+                    options: {
+                        responsive: true,
+                        maintainAspectRatio: false,
+                        cutout: '64%',
+                        plugins: {
+                            legend: {
+                                position: 'bottom',
+                                labels: { color: theme.tick, font: { family: 'monospace', size: 10 }, boxWidth: 11 }
+                            }
+                        }
+                    }
+                });
+            }
+
+            function renderMacroAppendixTable() {
+                const container = document.getElementById('macroAppendixTableContainer');
+                if (!container) return;
+                const q = macroState.appendixSearch.trim().toLowerCase();
+
+                if (macroState.appendixDataset === 'assets') {
+                    const rows = getMacroAssetData().filter(r =>
+                        !q || String(r.year).includes(q) || r.note.toLowerCase().includes(q)
+                    );
+                    container.innerHTML = `
+                        <table class="w-full text-left border-collapse text-xs">
+                            <thead>
+                                <tr class="bg-slate-50 border-b border-slate-200 text-[11px] font-semibold uppercase text-slate-500">
+                                    <th class="py-3 px-3.5">Year</th>
+                                    <th class="py-3 px-3.5 text-right">Gold 24K (EGP/g)</th>
+                                    <th class="py-3 px-3.5 text-right">Gold Gain</th>
+                                    <th class="py-3 px-3.5 text-right">EGX 30 Close</th>
+                                    <th class="py-3 px-3.5 text-right">CI30 Fund (Net TR)</th>
+                                    <th class="py-3 px-3.5 text-right">CBE Deposit</th>
+                                    <th class="py-3 px-3.5 text-right">USD/EGP</th>
+                                    <th class="py-3 px-3.5 text-right">USD Gain</th>
+                                    <th class="py-3 px-3.5">Macro Context</th>
+                                </tr>
+                            </thead>
+                            <tbody class="divide-y divide-slate-100 font-mono">
+                                ${rows.map(r => `
+                                    <tr class="hover:bg-slate-50">
+                                        <td class="py-2.5 px-3.5 font-bold text-slate-900">${r.year}</td>
+                                        <td class="py-2.5 px-3.5 text-right text-slate-700">${macroFormatNumber(r.goldPrice)}</td>
+                                        <td class="py-2.5 px-3.5 text-right font-semibold ${r.goldGain >= 0 ? 'text-emerald-600' : 'text-rose-600'}">${macroFormatPct(r.goldGain)}</td>
+                                        <td class="py-2.5 px-3.5 text-right text-slate-700">${macroFormatNumber(r.egxClose, 2)}</td>
+                                        <td class="py-2.5 px-3.5 text-right font-bold ${r.egxFundGain >= 0 ? 'text-emerald-600' : 'text-rose-600'}">${macroFormatPct(r.egxFundGain)}</td>
+                                        <td class="py-2.5 px-3.5 text-right text-indigo-600">${r.cbeRate.toFixed(2)}%</td>
+                                        <td class="py-2.5 px-3.5 text-right text-slate-700">${r.usdRate.toFixed(2)}</td>
+                                        <td class="py-2.5 px-3.5 text-right font-semibold ${r.usdGain >= 0 ? 'text-sky-600' : 'text-rose-600'}">${macroFormatPct(r.usdGain)}</td>
+                                        <td class="py-2.5 px-3.5 font-sans text-slate-600">${escapeHtml(r.note)}</td>
+                                    </tr>
+                                `).join('')}
+                            </tbody>
+                        </table>
+                    `;
+                } else {
+                    const rows = getMacroLiquidityData().filter(r =>
+                        !q || r.date.toLowerCase().includes(q) || r.context.toLowerCase().includes(q)
+                    );
+                    container.innerHTML = `
+                        <table class="w-full text-left border-collapse text-xs">
+                            <thead>
+                                <tr class="bg-slate-50 border-b border-slate-200 text-[11px] font-semibold uppercase text-slate-500">
+                                    <th class="py-3 px-3.5">Date</th>
+                                    <th class="py-3 px-3.5 text-right">CBE NIR ($B)</th>
+                                    <th class="py-3 px-3.5 text-right">Banking NFA ($B)</th>
+                                    <th class="py-3 px-3.5 text-right">Hot Money ($B)</th>
+                                    <th class="py-3 px-3.5 text-right">Hot Money / NIR</th>
+                                    <th class="py-3 px-3.5 text-right">Net Cushion</th>
+                                    <th class="py-3 px-3.5 text-right">USD/EGP</th>
+                                    <th class="py-3 px-3.5">Regime Event</th>
+                                </tr>
+                            </thead>
+                            <tbody class="divide-y divide-slate-100 font-mono">
+                                ${rows.map(r => `
+                                    <tr class="hover:bg-slate-50">
+                                        <td class="py-2.5 px-3.5 font-bold text-slate-900 whitespace-nowrap">${escapeHtml(r.date)}</td>
+                                        <td class="py-2.5 px-3.5 text-right text-sky-600">$${r.nir.toFixed(2)}B</td>
+                                        <td class="py-2.5 px-3.5 text-right font-bold ${r.nfa >= 0 ? 'text-emerald-600' : 'text-rose-600'}">${macroFormatBillions(r.nfa, 1, true)}</td>
+                                        <td class="py-2.5 px-3.5 text-right text-amber-600">$${r.hotMoney.toFixed(1)}B</td>
+                                        <td class="py-2.5 px-3.5 text-right font-bold ${r.ratio >= 70 ? 'text-rose-600' : 'text-slate-700'}">${r.ratio.toFixed(1)}%</td>
+                                        <td class="py-2.5 px-3.5 text-right text-emerald-600">${r.cushionPct.toFixed(1)}% ($${r.cushion.toFixed(2)}B)</td>
+                                        <td class="py-2.5 px-3.5 text-right text-violet-600">${r.usdEgp.toFixed(2)}</td>
+                                        <td class="py-2.5 px-3.5 font-sans text-slate-600">${escapeHtml(r.context)}</td>
+                                    </tr>
+                                `).join('')}
+                            </tbody>
+                        </table>
+                    `;
+                }
+            }
+
+            function exportMacroActiveCsv() {
+                let csv = '';
+                let filename = '';
+                if (macroState.appendixDataset === 'assets') {
+                    filename = 'egypt_4_assets_2005_2026.csv';
+                    const headers = ['Year', 'Gold_24K_EGP', 'Gold_Gain_Pct', 'EGX30_Close', 'CI30_Fund_Net_TR_Pct', 'CBE_Deposit_Pct', 'USD_EGP', 'USD_Gain_Pct', 'Note'];
+                    const lines = getMacroAssetData().map(d => [d.year, d.goldPrice, d.goldGain, d.egxClose, d.egxFundGain, d.cbeRate, d.usdRate, d.usdGain, `"${d.note.replace(/"/g, '""')}"`].join(','));
+                    csv = [headers.join(','), ...lines].join('\n');
+                } else {
+                    filename = 'egypt_nfa_hot_money_reserves_2016_2026.csv';
+                    const headers = ['Date', 'CBE_NIR_USD_B', 'Banking_NFA_USD_B', 'Hot_Money_USD_B', 'Hot_Money_Pct_NIR', 'Net_Cushion_USD_B', 'USD_EGP', 'Context'];
+                    const lines = getMacroLiquidityData().map(d => [`"${d.date}"`, d.nir, d.nfa, d.hotMoney, d.ratio, d.cushion, d.usdEgp, `"${d.context.replace(/"/g, '""')}"`].join(','));
+                    csv = [headers.join(','), ...lines].join('\n');
+                }
+                downloadFile(filename, csv, 'text/csv;charset=utf-8;');
+                showToast(`Exported ${filename}`);
+            }
+
+            function renderActiveMacroSubtab() {
+                if (macroState.subtab === 'liquidity') {
+                    renderMacroLiquidityEraPills();
+                    updateMacroLiquidityCharts();
+                } else if (macroState.subtab === 'assets') {
+                    updateMacroWealthChart();
+                    renderMacroQuiltMatrix();
+                } else if (macroState.subtab === 'recommendations') {
+                    updateMacroPulseSpendSurplus();
+                    syncMacroProfileButtons();
+                    renderMacroRecommendations();
+                } else if (macroState.subtab === 'appendix') {
+                    renderMacroAppendixTable();
+                }
+            }
+
+            function switchMacroSubtab(subtabName) {
+                const validSubtabs = ['health', 'liquidity', 'assets', 'recommendations', 'appendix'];
+                const target = validSubtabs.includes(subtabName) ? subtabName : 'health';
+                macroState.subtab = target;
+
+                document.querySelectorAll('.macro-subpanel').forEach(p => p.classList.add('hidden'));
+                const panel = document.getElementById('macro-sec-' + target);
+                if (panel) panel.classList.remove('hidden');
+
+                document.querySelectorAll('.macro-subtab-btn').forEach(btn => {
+                    const active = btn.getAttribute('data-macro-tab') === target;
+                    btn.className = active
+                        ? 'macro-subtab-btn px-3 py-1.5 rounded-lg text-xs font-semibold transition cursor-pointer bg-emerald-600 text-white shadow-sm'
+                        : 'macro-subtab-btn px-3 py-1.5 rounded-lg text-xs font-medium transition cursor-pointer text-slate-600 hover:text-slate-900 hover:bg-slate-200/60';
+                });
+
+                requestAnimationFrame(() => renderActiveMacroSubtab());
+            }
+
+            function bindMacroEvents() {
+                document.querySelectorAll('.macro-subtab-btn').forEach(btn => {
+                    btn.addEventListener('click', () => {
+                        switchMacroSubtab(btn.getAttribute('data-macro-tab'));
+                    });
+                });
+
+                const wealthStartSel = document.getElementById('macroWealthStartYearSelect');
+                if (wealthStartSel) {
+                    wealthStartSel.addEventListener('change', (e) => {
+                        macroState.wealthStartYear = Number(e.target.value);
+                        updateMacroWealthChart();
+                    });
+                }
+
+                const linBtn = document.getElementById('macroWealthLinearBtn');
+                const logBtn = document.getElementById('macroWealthLogBtn');
+                if (linBtn && logBtn) {
+                    linBtn.addEventListener('click', () => {
+                        macroState.wealthScale = 'linear';
+                        linBtn.className = 'px-2.5 py-1 rounded-md text-xs font-semibold bg-white text-slate-900 shadow-sm cursor-pointer';
+                        logBtn.className = 'px-2.5 py-1 rounded-md text-xs font-semibold text-slate-500 hover:text-slate-900 cursor-pointer';
+                        updateMacroWealthChart();
+                    });
+                    logBtn.addEventListener('click', () => {
+                        macroState.wealthScale = 'logarithmic';
+                        logBtn.className = 'px-2.5 py-1 rounded-md text-xs font-semibold bg-white text-slate-900 shadow-sm cursor-pointer';
+                        linBtn.className = 'px-2.5 py-1 rounded-md text-xs font-semibold text-slate-500 hover:text-slate-900 cursor-pointer';
+                        updateMacroWealthChart();
+                    });
+                }
+
+                document.querySelectorAll('.macro-profile-btn').forEach(btn => {
+                    btn.addEventListener('click', () => {
+                        state.macroProfile = btn.getAttribute('data-macro-profile');
+                        saveState();
+                        syncMacroProfileButtons();
+                        renderMacroRecommendations();
+                    });
+                });
+
+                const amtInput = document.getElementById('macroMonthlySavingsInput');
+                if (amtInput) {
+                    amtInput.value = state.macroMonthlySavings;
+                    amtInput.addEventListener('input', (e) => {
+                        state.macroMonthlySavings = Math.max(0, Number(e.target.value) || 0);
+                        saveState();
+                        renderMacroRecommendations();
+                    });
+                }
+
+                document.querySelectorAll('.macro-preset-amt').forEach(btn => {
+                    btn.addEventListener('click', () => {
+                        const val = Number(btn.getAttribute('data-macro-preset'));
+                        if (amtInput) amtInput.value = val;
+                        state.macroMonthlySavings = val;
+                        saveState();
+                        renderMacroRecommendations();
+                    });
+                });
+
+                const useSurplusBtn = document.getElementById('macroUseSurplusBtn');
+                if (useSurplusBtn) {
+                    useSurplusBtn.addEventListener('click', () => {
+                        const surplus = Math.round(getPulseSpendMonthlySurplus());
+                        if (surplus <= 0) {
+                            showToast('No positive budget surplus this month');
+                            return;
+                        }
+                        if (amtInput) amtInput.value = surplus;
+                        state.macroMonthlySavings = surplus;
+                        saveState();
+                        renderMacroRecommendations();
+                        showToast(`Applied ${formatMoney(surplus)} monthly surplus to DCA planner`);
+                    });
+                }
+
+                const btnAssets = document.getElementById('macroLedgerAssetsBtn');
+                const btnLiq = document.getElementById('macroLedgerLiquidityBtn');
+                if (btnAssets && btnLiq) {
+                    btnAssets.addEventListener('click', () => {
+                        macroState.appendixDataset = 'assets';
+                        btnAssets.className = 'px-3.5 py-2 rounded-lg text-xs font-bold bg-emerald-600 text-white shadow-sm cursor-pointer';
+                        btnLiq.className = 'px-3.5 py-2 rounded-lg text-xs font-bold bg-slate-100 text-slate-700 border border-slate-200 hover:bg-slate-200/70 cursor-pointer';
+                        renderMacroAppendixTable();
+                    });
+                    btnLiq.addEventListener('click', () => {
+                        macroState.appendixDataset = 'liquidity';
+                        btnLiq.className = 'px-3.5 py-2 rounded-lg text-xs font-bold bg-emerald-600 text-white shadow-sm cursor-pointer';
+                        btnAssets.className = 'px-3.5 py-2 rounded-lg text-xs font-bold bg-slate-100 text-slate-700 border border-slate-200 hover:bg-slate-200/70 cursor-pointer';
+                        renderMacroAppendixTable();
+                    });
+                }
+
+                const searchInput = document.getElementById('macroAppendixSearchInput');
+                if (searchInput) {
+                    searchInput.addEventListener('input', (e) => {
+                        macroState.appendixSearch = e.target.value;
+                        renderMacroAppendixTable();
+                    });
+                }
+
+                const exportBtn = document.getElementById('macroExportActiveCsvBtn');
+                if (exportBtn) {
+                    exportBtn.addEventListener('click', exportMacroActiveCsv);
+                }
+
+                const syncBtn = document.getElementById('macroSyncBtn');
+                if (syncBtn) {
+                    syncBtn.addEventListener('click', () => syncMacroFromGoogleSheet(false));
+                }
+            }
+
             // Init
             populateCategorySelects();
+            bindMacroEvents();
             let savedTab = 'overview';
             try { savedTab = localStorage.getItem('pulsespend_active_tab') || 'overview'; } catch (e) { }
             switchTab(savedTab);
