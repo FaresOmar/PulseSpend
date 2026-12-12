@@ -646,6 +646,68 @@
 
             <!-- SUB-SECTION 1: CURRENT MACRO HEALTH & MAIN KPIs (Q4 2026) -->
             <div id="macro-sec-health" class="macro-subpanel space-y-6">
+                <!-- Macro Rewind / Historical Backtest Control Bar -->
+                <div id="macroRewindBar"
+                    class="bg-white rounded-2xl border border-slate-200 p-4 shadow-sm flex flex-col gap-3">
+                    <div class="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-3">
+                        <div class="flex items-center gap-2.5">
+                            <span
+                                class="w-8 h-8 rounded-lg bg-amber-50 text-amber-700 border border-amber-200 flex items-center justify-center shrink-0">
+                                <i data-lucide="history" class="w-4 h-4"></i>
+                            </span>
+                            <div>
+                                <div class="flex items-center gap-2">
+                                    <h3 class="text-xs sm:text-sm font-bold text-slate-900">Macro Time-Machine (Backtest Score &amp; Claims)</h3>
+                                    <span id="macroRewindModePill"
+                                        class="px-2 py-0.5 rounded-full text-[10px] font-bold uppercase tracking-wider bg-emerald-50 text-emerald-700 border border-emerald-200">LIVE</span>
+                                </div>
+                                <p class="text-[11px] text-slate-500">Pick any historical CBE snapshot (2016–2026) to recalculate the 0–100 Health Score, 5-pillar signals, and forward reality check.</p>
+                            </div>
+                        </div>
+
+                        <div class="flex flex-wrap items-center gap-1.5">
+                            <button id="macroRewindPrevBtn" type="button" title="Previous data point"
+                                class="px-2.5 py-1.5 rounded-lg text-xs font-medium bg-slate-100 text-slate-700 hover:bg-slate-200 border border-slate-200 transition cursor-pointer">
+                                ← Prev
+                            </button>
+                            <select id="macroRewindSelect" aria-label="Select historical macro data point"
+                                class="px-2.5 py-1.5 rounded-lg text-xs font-mono font-semibold bg-slate-50 text-slate-900 border border-slate-200 focus:outline-none focus:ring-2 focus:ring-emerald-500 cursor-pointer">
+                            </select>
+                            <button id="macroRewindNextBtn" type="button" title="Next data point"
+                                class="px-2.5 py-1.5 rounded-lg text-xs font-medium bg-slate-100 text-slate-700 hover:bg-slate-200 border border-slate-200 transition cursor-pointer">
+                                Next →
+                            </button>
+                            <button id="macroRewindResetBtn" type="button"
+                                class="hidden px-2.5 py-1.5 rounded-lg text-xs font-semibold bg-emerald-600 text-white hover:bg-emerald-700 transition cursor-pointer">
+                                Reset to Latest
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="flex flex-col sm:flex-row sm:items-center gap-3 pt-2 border-t border-slate-100">
+                        <div class="flex-1 flex items-center gap-2.5">
+                            <span class="text-[10px] font-mono text-slate-400 shrink-0">Oct 16</span>
+                            <input id="macroRewindSlider" type="range" min="0" max="22" value="22"
+                                aria-label="Scrub historical macro timeline"
+                                class="w-full accent-emerald-600 cursor-pointer h-1.5 bg-slate-200 rounded-lg" />
+                            <span id="macroRewindEndLabel" class="text-[10px] font-mono text-slate-400 shrink-0">Nov 26</span>
+                        </div>
+                        <div class="flex flex-wrap items-center gap-1 shrink-0">
+                            <span class="text-[10px] font-bold uppercase tracking-wider text-slate-400 mr-1">Stress Tests:</span>
+                            <button type="button" data-rewind-date="Sep 2021"
+                                class="macro-rewind-preset px-2 py-1 rounded-md text-[11px] font-mono font-medium bg-slate-100 text-slate-700 hover:bg-amber-50 hover:text-amber-800 border border-slate-200 transition cursor-pointer">Sep 2021</button>
+                            <button type="button" data-rewind-date="Jun 2023"
+                                class="macro-rewind-preset px-2 py-1 rounded-md text-[11px] font-mono font-medium bg-slate-100 text-slate-700 hover:bg-rose-50 hover:text-rose-800 border border-slate-200 transition cursor-pointer">Jun 2023</button>
+                            <button type="button" data-rewind-date="Mar 2024"
+                                class="macro-rewind-preset px-2 py-1 rounded-md text-[11px] font-mono font-medium bg-slate-100 text-slate-700 hover:bg-sky-50 hover:text-sky-800 border border-slate-200 transition cursor-pointer">Mar 2024</button>
+                            <button type="button" data-rewind-date="Apr 2026"
+                                class="macro-rewind-preset px-2 py-1 rounded-md text-[11px] font-mono font-medium bg-slate-100 text-slate-700 hover:bg-emerald-50 hover:text-emerald-800 border border-slate-200 transition cursor-pointer">Apr 2026</button>
+                            <button type="button" data-rewind-date="LATEST"
+                                class="macro-rewind-preset px-2 py-1 rounded-md text-[11px] font-mono font-semibold bg-emerald-50 text-emerald-700 hover:bg-emerald-100 border border-emerald-200 transition cursor-pointer">Latest</button>
+                        </div>
+                    </div>
+                </div>
+
                 <div class="bg-white rounded-2xl border border-slate-200 p-5 sm:p-6 shadow-sm">
                     <div class="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-6">
                         <div class="space-y-2 max-w-3xl">
@@ -662,7 +724,7 @@
                             <h3 class="text-xl sm:text-2xl font-bold text-slate-900">
                                 Egypt External Liquidity &amp; Monetary Health Scorecard
                             </h3>
-                            <p class="text-xs sm:text-sm text-slate-600 leading-relaxed">
+                            <p id="macroBannerSummary" class="text-xs sm:text-sm text-slate-600 leading-relaxed">
                                 Unlike 2021–2023—when a frozen USD/EGP peg drained banking NFAs to <strong
                                     class="text-rose-600">-$27.2B</strong> and made devaluation inevitable—Egypt enters
                                 end-2026 with <strong class="text-emerald-600">+$19.8B in Banking NFAs</strong>, record
@@ -674,11 +736,11 @@
                         </div>
 
                         <!-- Composite Health Score Gauge Card -->
-                        <div
+                        <div id="macroScoreGaugeCard"
                             class="shrink-0 bg-slate-50 rounded-xl border border-emerald-200 p-4 sm:p-5 flex items-center gap-4 min-w-[260px]">
-                            <div
+                            <div id="macroScoreCircle"
                                 class="relative w-16 h-16 flex items-center justify-center rounded-full border-4 border-emerald-200 bg-emerald-50">
-                                <span class="text-xl font-extrabold font-mono text-emerald-700"><span id="macroHealthScoreVal">78</span><span
+                                <span id="macroScoreTextWrap" class="text-xl font-extrabold font-mono text-emerald-700"><span id="macroHealthScoreVal">78</span><span
                                         class="text-xs">/100</span></span>
                             </div>
                             <div>
@@ -705,7 +767,7 @@
                             </div>
                             <div class="mt-2">
                                 <div id="macroKpiCbeRate" class="text-2xl font-bold font-mono text-indigo-600 tabular-nums">20.00%</div>
-                                <p class="text-[11px] text-slate-500 mt-1">Positive real yield (~+7% over inflation);
+                                <p id="macroKpiCbeSub" class="text-[11px] text-slate-500 mt-1">Positive real yield (~+7% over inflation);
                                     cut 725 bps from 27.25% peak.</p>
                             </div>
                         </div>
@@ -715,12 +777,12 @@
                             <div class="flex items-center justify-between">
                                 <span class="text-[10px] font-bold uppercase tracking-wider text-slate-500">Banking
                                     NFAs</span>
-                                <span
+                                <span id="macroKpiNfaBadge"
                                     class="px-1.5 py-0.5 rounded text-[10px] font-mono bg-emerald-50 text-emerald-700 border border-emerald-200">SURPLUS</span>
                             </div>
                             <div class="mt-2">
                                 <div id="macroKpiNfa" class="text-2xl font-bold font-mono text-cyan-700 tabular-nums">+$19.8B</div>
-                                <p class="text-[11px] text-slate-500 mt-1">Swung +$47.0B from Jun 2023 (-$27.2B); peaked
+                                <p id="macroKpiNfaSub" class="text-[11px] text-slate-500 mt-1">Swung +$47.0B from Jun 2023 (-$27.2B); peaked
                                     at +$31.2B in Aug 2026.</p>
                             </div>
                         </div>
@@ -730,13 +792,13 @@
                             <div class="flex items-center justify-between">
                                 <span class="text-[10px] font-bold uppercase tracking-wider text-slate-500">CBE Net
                                     Reserves</span>
-                                <span
+                                <span id="macroKpiNirBadge"
                                     class="px-1.5 py-0.5 rounded text-[10px] font-mono bg-sky-50 text-sky-700 border border-sky-200">ALL-TIME
                                     HIGH</span>
                             </div>
                             <div class="mt-2">
                                 <div id="macroKpiNir" class="text-2xl font-bold font-mono text-sky-600 tabular-nums">$57.57B</div>
-                                <p class="text-[11px] text-slate-500 mt-1">Covers ~8+ months of imports; absorbed Apr
+                                <p id="macroKpiNirSub" class="text-[11px] text-slate-500 mt-1">Covers ~8+ months of imports; absorbed Apr
                                     2026 shock without depletion.</p>
                             </div>
                         </div>
@@ -752,7 +814,7 @@
                             </div>
                             <div class="mt-2">
                                 <div id="macroKpiHotMoneyPct" class="text-2xl font-bold font-mono text-amber-600 tabular-nums">61.1%</div>
-                                <p class="text-[11px] text-slate-500 mt-1">$35.2B foreign T-bills; safely below 70%
+                                <p id="macroKpiHotMoneySub" class="text-[11px] text-slate-500 mt-1">$35.2B foreign T-bills; safely below 70%
                                     danger threshold (was 83.6% in 2021).</p>
                             </div>
                         </div>
@@ -763,89 +825,40 @@
                             <div class="flex items-center justify-between">
                                 <span class="text-[10px] font-bold uppercase tracking-wider text-slate-500">Net
                                     Cushion</span>
-                                <span
+                                <span id="macroKpiCushionBadge"
                                     class="px-1.5 py-0.5 rounded text-[10px] font-mono bg-emerald-50 text-emerald-700 border border-emerald-200">3.3×
                                     2021</span>
                             </div>
                             <div class="mt-2">
                                 <div id="macroKpiCushion" class="text-2xl font-bold font-mono text-emerald-600 tabular-nums">$22.37B</div>
-                                <p class="text-[11px] text-slate-500 mt-1">38.9% of NIR unencumbered by carry debt (vs.
+                                <p id="macroKpiCushionSub" class="text-[11px] text-slate-500 mt-1">38.9% of NIR unencumbered by carry debt (vs.
                                     just $6.7B / 16.4% in Sep 2021).</p>
                             </div>
                         </div>
 
-                        <!-- KPI 6: 22-Yr Compounded Leaders -->
+                        <!-- KPI 6: 22-Yr Compounded Leaders / Rewind FX & Winner -->
                         <div class="bg-slate-50 rounded-xl border border-slate-200 p-3.5 flex flex-col justify-between">
                             <div class="flex items-center justify-between">
-                                <span class="text-[10px] font-bold uppercase tracking-wider text-slate-500">22-Yr CAGR
+                                <span id="macroKpiCagrTitle" class="text-[10px] font-bold uppercase tracking-wider text-slate-500">22-Yr CAGR
                                     Leader</span>
-                                <span
+                                <span id="macroKpiCagrBadge"
                                     class="px-1.5 py-0.5 rounded text-[10px] font-mono bg-amber-50 text-amber-700 border border-amber-200">2005–2026</span>
                             </div>
                             <div class="mt-2">
                                 <div id="macroKpiCagrLeader" class="text-2xl font-bold font-mono text-amber-600 tabular-nums">+21.7%</div>
-                                <p class="text-[11px] text-slate-500 mt-1">Gold 24K (+21.7% CAGR) &amp; CI30 Net TR Fund
+                                <p id="macroKpiCagrSub" class="text-[11px] text-slate-500 mt-1">Gold 24K (+21.7% CAGR) &amp; CI30 Net TR Fund
                                     (+17.8% CAGR) beat inflation.</p>
                             </div>
                         </div>
                     </div>
 
                     <!-- 5-Pillar Live Diagnostic Traffic Lights -->
-                    <div class="mt-6 grid grid-cols-1 md:grid-cols-5 gap-3">
-                        <div class="p-3.5 rounded-xl bg-emerald-50 border border-emerald-200">
-                            <div class="flex items-center justify-between text-xs font-bold text-emerald-800">
-                                <span>1. FX Flexibility</span>
-                                <span>GREEN</span>
-                            </div>
-                            <p class="text-[11px] text-slate-700 mt-1">
-                                Proven in Apr 2026: USD/EGP flexed +9.7% during -$16.9B carry exit instead of freezing,
-                                then mean-reverted.
-                            </p>
-                        </div>
+                    <div id="macroPillarsGrid" class="mt-6 grid grid-cols-1 md:grid-cols-5 gap-3">
+                    </div>
 
-                        <div class="p-3.5 rounded-xl bg-emerald-50 border border-emerald-200">
-                            <div class="flex items-center justify-between text-xs font-bold text-emerald-800">
-                                <span>2. Banking NFAs</span>
-                                <span>GREEN</span>
-                            </div>
-                            <p class="text-[11px] text-slate-700 mt-1">
-                                +$19.8B system surplus means commercial banks hold net foreign liquidity rather than
-                                subsidizing exits.
-                            </p>
-                        </div>
-
-                        <div class="p-3.5 rounded-xl bg-amber-50 border border-amber-200">
-                            <div class="flex items-center justify-between text-xs font-bold text-amber-800">
-                                <span>3. Carry Concentration</span>
-                                <span>AMBER</span>
-                            </div>
-                            <p class="text-[11px] text-slate-700 mt-1">
-                                $35.2B (61.1% of NIR) is healthy today, but approaching the 70% caution zone—keep
-                                Gold/USD hedges active.
-                            </p>
-                        </div>
-
-                        <div class="p-3.5 rounded-xl bg-emerald-50 border border-emerald-200">
-                            <div class="flex items-center justify-between text-xs font-bold text-emerald-800">
-                                <span>4. Real Interest Yield</span>
-                                <span>GREEN</span>
-                            </div>
-                            <p class="text-[11px] text-slate-700 mt-1">
-                                20.0% CBE deposit rate exceeds ~12.3% inflation by ~750 bps, rewarding T-bills &amp;
-                                Money Market Funds.
-                            </p>
-                        </div>
-
-                        <div class="p-3.5 rounded-xl bg-sky-50 border border-sky-200">
-                            <div class="flex items-center justify-between text-xs font-bold text-sky-800">
-                                <span>5. Equity Earnings</span>
-                                <span>BULLISH</span>
-                            </div>
-                            <p class="text-[11px] text-slate-700 mt-1">
-                                CI30 Index Fund (+23.4% in 2026) benefits from gradual rate normalization and reinvested
-                                ~4.5% dividends.
-                            </p>
-                        </div>
+                    <!-- Forward Reality Check (Shown when rewound to a past data point) -->
+                    <div id="macroForwardCheckBox"
+                        class="hidden mt-5 p-4 rounded-xl bg-slate-50 border border-slate-200 space-y-2.5">
                     </div>
                 </div>
             </div>
@@ -1843,6 +1856,7 @@
                 renderOverview();
                 renderTransactionsTable();
                 renderBudgets();
+                populateMacroRewindControls();
                 renderMacroHealthKpis();
                 updateMacroPulseSpendSurplus();
                 if (state.lastSync) {
@@ -3084,30 +3098,376 @@
                 cagrLeader: '+21.7%'
             };
 
+            const macroState = {
+                subtab: 'health',
+                rewindIdx: null,
+                liqEra: 'all',
+                wealthStartYear: 2005,
+                wealthScale: 'linear',
+                appendixDataset: 'assets',
+                appendixSearch: ''
+            };
+
+            function macroClamp(val, min, max) {
+                return Math.max(min, Math.min(max, val));
+            }
+
+            function computeMacroHealthModel(point, prevPoint, assetRow) {
+                const nfa = Number(point.nfa) || 0;
+                const nir = Number(point.nir) || 0;
+                const hotMoney = Number(point.hotMoney) || 0;
+                const ratio = Number(point.ratio) || 0;
+                const cushion = Number(point.cushion) || 0;
+                const cbeRate = assetRow ? Number(assetRow.cbeRate) : 20.0;
+                const nfaDelta = prevPoint ? Number((nfa - (Number(prevPoint.nfa) || 0)).toFixed(1)) : 0;
+
+                // Pillar 1: Banking Sector NFAs (0–25 pts)
+                const p1 = macroClamp(Math.round(((nfa + 30) / 55) * 25), 0, 25);
+                const p1Sig = p1 >= 17 ? 'GREEN' : p1 >= 10 ? 'AMBER' : 'RED';
+
+                // Pillar 2: Carry Concentration / Hot Money % NIR (0–25 pts; capped at 8 if NFAs < 0)
+                let p2 = macroClamp(Math.round(((90 - ratio) / 60) * 25), 0, 25);
+                if (nfa < 0) p2 = Math.min(p2, 8);
+                const p2Sig = p2 >= 16 ? 'GREEN' : p2 >= 10 ? 'AMBER' : 'RED';
+
+                // Pillar 3: Unencumbered Cushion $B (0–20 pts; halved if NFAs < -10)
+                let p3 = macroClamp(Math.round(((cushion - 5) / 22) * 20), 0, 20);
+                if (nfa < -10) p3 = Math.round(p3 * 0.5);
+                const p3Sig = p3 >= 14 ? 'GREEN' : p3 >= 8 ? 'AMBER' : 'RED';
+
+                // Pillar 4: CBE Net Reserves $B (0–15 pts)
+                const p4 = macroClamp(Math.round(((nir - 20) / 38) * 15), 0, 15);
+                const p4Sig = p4 >= 11 ? 'GREEN' : p4 >= 7 ? 'AMBER' : 'RED';
+
+                // Pillar 5: Policy Rate & NFA Momentum (0–15 pts)
+                let p5;
+                if (nfa < 0 && nfaDelta <= 0) {
+                    p5 = 3;
+                } else if (nfa < 0 && nfaDelta > 10) {
+                    p5 = 14;
+                } else if (cbeRate >= 18 && nfa >= 10 && nfaDelta >= -5) {
+                    p5 = 12;
+                } else if (cbeRate >= 18 && nfa >= 0) {
+                    p5 = 8;
+                } else if (cbeRate < 12 && nfaDelta < 0) {
+                    p5 = 5;
+                } else {
+                    p5 = macroClamp(Math.round(5 + (cbeRate / 28) * 6 + (nfaDelta >= 0 ? 3 : -1)), 3, 14);
+                }
+                const p5Sig = p5 >= 10 ? 'GREEN' : p5 >= 6 ? 'AMBER' : 'RED';
+
+                const score = p1 + p2 + p3 + p4 + p5;
+                let band = 'STRESSED';
+                let statusLabel = 'FRAGILE / CRISIS';
+                if (score >= 65) {
+                    band = 'RESILIENT';
+                    statusLabel = 'RESILIENT / CONSTRUCTIVE';
+                } else if (score >= 40) {
+                    band = 'CAUTIOUS';
+                    statusLabel = 'TRANSITION / WATCH';
+                }
+
+                const eraNames = {
+                    float1: 'Regime 1/2: Post-2016 Float Stabilization',
+                    crunch: nfa < 0 ? 'FX Deficit & Devaluation Pressure' : 'Pre-Crunch Peg / Carry Buildup',
+                    post24: nfa < 0 ? 'Mar 2024 Float Transition' : 'Regime 2: High-Yield Flexible FX Stabilization'
+                };
+                const regimeName = eraNames[point.era] || 'Egypt Macro Cycle';
+
+                const pillars = [
+                    {
+                        title: '1. Banking NFAs',
+                        score: p1,
+                        max: 25,
+                        sig: p1Sig,
+                        desc: nfa >= 0
+                            ? `${macroFormatBillions(nfa, 1, true)} surplus (${prevPoint ? (nfaDelta >= 0 ? '+' : '') + nfaDelta.toFixed(1) + 'B vs prior' : 'anchor'}) — banks hold net FX liquidity.`
+                            : `${macroFormatBillions(nfa, 1, true)} deficit — commercial banks are net short FX and subsidizing exits.`
+                    },
+                    {
+                        title: '2. Carry Concentration',
+                        score: p2,
+                        max: 25,
+                        sig: p2Sig,
+                        desc: nfa < 0
+                            ? `${ratio.toFixed(1)}% Hot Money / NIR ($${hotMoney.toFixed(1)}B), capped due to negative banking NFAs.`
+                            : ratio >= 70
+                                ? `${ratio.toFixed(1)}% Hot Money / NIR ($${hotMoney.toFixed(1)}B) exceeds the 70% danger threshold!`
+                                : `${ratio.toFixed(1)}% Hot Money / NIR ($${hotMoney.toFixed(1)}B) — safely below the 70% trigger.`
+                    },
+                    {
+                        title: '3. Net Reserve Cushion',
+                        score: p3,
+                        max: 20,
+                        sig: p3Sig,
+                        desc: `${point.cushionPct.toFixed(1)}% unencumbered ($${cushion.toFixed(2)}B)${nfa < -10 ? ' — discounted while NFAs < -$10B.' : ' outside foreign T-bill claims.'}`
+                    },
+                    {
+                        title: '4. CBE Net Reserves',
+                        score: p4,
+                        max: 15,
+                        sig: p4Sig,
+                        desc: `$${nir.toFixed(2)}B NIR ${nir >= 45 ? 'provides strong multi-month import cover.' : 'leaves tighter buffer against external shocks.'}`
+                    },
+                    {
+                        title: '5. Policy & Momentum',
+                        score: p5,
+                        max: 15,
+                        sig: p5Sig,
+                        desc: `${cbeRate.toFixed(2)}% CBE deposit rate; NFA ${nfaDelta >= 0 ? 'improved +' : 'shifted '}${nfaDelta.toFixed(1)}B vs prior point.`
+                    }
+                ];
+
+                return { score, band, statusLabel, regimeName, nfaDelta, pillars };
+            }
+
+            function populateMacroRewindControls() {
+                const liq = getMacroLiquidityData();
+                const sel = document.getElementById('macroRewindSelect');
+                const slider = document.getElementById('macroRewindSlider');
+                const endLbl = document.getElementById('macroRewindEndLabel');
+                if (!liq.length) return;
+
+                const activeIdx = (macroState.rewindIdx === null || macroState.rewindIdx >= liq.length)
+                    ? liq.length - 1
+                    : Math.max(0, macroState.rewindIdx);
+
+                if (sel) {
+                    sel.innerHTML = liq.map((d, i) => {
+                        const suffix = i === liq.length - 1 ? ' · Latest (Live)' : ` (NFA ${macroFormatBillions(d.nfa, 1, true)})`;
+                        return `<option value="${i}">${escapeHtml(d.date)}${escapeHtml(suffix)}</option>`;
+                    }).join('');
+                    sel.value = String(activeIdx);
+                }
+                if (slider) {
+                    slider.min = '0';
+                    slider.max = String(liq.length - 1);
+                    slider.value = String(activeIdx);
+                }
+                if (endLbl) {
+                    endLbl.textContent = liq[liq.length - 1].shortLabel || liq[liq.length - 1].date;
+                }
+            }
+
+            function renderMacroForwardRealityBox(liq, idx, assets) {
+                const box = document.getElementById('macroForwardCheckBox');
+                if (!box) return;
+                if (idx >= liq.length - 1) {
+                    box.classList.add('hidden');
+                    box.innerHTML = '';
+                    return;
+                }
+
+                const cur = liq[idx];
+                const horizonIdx = Math.min(liq.length - 1, idx + 3);
+                const fwd = liq[horizonIdx];
+                const fxPct = cur.usdEgp > 0 ? ((fwd.usdEgp - cur.usdEgp) / cur.usdEgp) * 100 : 0;
+                const nfaShift = fwd.nfa - cur.nfa;
+
+                const curYearMatch = cur.date.match(/\d{4}/);
+                const curYear = curYearMatch ? Number(curYearMatch[0]) : 2026;
+                const nextYearRow = assets.find(a => a.year === curYear + 1) || assets.find(a => a.year === curYear);
+
+                let assetHtml = '';
+                if (nextYearRow) {
+                    const ranked = [
+                        { label: 'Gold 24K', val: nextYearRow.goldGain },
+                        { label: 'CI30 Fund', val: nextYearRow.egxFundGain },
+                        { label: 'CBE Deposit', val: nextYearRow.cbeRate },
+                        { label: 'USD/EGP', val: nextYearRow.usdGain }
+                    ].sort((a, b) => b.val - a.val);
+                    assetHtml = `
+                        <div class="pt-2 border-t border-slate-200/80 flex flex-wrap items-center justify-between gap-2 text-xs">
+                            <span class="text-slate-600"><strong>${nextYearRow.year} Asset Outcome:</strong> Winner was <strong class="text-emerald-700">${ranked[0].label} (${macroFormatPct(ranked[0].val)})</strong></span>
+                            <span class="font-mono text-[11px] text-slate-500">${ranked.map(r => `${r.label}: ${macroFormatPct(r.val)}`).join(' · ')}</span>
+                        </div>
+                    `;
+                }
+
+                box.classList.remove('hidden');
+                box.innerHTML = `
+                    <div class="flex flex-wrap items-center justify-between gap-2">
+                        <span class="text-[11px] font-bold uppercase tracking-wider text-slate-700">Forward Reality Check (${escapeHtml(cur.date)} → ${escapeHtml(fwd.date)})</span>
+                        <span class="text-[11px] font-mono text-slate-500">What happened next</span>
+                    </div>
+                    <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5 text-xs font-mono">
+                        <div class="p-2.5 rounded-lg bg-white border border-slate-200">
+                            <span class="text-[10px] text-slate-400 block">USD/EGP MOVE</span>
+                            <strong class="${fxPct > 15 ? 'text-rose-600' : 'text-slate-900'}">${cur.usdEgp.toFixed(2)} → ${fwd.usdEgp.toFixed(2)} (${macroFormatPct(fxPct)})</strong>
+                        </div>
+                        <div class="p-2.5 rounded-lg bg-white border border-slate-200">
+                            <span class="text-[10px] text-slate-400 block">BANKING NFA SHIFT</span>
+                            <strong class="${nfaShift >= 0 ? 'text-emerald-600' : 'text-rose-600'}">${macroFormatBillions(cur.nfa, 1, true)} → ${macroFormatBillions(fwd.nfa, 1, true)} (${nfaShift >= 0 ? '+' : ''}${nfaShift.toFixed(1)}B)</strong>
+                        </div>
+                        <div class="p-2.5 rounded-lg bg-white border border-slate-200">
+                            <span class="text-[10px] text-slate-400 block">CBE NIR MOVE</span>
+                            <strong class="text-sky-700">$${cur.nir.toFixed(2)}B → $${fwd.nir.toFixed(2)}B</strong>
+                        </div>
+                    </div>
+                    ${assetHtml}
+                `;
+            }
+
             function renderMacroHealthKpis() {
+                const liq = getMacroLiquidityData();
+                const assets = getMacroAssetData();
+                if (!liq.length) return;
+
+                const isLatest = macroState.rewindIdx === null || macroState.rewindIdx >= liq.length - 1;
+                const idx = isLatest ? liq.length - 1 : Math.max(0, macroState.rewindIdx);
+                const point = liq[idx];
+                const prevPoint = idx > 0 ? liq[idx - 1] : null;
+                const yrMatch = point.date.match(/\d{4}/);
+                const ptYear = yrMatch ? Number(yrMatch[0]) : 2026;
+                const assetRow = assets.find(a => a.year === ptYear) || assets[assets.length - 1];
+
+                const model = computeMacroHealthModel(point, prevPoint, assetRow);
                 const k = Object.assign({}, MACRO_DEFAULT_KPIS, state.macroKpis || {});
+
                 const setText = (id, val) => {
                     const el = document.getElementById(id);
                     if (el && val != null && val !== '') el.textContent = val;
                 };
+
+                const activeScore = (isLatest && state.macroKpis && state.macroKpis.healthScore != null)
+                    ? Number(k.healthScore)
+                    : model.score;
+                const activeStatusShort = (isLatest && state.macroKpis && state.macroKpis.healthStatusShort)
+                    ? k.healthStatusShort
+                    : model.band;
+                const activeStatusLabel = (isLatest && state.macroKpis && state.macroKpis.healthStatusLabel)
+                    ? k.healthStatusLabel
+                    : model.statusLabel;
+
+                const palette = activeScore >= 65
+                    ? { dot: 'bg-emerald-500', badge: 'bg-emerald-50 text-emerald-700 border-emerald-200', gaugeCard: 'border-emerald-200', gaugeCircle: 'border-emerald-200 bg-emerald-50', gaugeText: 'text-emerald-700' }
+                    : activeScore >= 40
+                        ? { dot: 'bg-amber-500', badge: 'bg-amber-50 text-amber-700 border-amber-200', gaugeCard: 'border-amber-200', gaugeCircle: 'border-amber-200 bg-amber-50', gaugeText: 'text-amber-700' }
+                        : { dot: 'bg-rose-500', badge: 'bg-rose-50 text-rose-700 border-rose-200', gaugeCard: 'border-rose-200', gaugeCircle: 'border-rose-200 bg-rose-50', gaugeText: 'text-rose-700' };
+
                 const badgeEl = document.getElementById('macroHeaderBadge');
                 if (badgeEl) {
-                    badgeEl.innerHTML = `<span class="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse"></span> ${escapeHtml(k.healthStatusShort)} · ${escapeHtml(String(k.healthScore))}/100`;
+                    badgeEl.className = `inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-[11px] font-bold border tracking-wider uppercase ${palette.badge}`;
+                    badgeEl.innerHTML = `<span class="w-1.5 h-1.5 rounded-full ${palette.dot} ${isLatest ? 'animate-pulse' : ''}"></span> ${escapeHtml(activeStatusShort)} · ${activeScore}/100`;
                 }
-                setText('macroHeaderMeta', k.asOfLabel);
-                setText('macroRegimeDateBadge', k.regimeDateBadge);
-                setText('macroRegimeNameBadge', k.regimeNameBadge);
-                setText('macroHealthScoreVal', String(k.healthScore));
-                setText('macroHealthStatusLabel', k.healthStatusLabel);
-                setText('macroHealthPrevLabel', k.healthPrevLabel);
-                setText('macroKpiCbeRate', k.cbeDepositRate);
-                setText('macroKpiCbeLend', k.cbeLendBadge);
-                setText('macroKpiNfa', k.bankingNfa);
-                setText('macroKpiNir', k.cbeNir);
-                setText('macroKpiHotMoneyPct', k.hotMoneyPct);
-                setText('macroKpiHotMoneyBadge', k.hotMoneyBadge);
-                setText('macroKpiCushion', k.netCushion);
-                setText('macroKpiCagrLeader', k.cagrLeader);
+
+                const modePill = document.getElementById('macroRewindModePill');
+                const resetBtn = document.getElementById('macroRewindResetBtn');
+                const prevBtn = document.getElementById('macroRewindPrevBtn');
+                const nextBtn = document.getElementById('macroRewindNextBtn');
+                if (modePill) {
+                    modePill.textContent = isLatest ? 'LIVE' : `REWIND · ${point.date}`;
+                    modePill.className = isLatest
+                        ? 'px-2 py-0.5 rounded-full text-[10px] font-bold uppercase tracking-wider bg-emerald-50 text-emerald-700 border border-emerald-200'
+                        : 'px-2 py-0.5 rounded-full text-[10px] font-bold uppercase tracking-wider bg-amber-50 text-amber-800 border border-amber-200';
+                }
+                if (resetBtn) resetBtn.classList.toggle('hidden', isLatest);
+                if (prevBtn) prevBtn.disabled = idx <= 0;
+                if (nextBtn) nextBtn.disabled = idx >= liq.length - 1;
+
+                const gaugeCard = document.getElementById('macroScoreGaugeCard');
+                const gaugeCircle = document.getElementById('macroScoreCircle');
+                const scoreWrap = document.getElementById('macroScoreTextWrap');
+                const statusLblEl = document.getElementById('macroHealthStatusLabel');
+                if (gaugeCard) gaugeCard.className = `shrink-0 bg-slate-50 rounded-xl border ${palette.gaugeCard} p-4 sm:p-5 flex items-center gap-4 min-w-[260px]`;
+                if (gaugeCircle) gaugeCircle.className = `relative w-16 h-16 flex items-center justify-center rounded-full border-4 ${palette.gaugeCircle}`;
+                if (scoreWrap) scoreWrap.className = `text-xl font-extrabold font-mono ${palette.gaugeText}`;
+                if (statusLblEl) statusLblEl.className = `text-base font-bold ${palette.gaugeText}`;
+
+                setText('macroHealthScoreVal', String(activeScore));
+                setText('macroHealthStatusLabel', activeStatusLabel);
+
+                if (isLatest) {
+                    setText('macroHeaderMeta', k.asOfLabel);
+                    setText('macroRegimeDateBadge', k.regimeDateBadge);
+                    setText('macroRegimeNameBadge', k.regimeNameBadge);
+                    setText('macroHealthPrevLabel', k.healthPrevLabel);
+                    setText('macroKpiCbeRate', k.cbeDepositRate);
+                    setText('macroKpiCbeLend', k.cbeLendBadge);
+                    setText('macroKpiCbeSub', 'Positive real yield (~+7% over inflation); cut 725 bps from 27.25% peak.');
+                    setText('macroKpiNfa', k.bankingNfa);
+                    setText('macroKpiNfaBadge', 'SURPLUS');
+                    setText('macroKpiNfaSub', 'Swung +$47.0B from Jun 2023 (-$27.2B); peaked at +$31.2B in Aug 2026.');
+                    setText('macroKpiNir', k.cbeNir);
+                    setText('macroKpiNirBadge', 'ALL-TIME HIGH');
+                    setText('macroKpiNirSub', 'Covers ~8+ months of imports; absorbed Apr 2026 shock without depletion.');
+                    setText('macroKpiHotMoneyPct', k.hotMoneyPct);
+                    setText('macroKpiHotMoneyBadge', k.hotMoneyBadge);
+                    setText('macroKpiHotMoneySub', '$35.2B foreign T-bills; safely below 70% danger threshold (was 83.6% in 2021).');
+                    setText('macroKpiCushion', k.netCushion);
+                    setText('macroKpiCushionBadge', '3.3× 2021');
+                    setText('macroKpiCushionSub', '38.9% of NIR unencumbered by carry debt (vs. just $6.7B / 16.4% in Sep 2021).');
+                    setText('macroKpiCagrTitle', '22-Yr CAGR Leader');
+                    setText('macroKpiCagrBadge', '2005–2026');
+                    setText('macroKpiCagrLeader', k.cagrLeader);
+                    setText('macroKpiCagrSub', 'Gold 24K (+21.7% CAGR) & CI30 Net TR Fund (+17.8% CAGR) beat inflation.');
+                    const sumEl = document.getElementById('macroBannerSummary');
+                    if (sumEl) {
+                        sumEl.innerHTML = 'Unlike 2021–2023—when a frozen USD/EGP peg drained banking NFAs to <strong class="text-rose-600">-$27.2B</strong> and made devaluation inevitable—Egypt enters end-2026 with <strong class="text-emerald-600">+$19.8B in Banking NFAs</strong>, record <strong class="text-sky-600">$57.57B in CBE Reserves</strong>, a <strong class="text-emerald-600">38.9% unencumbered reserve cushion ($22.37B)</strong>, and a <strong class="text-amber-600">20.00% CBE Deposit Rate</strong> providing positive real yield over ~12–13% inflation.';
+                    }
+                } else {
+                    setText('macroHeaderMeta', `Rewind Snapshot · ${point.date} · USD/EGP ${point.usdEgp.toFixed(2)}`);
+                    setText('macroRegimeDateBadge', `Historical Rewind · ${point.date}`);
+                    setText('macroRegimeNameBadge', model.regimeName);
+                    setText('macroHealthPrevLabel', prevPoint ? `NFA ${model.nfaDelta >= 0 ? '+' : ''}${model.nfaDelta.toFixed(1)}B vs ${prevPoint.date}` : 'Baseline starting point');
+                    setText('macroKpiCbeRate', `${assetRow.cbeRate.toFixed(2)}%`);
+                    setText('macroKpiCbeLend', `${ptYear} Rate`);
+                    setText('macroKpiCbeSub', `${ptYear} CBE overnight deposit rate benchmark.`);
+                    setText('macroKpiNfa', macroFormatBillions(point.nfa, 1, true));
+                    setText('macroKpiNfaBadge', point.nfa >= 0 ? 'SURPLUS' : 'DEFICIT');
+                    setText('macroKpiNfaSub', prevPoint ? `Changed ${model.nfaDelta >= 0 ? '+' : ''}${model.nfaDelta.toFixed(1)}B from ${prevPoint.date} (${macroFormatBillions(prevPoint.nfa, 1, true)}).` : 'Banking sector net foreign asset position.');
+                    setText('macroKpiNir', `$${point.nir.toFixed(2)}B`);
+                    setText('macroKpiNirBadge', point.nir >= 45 ? 'STRONG' : point.nir >= 35 ? 'MODERATE' : 'TIGHT');
+                    setText('macroKpiNirSub', `CBE Net International Reserves as of ${point.date}.`);
+                    setText('macroKpiHotMoneyPct', `${point.ratio.toFixed(1)}%`);
+                    setText('macroKpiHotMoneyBadge', point.ratio >= 70 ? 'DANGER (>=70%)' : point.ratio >= 55 ? 'WATCH' : 'LOW CARRY');
+                    setText('macroKpiHotMoneySub', `$${point.hotMoney.toFixed(1)}B foreign T-bills out of $${point.nir.toFixed(2)}B NIR.`);
+                    setText('macroKpiCushion', `$${point.cushion.toFixed(2)}B`);
+                    setText('macroKpiCushionBadge', `${point.cushionPct.toFixed(1)}% FREE`);
+                    setText('macroKpiCushionSub', `${point.cushionPct.toFixed(1)}% of NIR unencumbered by carry holdings.`);
+                    setText('macroKpiCagrTitle', `USD/EGP (${point.date})`);
+                    setText('macroKpiCagrBadge', `${ptYear} Spot`);
+                    setText('macroKpiCagrLeader', point.usdEgp.toFixed(2));
+                    setText('macroKpiCagrSub', `${ptYear} Gold: ${macroFormatNumber(assetRow.goldPrice)} EGP/g · EGX 30: ${macroFormatNumber(assetRow.egxClose, 0)}.`);
+                    const sumEl = document.getElementById('macroBannerSummary');
+                    if (sumEl) {
+                        sumEl.innerHTML = `<strong>${escapeHtml(point.date)} Historical Snapshot:</strong> ${escapeHtml(point.context)}. Composite model scores this point at <strong>${activeScore}/100 (${escapeHtml(activeStatusShort)})</strong> with Banking NFAs at <strong>${macroFormatBillions(point.nfa, 1, true)}</strong>, Hot Money / NIR at <strong>${point.ratio.toFixed(1)}%</strong>, and USD/EGP at <strong>${point.usdEgp.toFixed(2)}</strong>.`;
+                    }
+                }
+
+                // Render 5-Pillar Diagnostic Grid
+                const pillarsEl = document.getElementById('macroPillarsGrid');
+                if (pillarsEl) {
+                    const sigStyles = {
+                        GREEN: 'bg-emerald-50 border-emerald-200 text-emerald-800',
+                        AMBER: 'bg-amber-50 border-amber-200 text-amber-800',
+                        RED: 'bg-rose-50 border-rose-200 text-rose-800'
+                    };
+                    pillarsEl.innerHTML = model.pillars.map(p => `
+                        <div class="p-3.5 rounded-xl border ${sigStyles[p.sig] || sigStyles.AMBER}">
+                            <div class="flex items-center justify-between gap-1 text-xs font-bold">
+                                <span>${escapeHtml(p.title)}</span>
+                                <span class="font-mono text-[11px] whitespace-nowrap">${p.score}/${p.max} · ${p.sig}</span>
+                            </div>
+                            <p class="text-[11px] text-slate-700 mt-1">${escapeHtml(p.desc)}</p>
+                        </div>
+                    `).join('');
+                }
+
+                // Sync Rewind Controls & Preset Highlights
+                const sel = document.getElementById('macroRewindSelect');
+                const slider = document.getElementById('macroRewindSlider');
+                if (sel && sel.value !== String(idx)) sel.value = String(idx);
+                if (slider && slider.value !== String(idx)) slider.value = String(idx);
+                document.querySelectorAll('.macro-rewind-preset').forEach(btn => {
+                    const targetDate = btn.getAttribute('data-rewind-date');
+                    const active = (targetDate === 'LATEST' && isLatest) || (!isLatest && targetDate === point.date);
+                    btn.className = active
+                        ? 'macro-rewind-preset px-2 py-1 rounded-md text-[11px] font-mono font-semibold bg-emerald-600 text-white border border-emerald-600 transition cursor-pointer'
+                        : 'macro-rewind-preset px-2 py-1 rounded-md text-[11px] font-mono font-medium bg-slate-100 text-slate-700 hover:bg-slate-200 border border-slate-200 transition cursor-pointer';
+                });
+
+                renderMacroForwardRealityBox(liq, idx, assets);
 
                 const syncLbl = document.getElementById('macroLastSyncLabel');
                 if (syncLbl) {
@@ -3166,6 +3526,7 @@
                     if (hasKpis) state.macroKpis = data.kpis;
                     state.macroLastSync = data.lastUpdated ? String(data.lastUpdated) : new Date().toLocaleString();
                     saveState();
+                    populateMacroRewindControls();
                     renderMacroHealthKpis();
                     if (activeTab === 'macro') renderActiveMacroSubtab();
                     if (!silent) showToast('Macro data synced & cached from Google Sheet');
@@ -3205,15 +3566,6 @@
                         { name: 'Hard Currency (USD)', pct: 10, color: '#0EA5E9', bg: 'bg-sky-50 border-sky-200 text-sky-800', vehicles: 'USD Money Market Funds / Global ETFs', role: 'Hard-currency diversification anchor.' }
                     ]
                 }
-            };
-
-            const macroState = {
-                subtab: 'health',
-                liqEra: 'all',
-                wealthStartYear: 2005,
-                wealthScale: 'linear',
-                appendixDataset: 'assets',
-                appendixSearch: ''
             };
 
             let macroNfaChartInstance = null;
@@ -3928,6 +4280,69 @@
                 if (syncBtn) {
                     syncBtn.addEventListener('click', () => syncMacroFromGoogleSheet(false));
                 }
+
+                const rewindSel = document.getElementById('macroRewindSelect');
+                if (rewindSel) {
+                    rewindSel.addEventListener('change', (e) => {
+                        const liq = getMacroLiquidityData();
+                        const val = Number(e.target.value);
+                        macroState.rewindIdx = val >= liq.length - 1 ? null : val;
+                        renderMacroHealthKpis();
+                    });
+                }
+
+                const rewindSlider = document.getElementById('macroRewindSlider');
+                if (rewindSlider) {
+                    rewindSlider.addEventListener('input', (e) => {
+                        const liq = getMacroLiquidityData();
+                        const val = Number(e.target.value);
+                        macroState.rewindIdx = val >= liq.length - 1 ? null : val;
+                        renderMacroHealthKpis();
+                    });
+                }
+
+                const rewindPrev = document.getElementById('macroRewindPrevBtn');
+                if (rewindPrev) {
+                    rewindPrev.addEventListener('click', () => {
+                        const liq = getMacroLiquidityData();
+                        const cur = macroState.rewindIdx === null ? liq.length - 1 : macroState.rewindIdx;
+                        macroState.rewindIdx = Math.max(0, cur - 1);
+                        renderMacroHealthKpis();
+                    });
+                }
+
+                const rewindNext = document.getElementById('macroRewindNextBtn');
+                if (rewindNext) {
+                    rewindNext.addEventListener('click', () => {
+                        const liq = getMacroLiquidityData();
+                        const cur = macroState.rewindIdx === null ? liq.length - 1 : macroState.rewindIdx;
+                        const next = Math.min(liq.length - 1, cur + 1);
+                        macroState.rewindIdx = next >= liq.length - 1 ? null : next;
+                        renderMacroHealthKpis();
+                    });
+                }
+
+                const rewindReset = document.getElementById('macroRewindResetBtn');
+                if (rewindReset) {
+                    rewindReset.addEventListener('click', () => {
+                        macroState.rewindIdx = null;
+                        renderMacroHealthKpis();
+                    });
+                }
+
+                document.querySelectorAll('.macro-rewind-preset').forEach(btn => {
+                    btn.addEventListener('click', () => {
+                        const targetDate = btn.getAttribute('data-rewind-date');
+                        if (targetDate === 'LATEST') {
+                            macroState.rewindIdx = null;
+                        } else {
+                            const liq = getMacroLiquidityData();
+                            const found = liq.findIndex(d => d.date === targetDate);
+                            macroState.rewindIdx = found >= 0 ? found : null;
+                        }
+                        renderMacroHealthKpis();
+                    });
+                });
             }
 
             // Init
