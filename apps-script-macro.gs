@@ -29,7 +29,7 @@ function handleMacroGet(e) {
 
   const ss = SpreadsheetApp.getActiveSpreadsheet();
   const kpis = readMacroKpisSheet_(ss.getSheetByName('Macro_KPIs'));
-  const assets = readMacroTableSheet_(ss.getSheetByName('Macro_Assets'), ['year', 'usdRate', 'usdGain', 'goldPrice', 'goldUsdOz', 'goldGain', 'egxClose', 'egxPriceGain', 'grossDivYield', 'cbeRate']);
+  const assets = readMacroTableSheet_(ss.getSheetByName('Macro_Assets'), ['year', 'usdRate', 'usdGain', 'goldPrice', 'saghaGoldPrice', 'goldUsdOz', 'goldGain', 'egxClose', 'egxPriceGain', 'grossDivYield', 'cbeRate']);
   const liquidity = readMacroTableSheet_(ss.getSheetByName('Macro_Liquidity'), ['idx', 'nir', 'nfa', 'hotMoney', 'usdEgp', 'goldEgp', 'goldUsdOz']);
 
   return macroJsonResponse({
@@ -116,29 +116,29 @@ function seedEgyptMacroSheets() {
   ];
 
   const assetRows = [
-    ['year', 'usdRate', 'usdGain', 'goldPrice', 'goldUsdOz', 'goldGain', 'egxClose', 'egxPriceGain', 'grossDivYield', 'cbeRate', 'note'],
-    [2005, 5.74, -5.9, 95, 515, 9.0, 6324.70, 146.29, 4.1, 8.75, 'Corridor launched; CI30 / EGX 30 surged +149.1% net TR while EGP firmed'],
-    [2006, 5.71, -0.5, 117, 637, 22.4, 6973.41, 10.26, 4.3, 8.75, 'Global gold rally lifted 24K bullion +22.4% ahead of CI30 (+13.3%)'],
-    [2007, 5.53, -3.2, 148, 833, 26.7, 10549.74, 51.29, 4.0, 9.00, 'Pre-GFC equity bull surge (+54.0% net TR) outpaced gold (+26.7%)'],
-    [2008, 5.51, -0.4, 155, 875, 5.1, 4596.49, -56.43, 5.5, 11.50, 'GFC equity crash (-52.2% net TR); CBE deposit yield (11.50%) led all assets'],
-    [2009, 5.48, -0.5, 193, 1096, 24.2, 6208.77, 35.08, 4.8, 8.25, 'Post-GFC rebound lifted CI30 Index Fund (+38.6% net TR) and Gold (+24.2%)'],
-    [2010, 5.80, 5.8, 264, 1416, 36.8, 7142.14, 15.03, 4.5, 8.25, 'Gold surged +36.8% as USD/EGP ticked up +5.8%'],
-    [2011, 6.03, 4.0, 302, 1558, 14.4, 3622.35, -49.28, 5.4, 9.25, '2011 Revolution shock; Gold (+14.4%) and CBE cash preserved capital'],
-    [2012, 6.36, 5.5, 331, 1619, 9.7, 5462.42, 50.80, 4.6, 9.25, 'EGX relief rally propelled CI30 Index Fund (+54.2% net TR) to #1'],
-    [2013, 6.95, 9.3, 267, 1195, -19.5, 6782.84, 24.17, 4.4, 8.25, 'Global gold slump (-19.5%) contrasted with +27.3% CI30 net total return'],
-    [2014, 7.15, 2.9, 272, 1183, 1.9, 8926.58, 31.61, 4.2, 9.25, 'Subsidy reforms & optimism propelled CI30 Index Fund +34.1% net TR'],
-    [2015, 7.83, 9.5, 266, 1057, -2.0, 7089.06, -20.58, 4.8, 9.25, 'FX liquidity crunch; USD (+9.5%) and CBE Deposit (9.25%) led'],
-    [2016, 18.13, 131.5, 668, 1146, 150.7, 12344.89, 76.20, 4.1, 14.75, 'Nov 2016 EGP Float: Gold (+150.7%) and USD (+131.5%) surged; CI30 +78.6%'],
-    [2017, 17.78, -1.9, 744, 1302, 11.3, 15019.14, 21.66, 4.3, 18.75, 'CI30 Index Fund (+24.3% net TR) beat 18.75% CBE Deposit carry; USD dipped'],
-    [2018, 17.91, 0.7, 737, 1280, -0.9, 13035.77, -13.21, 4.7, 16.75, 'High-yield carry regime: CBE Deposit (16.75%) crushed all risk assets'],
-    [2019, 16.05, -10.4, 782, 1515, 6.2, 13961.56, 7.10, 4.9, 12.25, 'EGP firmed 10.4%; CBE Deposit (12.25%) edged out CI30 (+10.3% net TR)'],
-    [2020, 15.73, -2.0, 959, 1896, 22.6, 10845.26, -22.32, 5.2, 8.25, 'COVID-19 safe-haven demand pushed 24K Gold up +22.6%'],
-    [2021, 15.71, -0.1, 923, 1828, -3.7, 11949.18, 10.18, 5.0, 8.25, 'CI30 Index Fund (+13.4% net TR) outpaced 8.25% CBE floor with flat USD/EGP'],
-    [2022, 24.75, 57.5, 1451, 1824, 57.2, 14598.53, 22.17, 5.1, 16.25, '2022 EGP devaluations drove USD (+57.5%) & Gold (+57.2%) neck-and-neck'],
-    [2023, 30.90, 24.8, 2053, 2063, 41.5, 24894.26, 70.53, 4.4, 19.25, 'Inflation hedge boom propelled CI30 Index Fund (+73.2% net TR) ahead of Gold'],
-    [2024, 50.85, 64.6, 4258, 2605, 107.4, 29740.58, 19.47, 4.6, 27.25, 'March 2024 float & global bullion surge propelled Gold +107.4%'],
-    [2025, 47.60, -6.4, 6677, 4363, 56.8, 42026.50, 41.31, 4.5, 20.00, 'Global gold rally (+56.8% in EGP) & CI30 Index Fund (+44.1% net TR) led'],
-    [2026, 54.37, 14.2, 6506, 3893, -2.6, 50725.00, 20.70, 4.4, 20.00, 'Dec 2026: CI30 Index Fund (+23.4% net TR) beat 20.0% CBE yield & consolidating gold']
+    ['year', 'usdRate', 'usdGain', 'goldPrice', 'saghaGoldPrice', 'goldUsdOz', 'goldGain', 'egxClose', 'egxPriceGain', 'grossDivYield', 'cbeRate', 'note'],
+    [2005, 5.74, -5.9, 95, 95, 515, 9.0, 6324.70, 146.29, 4.1, 8.75, 'Corridor launched; CI30 / EGX 30 surged +149.1% net TR while EGP firmed'],
+    [2006, 5.71, -0.5, 117, 117, 637, 22.4, 6973.41, 10.26, 4.3, 8.75, 'Global gold rally lifted 24K bullion +22.4% ahead of CI30 (+13.3%)'],
+    [2007, 5.53, -3.2, 148, 148, 833, 26.7, 10549.74, 51.29, 4.0, 9.00, 'Pre-GFC equity bull surge (+54.0% net TR) outpaced gold (+26.7%)'],
+    [2008, 5.51, -0.4, 155, 155, 875, 5.1, 4596.49, -56.43, 5.5, 11.50, 'GFC equity crash (-52.2% net TR); CBE deposit yield (11.50%) led all assets'],
+    [2009, 5.48, -0.5, 193, 193, 1096, 24.2, 6208.77, 35.08, 4.8, 8.25, 'Post-GFC rebound lifted CI30 Index Fund (+38.6% net TR) and Gold (+24.2%)'],
+    [2010, 5.80, 5.8, 264, 264, 1416, 36.8, 7142.14, 15.03, 4.5, 8.25, 'Gold surged +36.8% as USD/EGP ticked up +5.8%'],
+    [2011, 6.03, 4.0, 302, 302, 1558, 14.4, 3622.35, -49.28, 5.4, 9.25, '2011 Revolution shock; Gold (+14.4%) and CBE cash preserved capital'],
+    [2012, 6.36, 5.5, 331, 331, 1619, 9.7, 5462.42, 50.80, 4.6, 9.25, 'EGX relief rally propelled CI30 Index Fund (+54.2% net TR) to #1'],
+    [2013, 6.95, 9.3, 267, 267, 1195, -19.5, 6782.84, 24.17, 4.4, 8.25, 'Global gold slump (-19.5%) contrasted with +27.3% CI30 net total return'],
+    [2014, 7.15, 2.9, 272, 272, 1183, 1.9, 8926.58, 31.61, 4.2, 9.25, 'Subsidy reforms & optimism propelled CI30 Index Fund +34.1% net TR'],
+    [2015, 7.83, 9.5, 266, 266, 1057, -2.0, 7089.06, -20.58, 4.8, 9.25, 'FX liquidity crunch; USD (+9.5%) and CBE Deposit (9.25%) led'],
+    [2016, 18.13, 131.5, 668, 668, 1146, 150.7, 12344.89, 76.20, 4.1, 14.75, 'Nov 2016 EGP Float: Gold (+150.7%) and USD (+131.5%) surged; CI30 +78.6%'],
+    [2017, 17.78, -1.9, 744, 744, 1302, 11.3, 15019.14, 21.66, 4.3, 18.75, 'CI30 Index Fund (+24.3% net TR) beat 18.75% CBE Deposit carry; USD dipped'],
+    [2018, 17.91, 0.7, 737, 737, 1280, -0.9, 13035.77, -13.21, 4.7, 16.75, 'High-yield carry regime: CBE Deposit (16.75%) crushed all risk assets'],
+    [2019, 16.05, -10.4, 782, 782, 1515, 6.2, 13961.56, 7.10, 4.9, 12.25, 'EGP firmed 10.4%; CBE Deposit (12.25%) edged out CI30 (+10.3% net TR)'],
+    [2020, 15.73, -2.0, 959, 959, 1896, 22.6, 10845.26, -22.32, 5.2, 8.25, 'COVID-19 safe-haven demand pushed 24K Gold up +22.6%'],
+    [2021, 15.71, -0.1, 923, 923, 1828, -3.7, 11949.18, 10.18, 5.0, 8.25, 'CI30 Index Fund (+13.4% net TR) outpaced 8.25% CBE floor with flat USD/EGP'],
+    [2022, 24.75, 57.5, 1451, 1900, 1824, 57.2, 14598.53, 22.17, 5.1, 16.25, '2022 EGP devaluations drove USD (+57.5%) & Gold (+57.2%) neck-and-neck'],
+    [2023, 30.90, 24.8, 2053, 3600, 2063, 41.5, 24894.26, 70.53, 4.4, 19.25, 'Inflation hedge boom propelled CI30 Index Fund (+73.2% net TR) ahead of Gold'],
+    [2024, 50.85, 64.6, 4258, 4258, 2605, 107.4, 29740.58, 19.47, 4.6, 27.25, 'March 2024 float & global bullion surge propelled Gold +107.4%'],
+    [2025, 47.60, -6.4, 6677, 6677, 4363, 56.8, 42026.50, 41.31, 4.5, 20.00, 'Global gold rally (+56.8% in EGP) & CI30 Index Fund (+44.1% net TR) led'],
+    [2026, 54.37, 14.2, 6506, 6506, 3893, -2.6, 50725.00, 20.70, 4.4, 20.00, 'Dec 2026: CI30 Index Fund (+23.4% net TR) beat 20.0% CBE yield & consolidating gold']
   ];
 
   const liquidityRows = [

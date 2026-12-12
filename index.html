@@ -836,18 +836,16 @@
                             </div>
                         </div>
 
-                        <!-- KPI 6: 22-Yr Compounded Leaders / Rewind FX & Winner -->
-                        <div class="bg-slate-50 rounded-xl border border-slate-200 p-3.5 flex flex-col justify-between">
+                        <!-- KPI 6: Gold-Implied USD/EGP ("Sagha Dollar") -->
+                        <div class="bg-slate-50 rounded-xl border border-amber-200 p-3.5 flex flex-col justify-between">
                             <div class="flex items-center justify-between">
-                                <span id="macroKpiCagrTitle" class="text-[10px] font-bold uppercase tracking-wider text-slate-500">22-Yr CAGR
-                                    Leader</span>
+                                <span id="macroKpiCagrTitle" class="text-[10px] font-bold uppercase tracking-wider text-slate-500">Gold-Implied FX</span>
                                 <span id="macroKpiCagrBadge"
-                                    class="px-1.5 py-0.5 rounded text-[10px] font-mono bg-amber-50 text-amber-700 border border-amber-200">2005–2026</span>
+                                    class="px-1.5 py-0.5 rounded text-[10px] font-mono bg-emerald-50 text-emerald-700 border border-emerald-200">UNIFIED +0.0%</span>
                             </div>
                             <div class="mt-2">
-                                <div id="macroKpiCagrLeader" class="text-2xl font-bold font-mono text-amber-600 tabular-nums">+21.7%</div>
-                                <p id="macroKpiCagrSub" class="text-[11px] text-slate-500 mt-1">Gold 24K (+21.7% CAGR) &amp; CI30 Net TR Fund
-                                    (+17.8% CAGR) beat inflation.</p>
+                                <div id="macroKpiCagrLeader" class="text-2xl font-bold font-mono text-amber-600 tabular-nums">54.37</div>
+                                <p id="macroKpiCagrSub" class="text-[11px] text-slate-500 mt-1">Official: 54.37 EGP · Gap: +0.00 EGP (24K Gold ÷ Global oz).</p>
                             </div>
                         </div>
                     </div>
@@ -922,10 +920,16 @@
                     <div>
                         <h3 class="text-base sm:text-lg font-bold text-slate-900">External Liquidity &amp; Devaluation
                             Early-Warning Charts</h3>
-                        <p class="text-xs text-slate-500">Filter by macro cycle to inspect how Banking NFAs &amp; Hot
-                            Money/NIR ratios behaved before and after floats.</p>
+                        <p class="text-xs text-slate-500">Default FX line uses Gold-Implied USD/EGP (real market price); toggle Official CBE Lag to expose crisis peg freezes.</p>
                     </div>
-                    <div id="macroLiqEraPills" class="flex flex-wrap gap-1.5"></div>
+                    <div class="flex flex-wrap items-center gap-2">
+                        <div id="macroLiqEraPills" class="flex flex-wrap gap-1.5"></div>
+                        <button id="macroLiqOfficialLagBtn" type="button"
+                            class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg text-xs font-semibold border border-slate-200 bg-slate-100 text-slate-700 hover:bg-slate-200 transition cursor-pointer"
+                            title="Overlay Official CBE USD/EGP to highlight the lag vs. parallel market during crises">
+                            <span>Compare Official CBE Lag</span>
+                        </button>
+                    </div>
                 </div>
 
                 <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
@@ -937,10 +941,10 @@
                                 Leading FX Indicator
                             </span>
                             <h4 class="text-sm sm:text-base font-bold text-slate-900 mt-1">
-                                Banking Sector NFAs ($B) vs. Official &amp; Gold-Implied USD/EGP
+                                Banking Sector NFAs ($B) vs. Gold-Implied USD/EGP
                             </h4>
                             <p class="text-xs text-slate-500 mt-0.5">
-                                Dashed amber line shows Gold-Implied USD/EGP (&ldquo;Sagha Dollar&rdquo;) exposing 2016 &amp; 2022–2023 parallel FX spreads.
+                                Tracks real Gold-Implied FX against Banking NFAs; toggle &ldquo;Compare Official CBE Lag&rdquo; to overlay the frozen official rate.
                             </p>
                         </div>
                         <div class="macro-chart-sub mt-3">
@@ -957,11 +961,10 @@
                                     Vulnerability Threshold
                                 </span>
                                 <h4 class="text-sm sm:text-base font-bold text-slate-900 mt-1">
-                                    Hot Money (% of NIR) vs. Unencumbered Cushion (%) &amp; FX
+                                    Hot Money (% of NIR), Cushion (%) &amp; Gold-Implied FX
                                 </h4>
                                 <p class="text-xs text-slate-500 mt-0.5">
-                                    Crossing 70% Hot Money / NIR (red dashed line) marks heightened sensitivity to
-                                    global shocks.
+                                    Crossing 70% Hot Money / NIR marks shock sensitivity; toggle Official CBE Lag to inspect parallel FX spreads.
                                 </p>
                             </div>
                         </div>
@@ -993,6 +996,11 @@
                         </div>
 
                         <div class="flex flex-wrap items-center gap-2">
+                            <button id="macroAssetsOfficialLagBtn" type="button"
+                                class="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg text-xs font-semibold border border-slate-200 bg-slate-100 text-slate-700 hover:bg-slate-200 transition cursor-pointer"
+                                title="Overlay Official CBE USD/EGP to highlight the lag vs. parallel market during crises">
+                                <span>Compare Official CBE Lag</span>
+                            </button>
                             <select id="macroWealthStartYearSelect" aria-label="Select compounding base year"
                                 class="bg-slate-50 text-slate-900 text-xs font-mono font-semibold px-2.5 py-1.5 rounded-lg border border-slate-200 cursor-pointer focus:outline-none focus:ring-2 focus:ring-emerald-500">
                                 <option value="2005">Base: 2005 (22 Yrs)</option>
@@ -1026,7 +1034,7 @@
                             <strong id="macroWealthValCbe" class="text-indigo-700 text-sm">—</strong>
                         </div>
                         <div class="p-2.5 rounded-xl bg-sky-50 border border-sky-200">
-                            <span class="text-slate-500 block text-[10px]">USD CASH (EGP)</span>
+                            <span class="text-slate-500 block text-[10px]">USD CASH (GOLD-IMPLIED FX)</span>
                             <strong id="macroWealthValUsd" class="text-sky-700 text-sm">—</strong>
                         </div>
                     </div>
@@ -1242,6 +1250,8 @@
                                 <li><strong>Unencumbered Cushion:</strong> <code
                                         class="font-mono bg-slate-200/70 px-1 rounded">NIR − Hot Money</code> ($22.37B /
                                     38.9% in Nov 2026).</li>
+                                <li><strong>Gold-Implied FX (&ldquo;Sagha Dollar&rdquo;):</strong> <code
+                                        class="font-mono bg-slate-200/70 px-1 rounded">24K EGP/g ÷ (Global USD/oz ÷ 31.1035)</code> reveals parallel FX spreads during peg freezes.</li>
                             </ul>
                         </div>
                     </div>
@@ -3047,8 +3057,8 @@
                 { year: 2019, usdRate: 16.05, usdGain: -10.4, goldPrice: 782, goldUsdOz: 1515, goldGain: 6.2, egxClose: 13961.56, egxPriceGain: 7.10, grossDivYield: 4.9, cbeRate: 12.25, note: 'EGP firmed 10.4%; CBE Deposit (12.25%) edged out CI30 (+10.3% net TR)' },
                 { year: 2020, usdRate: 15.73, usdGain: -2.0, goldPrice: 959, goldUsdOz: 1896, goldGain: 22.6, egxClose: 10845.26, egxPriceGain: -22.32, grossDivYield: 5.2, cbeRate: 8.25, note: 'COVID-19 safe-haven demand pushed 24K Gold up +22.6%' },
                 { year: 2021, usdRate: 15.71, usdGain: -0.1, goldPrice: 923, goldUsdOz: 1828, goldGain: -3.7, egxClose: 11949.18, egxPriceGain: 10.18, grossDivYield: 5.0, cbeRate: 8.25, note: 'CI30 Index Fund (+13.4% net TR) outpaced 8.25% CBE floor with flat USD/EGP' },
-                { year: 2022, usdRate: 24.75, usdGain: 57.5, goldPrice: 1451, goldUsdOz: 1824, goldGain: 57.2, egxClose: 14598.53, egxPriceGain: 22.17, grossDivYield: 5.1, cbeRate: 16.25, note: '2022 EGP devaluations drove USD (+57.5%) & Gold (+57.2%) neck-and-neck' },
-                { year: 2023, usdRate: 30.90, usdGain: 24.8, goldPrice: 2053, goldUsdOz: 2063, goldGain: 41.5, egxClose: 24894.26, egxPriceGain: 70.53, grossDivYield: 4.4, cbeRate: 19.25, note: 'Inflation hedge boom propelled CI30 Index Fund (+73.2% net TR) ahead of Gold' },
+                { year: 2022, usdRate: 24.75, usdGain: 57.5, goldPrice: 1451, saghaGoldPrice: 1900, goldUsdOz: 1824, goldGain: 57.2, egxClose: 14598.53, egxPriceGain: 22.17, grossDivYield: 5.1, cbeRate: 16.25, note: '2022 EGP devaluations drove USD (+57.5%) & Gold (+57.2%) neck-and-neck' },
+                { year: 2023, usdRate: 30.90, usdGain: 24.8, goldPrice: 2053, saghaGoldPrice: 3600, goldUsdOz: 2063, goldGain: 41.5, egxClose: 24894.26, egxPriceGain: 70.53, grossDivYield: 4.4, cbeRate: 19.25, note: 'Inflation hedge boom propelled CI30 Index Fund (+73.2% net TR) ahead of Gold' },
                 { year: 2024, usdRate: 50.85, usdGain: 64.6, goldPrice: 4258, goldUsdOz: 2605, goldGain: 107.4, egxClose: 29740.58, egxPriceGain: 19.47, grossDivYield: 4.6, cbeRate: 27.25, note: 'March 2024 float & global bullion surge propelled Gold +107.4%' },
                 { year: 2025, usdRate: 47.60, usdGain: -6.4, goldPrice: 6677, goldUsdOz: 4363, goldGain: 56.8, egxClose: 42026.50, egxPriceGain: 41.31, grossDivYield: 4.5, cbeRate: 20.00, note: 'Global gold rally (+56.8% in EGP) & CI30 Index Fund (+44.1% net TR) led' },
                 { year: 2026, usdRate: 54.37, usdGain: 14.2, goldPrice: 6506, goldUsdOz: 3893, goldGain: -2.6, egxClose: 50725.00, egxPriceGain: 20.70, grossDivYield: 4.4, cbeRate: 20.00, note: 'Dec 2026: CI30 Index Fund (+23.4% net TR) beat 20.0% CBE yield & consolidating gold' }
@@ -3056,19 +3066,32 @@
 
             function getMacroAssetData() {
                 const raw = Array.isArray(state.macroAssets) && state.macroAssets.length ? state.macroAssets : MACRO_RAW_ASSET_DATA;
-                return raw.map(d => {
+                const mapped = raw.map(d => {
                     const divTaxRate = Number(d.year) >= 2014 ? 0.10 : 0.0;
                     const terFee = 1.25;
                     const grossDivYield = Number(d.grossDivYield) || 0;
                     const egxPriceGain = Number(d.egxPriceGain) || 0;
                     const netDivLift = Number((grossDivYield * (1 - divTaxRate) - terFee).toFixed(2));
                     const egxFundGain = Number((egxPriceGain + netDivLift).toFixed(2));
+                    const goldPrice = Number(d.goldPrice) || 0;
+                    const saghaGoldPrice = Number(d.saghaGoldPrice) > 0 ? Number(d.saghaGoldPrice) : goldPrice;
+                    const goldUsdOz = Number(d.goldUsdOz) || 0;
+                    const usdRate = Number(d.usdRate) || 0;
+                    const impliedUsdRate = (saghaGoldPrice > 0 && goldUsdOz > 0)
+                        ? Number((saghaGoldPrice / (goldUsdOz / TROY_OZ_GRAMS)).toFixed(2))
+                        : usdRate;
+                    const fxSpreadPct = usdRate > 0
+                        ? Number((((impliedUsdRate - usdRate) / usdRate) * 100).toFixed(1))
+                        : 0;
                     return {
                         year: Number(d.year),
-                        usdRate: Number(d.usdRate) || 0,
+                        usdRate,
                         usdGain: Number(d.usdGain) || 0,
-                        goldPrice: Number(d.goldPrice) || 0,
-                        goldUsdOz: Number(d.goldUsdOz) || 0,
+                        goldPrice,
+                        saghaGoldPrice,
+                        goldUsdOz,
+                        impliedUsdRate,
+                        fxSpreadPct,
                         goldGain: Number(d.goldGain) || 0,
                         egxClose: Number(d.egxClose) || 0,
                         egxPriceGain,
@@ -3078,6 +3101,13 @@
                         netDivLift,
                         egxFundGain
                     };
+                });
+                return mapped.map((row, i) => {
+                    const prev = i > 0 ? mapped[i - 1] : null;
+                    const impliedUsdGain = (prev && prev.impliedUsdRate > 0 && row.impliedUsdRate > 0)
+                        ? Number((((row.impliedUsdRate - prev.impliedUsdRate) / prev.impliedUsdRate) * 100).toFixed(1))
+                        : row.usdGain;
+                    return Object.assign({}, row, { impliedUsdGain });
                 });
             }
 
@@ -3170,6 +3200,7 @@
             const macroState = {
                 subtab: 'health',
                 rewindIdx: null,
+                showOfficialLag: false,
                 liqEra: 'all',
                 wealthStartYear: 2005,
                 wealthScale: 'linear',
@@ -3188,6 +3219,8 @@
                 const ratio = Number(point.ratio) || 0;
                 const cushion = Number(point.cushion) || 0;
                 const cbeRate = assetRow ? Number(assetRow.cbeRate) : 20.0;
+                const fxSpreadPct = Number(point.fxSpreadPct) || 0;
+                const absSpread = Math.abs(fxSpreadPct);
                 const nfaDelta = prevPoint ? Number((nfa - (Number(prevPoint.nfa) || 0)).toFixed(1)) : 0;
 
                 // Pillar 1: Banking Sector NFAs (0–25 pts)
@@ -3208,9 +3241,11 @@
                 const p4 = macroClamp(Math.round(((nir - 20) / 38) * 15), 0, 15);
                 const p4Sig = p4 >= 11 ? 'GREEN' : p4 >= 7 ? 'AMBER' : 'RED';
 
-                // Pillar 5: Policy Rate & NFA Momentum (0–15 pts)
+                // Pillar 5: FX Unification (Sagha Spread) & Policy Momentum (0–15 pts)
                 let p5;
-                if (nfa < 0 && nfaDelta <= 0) {
+                if (absSpread >= 15) {
+                    p5 = 3;
+                } else if (nfa < 0 && nfaDelta <= 0) {
                     p5 = 3;
                 } else if (nfa < 0 && nfaDelta > 10) {
                     p5 = 14;
@@ -3222,6 +3257,9 @@
                     p5 = 5;
                 } else {
                     p5 = macroClamp(Math.round(5 + (cbeRate / 28) * 6 + (nfaDelta >= 0 ? 3 : -1)), 3, 14);
+                }
+                if (absSpread >= 5 && absSpread < 15) {
+                    p5 = Math.min(p5, 8);
                 }
                 const p5Sig = p5 >= 10 ? 'GREEN' : p5 >= 6 ? 'AMBER' : 'RED';
 
@@ -3279,11 +3317,15 @@
                         desc: `$${nir.toFixed(2)}B NIR ${nir >= 45 ? 'provides strong multi-month import cover.' : 'leaves tighter buffer against external shocks.'}`
                     },
                     {
-                        title: '5. Policy & Momentum',
+                        title: '5. FX Unification & Policy',
                         score: p5,
                         max: 15,
                         sig: p5Sig,
-                        desc: `${cbeRate.toFixed(2)}% CBE deposit rate; NFA ${nfaDelta >= 0 ? 'improved +' : 'shifted '}${nfaDelta.toFixed(1)}B vs prior point.`
+                        desc: absSpread >= 15
+                            ? `Parallel distortion: Sagha FX ${point.impliedUsdEgp.toFixed(2)} vs Official ${point.usdEgp.toFixed(2)} (+${fxSpreadPct.toFixed(1)}% spread); ${cbeRate.toFixed(2)}% CBE rate.`
+                            : absSpread >= 5
+                                ? `Mild Sagha FX premium (${fxSpreadPct >= 0 ? '+' : ''}${fxSpreadPct.toFixed(1)}%); ${cbeRate.toFixed(2)}% CBE rate & NFA ${nfaDelta >= 0 ? '+' : ''}${nfaDelta.toFixed(1)}B.`
+                                : `Unified FX (${fxSpreadPct >= 0 ? '+' : ''}${fxSpreadPct.toFixed(1)}% Sagha spread); ${cbeRate.toFixed(2)}% CBE rate & NFA ${nfaDelta >= 0 ? '+' : ''}${nfaDelta.toFixed(1)}B.`
                     }
                 ];
 
@@ -3389,6 +3431,7 @@
                 const horizonIdx = Math.min(liq.length - 1, idx + 3);
                 const fwd = liq[horizonIdx];
                 const fxPct = cur.usdEgp > 0 ? ((fwd.usdEgp - cur.usdEgp) / cur.usdEgp) * 100 : 0;
+                const impliedFxPct = cur.impliedUsdEgp > 0 ? ((fwd.impliedUsdEgp - cur.impliedUsdEgp) / cur.impliedUsdEgp) * 100 : 0;
                 const nfaShift = fwd.nfa - cur.nfa;
 
                 const curYearMatch = cur.date.match(/\d{4}/);
@@ -3401,7 +3444,7 @@
                         { label: 'Gold 24K', val: nextYearRow.goldGain },
                         { label: 'CI30 Fund', val: nextYearRow.egxFundGain },
                         { label: 'CBE Deposit', val: nextYearRow.cbeRate },
-                        { label: 'USD/EGP', val: nextYearRow.usdGain }
+                        { label: 'USD (Sagha FX)', val: nextYearRow.impliedUsdGain }
                     ].sort((a, b) => b.val - a.val);
                     assetHtml = `
                         <div class="pt-2 border-t border-slate-200/80 flex flex-wrap items-center justify-between gap-2 text-xs">
@@ -3417,10 +3460,14 @@
                         <span class="text-[11px] font-bold uppercase tracking-wider text-slate-700">Forward Reality Check (${escapeHtml(cur.date)} → ${escapeHtml(fwd.date)})</span>
                         <span class="text-[11px] font-mono text-slate-500">What happened next</span>
                     </div>
-                    <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5 text-xs font-mono">
+                    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-2.5 text-xs font-mono">
                         <div class="p-2.5 rounded-lg bg-white border border-slate-200">
-                            <span class="text-[10px] text-slate-400 block">USD/EGP MOVE</span>
-                            <strong class="${fxPct > 15 ? 'text-rose-600' : 'text-slate-900'}">${cur.usdEgp.toFixed(2)} → ${fwd.usdEgp.toFixed(2)} (${macroFormatPct(fxPct)})</strong>
+                            <span class="text-[10px] text-slate-400 block">GOLD-IMPLIED FX (MARKET)</span>
+                            <strong class="${impliedFxPct > 15 ? 'text-rose-600' : 'text-amber-700'}">${cur.impliedUsdEgp.toFixed(2)} → ${fwd.impliedUsdEgp.toFixed(2)} (${macroFormatPct(impliedFxPct)})</strong>
+                        </div>
+                        <div class="p-2.5 rounded-lg bg-white border border-slate-200">
+                            <span class="text-[10px] text-slate-400 block">OFFICIAL CBE (LAG &amp; SPREAD)</span>
+                            <strong class="${fxPct > 15 ? 'text-rose-600' : 'text-slate-700'}">${cur.usdEgp.toFixed(2)} → ${fwd.usdEgp.toFixed(2)} (${cur.fxSpreadPct >= 0 ? '+' : ''}${cur.fxSpreadPct.toFixed(1)}% → ${fwd.fxSpreadPct >= 0 ? '+' : ''}${fwd.fxSpreadPct.toFixed(1)}%)</strong>
                         </div>
                         <div class="p-2.5 rounded-lg bg-white border border-slate-200">
                             <span class="text-[10px] text-slate-400 block">BANKING NFA SHIFT</span>
@@ -3505,6 +3552,22 @@
                 setText('macroHealthStatusLabel', activeStatusLabel);
 
                 if (isLatest) {
+                    const liveOfficial = Number(k.officialUsdEgp) > 0 ? Number(k.officialUsdEgp) : point.usdEgp;
+                    const liveImplied = (Number(k.gold24kEgp) > 0 && Number(k.goldUsdOz) > 0)
+                        ? Number((Number(k.gold24kEgp) / (Number(k.goldUsdOz) / TROY_OZ_GRAMS)).toFixed(2))
+                        : point.impliedUsdEgp;
+                    const liveDiff = liveImplied - liveOfficial;
+                    const liveSpread = liveOfficial > 0 ? (liveDiff / liveOfficial) * 100 : 0;
+                    const liveSpreadAbs = Math.abs(liveSpread);
+                    const spreadBadgeEl = document.getElementById('macroKpiCagrBadge');
+                    if (spreadBadgeEl) {
+                        spreadBadgeEl.className = liveSpreadAbs >= 15
+                            ? 'px-1.5 py-0.5 rounded text-[10px] font-mono bg-rose-50 text-rose-700 border border-rose-200'
+                            : liveSpreadAbs >= 5
+                                ? 'px-1.5 py-0.5 rounded text-[10px] font-mono bg-amber-50 text-amber-700 border border-amber-200'
+                                : 'px-1.5 py-0.5 rounded text-[10px] font-mono bg-emerald-50 text-emerald-700 border border-emerald-200';
+                    }
+
                     setText('macroHeaderMeta', k.asOfLabel);
                     setText('macroRegimeDateBadge', k.regimeDateBadge);
                     setText('macroRegimeNameBadge', k.regimeNameBadge);
@@ -3524,16 +3587,27 @@
                     setText('macroKpiCushion', k.netCushion);
                     setText('macroKpiCushionBadge', '3.3× 2021');
                     setText('macroKpiCushionSub', '38.9% of NIR unencumbered by carry debt (vs. just $6.7B / 16.4% in Sep 2021).');
-                    setText('macroKpiCagrTitle', '22-Yr CAGR Leader');
-                    setText('macroKpiCagrBadge', '2005–2026');
-                    setText('macroKpiCagrLeader', k.cagrLeader);
-                    setText('macroKpiCagrSub', 'Gold 24K (+21.7% CAGR) & CI30 Net TR Fund (+17.8% CAGR) beat inflation.');
+                    setText('macroKpiCagrTitle', 'Gold-Implied FX');
+                    setText('macroKpiCagrBadge', `${liveSpreadAbs >= 15 ? 'PARALLEL' : liveSpreadAbs >= 5 ? 'PREMIUM' : 'UNIFIED'} ${liveSpread >= 0 ? '+' : ''}${liveSpread.toFixed(1)}%`);
+                    setText('macroKpiCagrLeader', liveImplied.toFixed(2));
+                    setText('macroKpiCagrSub', `Official: ${liveOfficial.toFixed(2)} EGP · Gap: ${liveDiff >= 0 ? '+' : '-'}${Math.abs(liveDiff).toFixed(2)} EGP (24K Gold ÷ Global oz).`);
                     const sumEl = document.getElementById('macroBannerSummary');
                     if (sumEl) {
-                        sumEl.innerHTML = 'Unlike 2021–2023—when a frozen USD/EGP peg drained banking NFAs to <strong class="text-rose-600">-$27.2B</strong> and made devaluation inevitable—Egypt enters end-2026 with <strong class="text-emerald-600">+$19.8B in Banking NFAs</strong>, record <strong class="text-sky-600">$57.57B in CBE Reserves</strong>, a <strong class="text-emerald-600">38.9% unencumbered reserve cushion ($22.37B)</strong>, and a <strong class="text-amber-600">20.00% CBE Deposit Rate</strong> providing positive real yield over ~12–13% inflation.';
+                        sumEl.innerHTML = `Unlike 2021–2023—when a frozen USD/EGP peg drained banking NFAs to <strong class="text-rose-600">-$27.2B</strong> and widened the Gold-Implied FX spread to <strong class="text-rose-600">+75.7%</strong>—Egypt enters end-2026 with <strong class="text-emerald-600">+$19.8B in Banking NFAs</strong>, record <strong class="text-sky-600">$57.57B in CBE Reserves</strong>, unified FX (Gold-Implied <strong class="text-amber-600">${liveImplied.toFixed(2)} EGP</strong> vs. Official <strong class="text-slate-800">${liveOfficial.toFixed(2)}</strong>), and a <strong class="text-amber-600">20.00% CBE Deposit Rate</strong>.`;
                     }
                 } else {
-                    setText('macroHeaderMeta', `Rewind Snapshot · ${point.date} · USD/EGP ${point.usdEgp.toFixed(2)}`);
+                    const ptDiff = point.impliedUsdEgp - point.usdEgp;
+                    const ptSpreadAbs = Math.abs(point.fxSpreadPct);
+                    const spreadBadgeEl = document.getElementById('macroKpiCagrBadge');
+                    if (spreadBadgeEl) {
+                        spreadBadgeEl.className = ptSpreadAbs >= 15
+                            ? 'px-1.5 py-0.5 rounded text-[10px] font-mono bg-rose-50 text-rose-700 border border-rose-200'
+                            : ptSpreadAbs >= 5
+                                ? 'px-1.5 py-0.5 rounded text-[10px] font-mono bg-amber-50 text-amber-700 border border-amber-200'
+                                : 'px-1.5 py-0.5 rounded text-[10px] font-mono bg-emerald-50 text-emerald-700 border border-emerald-200';
+                    }
+
+                    setText('macroHeaderMeta', `Rewind Snapshot · ${point.date} · Official ${point.usdEgp.toFixed(2)} / Sagha ${point.impliedUsdEgp.toFixed(2)} EGP`);
                     setText('macroRegimeDateBadge', `Historical Rewind · ${point.date}`);
                     setText('macroRegimeNameBadge', model.regimeName);
                     setText('macroHealthPrevLabel', prevPoint ? `NFA ${model.nfaDelta >= 0 ? '+' : ''}${model.nfaDelta.toFixed(1)}B vs ${prevPoint.date}` : 'Baseline starting point');
@@ -3552,13 +3626,13 @@
                     setText('macroKpiCushion', `$${point.cushion.toFixed(2)}B`);
                     setText('macroKpiCushionBadge', `${point.cushionPct.toFixed(1)}% FREE`);
                     setText('macroKpiCushionSub', `${point.cushionPct.toFixed(1)}% of NIR unencumbered by carry holdings.`);
-                    setText('macroKpiCagrTitle', `USD/EGP (${point.date})`);
-                    setText('macroKpiCagrBadge', `${ptYear} Spot`);
-                    setText('macroKpiCagrLeader', point.usdEgp.toFixed(2));
-                    setText('macroKpiCagrSub', `${ptYear} Gold: ${macroFormatNumber(assetRow.goldPrice)} EGP/g · EGX 30: ${macroFormatNumber(assetRow.egxClose, 0)}.`);
+                    setText('macroKpiCagrTitle', `Gold-Implied FX (${point.date})`);
+                    setText('macroKpiCagrBadge', `${ptSpreadAbs >= 15 ? 'PARALLEL' : ptSpreadAbs >= 5 ? 'PREMIUM' : 'UNIFIED'} ${point.fxSpreadPct >= 0 ? '+' : ''}${point.fxSpreadPct.toFixed(1)}%`);
+                    setText('macroKpiCagrLeader', point.impliedUsdEgp.toFixed(2));
+                    setText('macroKpiCagrSub', `Official: ${point.usdEgp.toFixed(2)} EGP · Gap: ${ptDiff >= 0 ? '+' : '-'}${Math.abs(ptDiff).toFixed(2)} EGP (24K ${macroFormatNumber(point.goldEgp)} EGP/g).`);
                     const sumEl = document.getElementById('macroBannerSummary');
                     if (sumEl) {
-                        sumEl.innerHTML = `<strong>${escapeHtml(point.date)} Historical Snapshot:</strong> ${escapeHtml(point.context)}. Composite model scores this point at <strong>${activeScore}/100 (${escapeHtml(activeStatusShort)})</strong> with Banking NFAs at <strong>${macroFormatBillions(point.nfa, 1, true)}</strong>, Hot Money / NIR at <strong>${point.ratio.toFixed(1)}%</strong>, and USD/EGP at <strong>${point.usdEgp.toFixed(2)}</strong>.`;
+                        sumEl.innerHTML = `<strong>${escapeHtml(point.date)} Historical Snapshot:</strong> ${escapeHtml(point.context)}. Composite model scores this point at <strong>${activeScore}/100 (${escapeHtml(activeStatusShort)})</strong> with Banking NFAs at <strong>${macroFormatBillions(point.nfa, 1, true)}</strong>, Official USD/EGP at <strong>${point.usdEgp.toFixed(2)}</strong>, and Gold-Implied FX at <strong>${point.impliedUsdEgp.toFixed(2)} (${point.fxSpreadPct >= 0 ? '+' : ''}${point.fxSpreadPct.toFixed(1)}% spread)</strong>.`;
                     }
                 }
 
@@ -3798,55 +3872,64 @@
                     : allLiquidity.filter(d => d.era === macroState.liqEra);
 
                 const labels = data.map(d => d.shortLabel);
+                const showLag = macroState.showOfficialLag;
+
+                const nfaDatasets = [
+                    {
+                        type: 'line',
+                        label: 'Gold-Implied USD/EGP',
+                        data: data.map(d => d.impliedUsdEgp),
+                        yAxisID: 'yFx',
+                        borderColor: '#7C3AED',
+                        borderWidth: 2.5,
+                        tension: 0.2,
+                        pointRadius: 3,
+                        order: 0
+                    }
+                ];
+                if (showLag) {
+                    nfaDatasets.push({
+                        type: 'line',
+                        label: 'Official CBE USD/EGP (Lag)',
+                        data: data.map(d => d.usdEgp),
+                        yAxisID: 'yFx',
+                        borderColor: '#64748B',
+                        borderWidth: 2,
+                        borderDash: [5, 4],
+                        tension: 0.2,
+                        pointRadius: 2,
+                        order: 0
+                    });
+                }
+                nfaDatasets.push({
+                    type: 'bar',
+                    label: 'Banking NFAs ($B)',
+                    data: data.map(d => d.nfa),
+                    yAxisID: 'yNfa',
+                    backgroundColor: data.map(d => d.nfa >= 0 ? 'rgba(16, 185, 129, 0.8)' : 'rgba(244, 63, 94, 0.8)'),
+                    borderColor: data.map(d => d.nfa >= 0 ? '#059669' : '#E11D48'),
+                    borderWidth: 1,
+                    borderRadius: 4,
+                    order: 1
+                });
 
                 if (macroNfaChartInstance) macroNfaChartInstance.destroy();
                 macroNfaChartInstance = new Chart(nfaCanvas.getContext('2d'), {
                     type: 'bar',
                     data: {
                         labels,
-                        datasets: [
-                            {
-                                type: 'line',
-                                label: 'USD/EGP Spot',
-                                data: data.map(d => d.usdEgp),
-                                yAxisID: 'yFx',
-                                borderColor: '#7C3AED',
-                                borderWidth: 2.5,
-                                tension: 0.2,
-                                pointRadius: 3,
-                                order: 0
-                            },
-                            {
-                                type: 'line',
-                                label: 'Gold-Implied USD/EGP',
-                                data: data.map(d => d.impliedUsdEgp),
-                                yAxisID: 'yFx',
-                                borderColor: '#D97706',
-                                borderWidth: 2,
-                                borderDash: [5, 3],
-                                tension: 0.2,
-                                pointRadius: 2,
-                                order: 0
-                            },
-                            {
-                                type: 'bar',
-                                label: 'Banking NFAs ($B)',
-                                data: data.map(d => d.nfa),
-                                yAxisID: 'yNfa',
-                                backgroundColor: data.map(d => d.nfa >= 0 ? 'rgba(16, 185, 129, 0.8)' : 'rgba(244, 63, 94, 0.8)'),
-                                borderColor: data.map(d => d.nfa >= 0 ? '#059669' : '#E11D48'),
-                                borderWidth: 1,
-                                borderRadius: 4,
-                                order: 1
-                            }
-                        ]
+                        datasets: nfaDatasets
                     },
                     options: {
                         responsive: true,
                         maintainAspectRatio: false,
                         interaction: { mode: 'index', intersect: false },
                         plugins: {
-                            legend: { display: false },
+                            legend: {
+                                display: true,
+                                position: 'top',
+                                labels: { color: theme.tick, font: { family: 'monospace', size: 10 }, boxWidth: 12 }
+                            },
                             tooltip: {
                                 backgroundColor: theme.tipBg,
                                 titleColor: theme.tipTitle,
@@ -3857,11 +3940,11 @@
                                     title: (items) => data[items[0].dataIndex].date,
                                     label: (ctx) => {
                                         const row = data[ctx.dataIndex];
-                                        if (ctx.dataset.label === 'Gold-Implied USD/EGP') {
-                                            return ` Gold-Implied FX: ${row.impliedUsdEgp.toFixed(2)} EGP (${row.fxSpreadPct >= 0 ? '+' : ''}${row.fxSpreadPct.toFixed(1)}%)`;
+                                        if (ctx.dataset.label === 'Official CBE USD/EGP (Lag)') {
+                                            return ` Official CBE (Lag): ${row.usdEgp.toFixed(2)} EGP (Spread ${row.fxSpreadPct >= 0 ? '+' : ''}${row.fxSpreadPct.toFixed(1)}%)`;
                                         }
                                         return ctx.dataset.yAxisID === 'yFx'
-                                            ? ` Official USD/EGP: ${row.usdEgp.toFixed(2)} EGP`
+                                            ? ` Gold-Implied FX: ${row.impliedUsdEgp.toFixed(2)} EGP`
                                             : ` Banking NFA: ${macroFormatBillions(row.nfa, 1, true)}`;
                                     },
                                     afterBody: (items) => ['', data[items[0].dataIndex].context]
@@ -3883,7 +3966,7 @@
                             yFx: {
                                 position: 'right',
                                 min: 0,
-                                max: 60,
+                                max: 65,
                                 grid: { drawOnChartArea: false },
                                 ticks: { color: '#7C3AED', font: { family: 'monospace', size: 10 }, callback: (v) => `${v} EGP` }
                             }
@@ -3891,59 +3974,87 @@
                     }
                 });
 
+                const vulnDatasets = [
+                    {
+                        label: 'Hot Money % of NIR',
+                        data: data.map(d => d.ratio),
+                        yAxisID: 'yPct',
+                        borderColor: '#D97706',
+                        backgroundColor: 'rgba(245, 158, 11, 0.14)',
+                        fill: true,
+                        borderWidth: 2.5,
+                        tension: 0.22,
+                        pointRadius: 3
+                    },
+                    {
+                        label: 'Unencumbered Cushion %',
+                        data: data.map(d => d.cushionPct),
+                        yAxisID: 'yPct',
+                        borderColor: '#059669',
+                        borderWidth: 2,
+                        borderDash: [4, 4],
+                        tension: 0.22,
+                        pointRadius: 2.5
+                    },
+                    {
+                        label: '70% Danger Threshold',
+                        data: data.map(() => 70),
+                        yAxisID: 'yPct',
+                        borderColor: 'rgba(225, 29, 72, 0.8)',
+                        borderWidth: 1.5,
+                        borderDash: [6, 4],
+                        pointRadius: 0
+                    },
+                    {
+                        label: 'Gold-Implied USD/EGP',
+                        data: data.map(d => d.impliedUsdEgp),
+                        yAxisID: 'yFx',
+                        borderColor: '#7C3AED',
+                        borderWidth: 2.25,
+                        tension: 0.18,
+                        pointRadius: 3
+                    }
+                ];
+                if (showLag) {
+                    vulnDatasets.splice(2, 0, {
+                        label: 'Official Lag Spread %',
+                        data: data.map(d => Math.max(0, d.fxSpreadPct)),
+                        yAxisID: 'yPct',
+                        borderColor: '#EA580C',
+                        borderWidth: 2,
+                        borderDash: [3, 3],
+                        tension: 0.2,
+                        pointRadius: 2.5
+                    });
+                    vulnDatasets.push({
+                        label: 'Official CBE USD/EGP (Lag)',
+                        data: data.map(d => d.usdEgp),
+                        yAxisID: 'yFx',
+                        borderColor: '#64748B',
+                        borderWidth: 2,
+                        borderDash: [5, 4],
+                        tension: 0.18,
+                        pointRadius: 2
+                    });
+                }
+
                 if (macroVulnChartInstance) macroVulnChartInstance.destroy();
                 macroVulnChartInstance = new Chart(vulnCanvas.getContext('2d'), {
                     type: 'line',
                     data: {
                         labels,
-                        datasets: [
-                            {
-                                label: 'Hot Money % of NIR',
-                                data: data.map(d => d.ratio),
-                                yAxisID: 'yPct',
-                                borderColor: '#D97706',
-                                backgroundColor: 'rgba(245, 158, 11, 0.14)',
-                                fill: true,
-                                borderWidth: 2.5,
-                                tension: 0.22,
-                                pointRadius: 3
-                            },
-                            {
-                                label: 'Unencumbered Cushion %',
-                                data: data.map(d => d.cushionPct),
-                                yAxisID: 'yPct',
-                                borderColor: '#059669',
-                                borderWidth: 2,
-                                borderDash: [4, 4],
-                                tension: 0.22,
-                                pointRadius: 2.5
-                            },
-                            {
-                                label: '70% Danger Threshold',
-                                data: data.map(() => 70),
-                                yAxisID: 'yPct',
-                                borderColor: 'rgba(225, 29, 72, 0.8)',
-                                borderWidth: 1.5,
-                                borderDash: [6, 4],
-                                pointRadius: 0
-                            },
-                            {
-                                label: 'USD/EGP Spot',
-                                data: data.map(d => d.usdEgp),
-                                yAxisID: 'yFx',
-                                borderColor: '#7C3AED',
-                                borderWidth: 2.25,
-                                tension: 0.18,
-                                pointRadius: 3
-                            }
-                        ]
+                        datasets: vulnDatasets
                     },
                     options: {
                         responsive: true,
                         maintainAspectRatio: false,
                         interaction: { mode: 'index', intersect: false },
                         plugins: {
-                            legend: { display: false },
+                            legend: {
+                                display: true,
+                                position: 'top',
+                                labels: { color: theme.tick, font: { family: 'monospace', size: 10 }, boxWidth: 12 }
+                            },
                             tooltip: {
                                 backgroundColor: theme.tipBg,
                                 titleColor: theme.tipTitle,
@@ -3955,7 +4066,9 @@
                                     title: (items) => data[items[0].dataIndex].date,
                                     label: (ctx) => {
                                         const row = data[ctx.dataIndex];
-                                        if (ctx.dataset.yAxisID === 'yFx') return ` USD/EGP: ${row.usdEgp.toFixed(2)} EGP`;
+                                        if (ctx.dataset.label === 'Official CBE USD/EGP (Lag)') return ` Official CBE (Lag): ${row.usdEgp.toFixed(2)} EGP`;
+                                        if (ctx.dataset.yAxisID === 'yFx') return ` Gold-Implied FX: ${row.impliedUsdEgp.toFixed(2)} EGP`;
+                                        if (ctx.dataset.label.includes('Lag Spread')) return ` Official Lag Spread: ${row.fxSpreadPct >= 0 ? '+' : ''}${row.fxSpreadPct.toFixed(1)}%`;
                                         if (ctx.dataset.label.includes('Hot Money')) return ` Hot Money / NIR: ${row.ratio.toFixed(1)}% ($${row.hotMoney.toFixed(1)}B / $${row.nir.toFixed(2)}B)`;
                                         return ` Net Cushion: ${row.cushionPct.toFixed(1)}% ($${row.cushion.toFixed(2)}B)`;
                                     }
@@ -3974,7 +4087,7 @@
                             yFx: {
                                 position: 'right',
                                 min: 0,
-                                max: 60,
+                                max: 65,
                                 grid: { drawOnChartArea: false },
                                 ticks: { color: '#7C3AED', font: { family: 'monospace', size: 10 }, callback: (v) => `${v} EGP` }
                             }
@@ -3987,46 +4100,63 @@
                 const canvas = document.getElementById('macroWealthChart');
                 if (!canvas) return;
                 const theme = getMacroTheme();
-                const subset = getMacroAssetData().filter(d => d.year >= macroState.wealthStartYear);
+                const allAssets = getMacroAssetData();
+                const subset = allAssets.filter(d => d.year >= macroState.wealthStartYear);
                 const labels = [`Start (${macroState.wealthStartYear})`, ...subset.map(d => String(d.year))];
+
+                const startIdx = allAssets.findIndex(d => d.year >= macroState.wealthStartYear);
+                const prevBaseRow = startIdx > 0 ? allAssets[startIdx - 1] : null;
+                const baseImpliedFx = prevBaseRow && prevBaseRow.impliedUsdRate > 0
+                    ? prevBaseRow.impliedUsdRate
+                    : (subset.length ? subset[0].impliedUsdRate / (1 + subset[0].usdGain / 100) : 1);
 
                 const goldSeries = [100];
                 const egxFundSeries = [100];
                 const egxPriceSeries = [100];
                 const cbeSeries = [100];
                 const usdSeries = [100];
+                const impliedUsdSeries = [100];
 
-                let curGold = 100, curFund = 100, curPrice = 100, curCbe = 100, curUsd = 100;
+                let curGold = 100, curFund = 100, curPrice = 100, curCbe = 100, curUsd = 100, curImpliedUsd = 100;
                 subset.forEach(d => {
                     curGold *= (1 + d.goldGain / 100);
                     curFund *= (1 + d.egxFundGain / 100);
                     curPrice *= (1 + d.egxPriceGain / 100);
                     curCbe *= (1 + d.cbeRate / 100);
                     curUsd *= (1 + d.usdGain / 100);
+                    curImpliedUsd = baseImpliedFx > 0 ? 100 * (d.impliedUsdRate / baseImpliedFx) : curUsd;
                     goldSeries.push(Number(curGold.toFixed(1)));
                     egxFundSeries.push(Number(curFund.toFixed(1)));
                     egxPriceSeries.push(Number(curPrice.toFixed(1)));
                     cbeSeries.push(Number(curCbe.toFixed(1)));
                     usdSeries.push(Number(curUsd.toFixed(1)));
+                    impliedUsdSeries.push(Number(curImpliedUsd.toFixed(1)));
                 });
 
                 document.getElementById('macroWealthValGold').textContent = `${macroFormatNumber(curGold, 0)} EGP`;
                 document.getElementById('macroWealthValEgxFund').textContent = `${macroFormatNumber(curFund, 0)} EGP`;
                 document.getElementById('macroWealthValCbe').textContent = `${macroFormatNumber(curCbe, 0)} EGP`;
-                document.getElementById('macroWealthValUsd').textContent = `${macroFormatNumber(curUsd, 0)} EGP`;
+                document.getElementById('macroWealthValUsd').innerHTML = macroState.showOfficialLag
+                    ? `${macroFormatNumber(curImpliedUsd, 0)} EGP <span class="block text-[10px] font-normal text-slate-500">Official CBE (Lag): ${macroFormatNumber(curUsd, 0)} EGP</span>`
+                    : `${macroFormatNumber(curImpliedUsd, 0)} EGP`;
+
+                const wealthDatasets = [
+                    { label: 'Gold 24K (EGP)', data: goldSeries, borderColor: '#D97706', borderWidth: 2.75, tension: 0.2, pointRadius: 2.5 },
+                    { label: 'CI30 Index Fund (Net TR)', data: egxFundSeries, borderColor: '#059669', borderWidth: 2.75, tension: 0.2, pointRadius: 2.5 },
+                    { label: 'EGX 30 Ex-Div Ref', data: egxPriceSeries, borderColor: '#0D9488', borderWidth: 1.75, borderDash: [4, 4], tension: 0.2, pointRadius: 0 },
+                    { label: 'CBE Deposit Cash', data: cbeSeries, borderColor: '#4F46E5', borderWidth: 2.25, borderDash: [6, 3], tension: 0.2, pointRadius: 2 },
+                    { label: 'USD Cash (Gold-Implied FX)', data: impliedUsdSeries, borderColor: '#0284C7', borderWidth: 2.25, tension: 0.2, pointRadius: 2 }
+                ];
+                if (macroState.showOfficialLag) {
+                    wealthDatasets.push({ label: 'USD Cash (Official CBE Lag)', data: usdSeries, borderColor: '#64748B', borderWidth: 2, borderDash: [5, 4], tension: 0.2, pointRadius: 2 });
+                }
 
                 if (macroWealthChartInstance) macroWealthChartInstance.destroy();
                 macroWealthChartInstance = new Chart(canvas.getContext('2d'), {
                     type: 'line',
                     data: {
                         labels,
-                        datasets: [
-                            { label: 'Gold 24K (EGP)', data: goldSeries, borderColor: '#D97706', borderWidth: 2.75, tension: 0.2, pointRadius: 2.5 },
-                            { label: 'CI30 Index Fund (Net TR)', data: egxFundSeries, borderColor: '#059669', borderWidth: 2.75, tension: 0.2, pointRadius: 2.5 },
-                            { label: 'EGX 30 Ex-Div Ref', data: egxPriceSeries, borderColor: '#0D9488', borderWidth: 1.75, borderDash: [4, 4], tension: 0.2, pointRadius: 0 },
-                            { label: 'CBE Deposit Cash', data: cbeSeries, borderColor: '#4F46E5', borderWidth: 2.25, borderDash: [6, 3], tension: 0.2, pointRadius: 2 },
-                            { label: 'USD Cash (EGP)', data: usdSeries, borderColor: '#0284C7', borderWidth: 2.25, tension: 0.2, pointRadius: 2 }
-                        ]
+                        datasets: wealthDatasets
                     },
                     options: {
                         responsive: true,
@@ -4079,7 +4209,7 @@
                         { k: 'gold', val: d.goldGain },
                         { k: 'egxFund', val: d.egxFundGain },
                         { k: 'cbe', val: d.cbeRate },
-                        { k: 'usd', val: d.usdGain }
+                        { k: 'usd', val: d.impliedUsdGain }
                     ].sort((a, b) => b.val - a.val);
                     wins[ranked[0].k] += 1;
                     return { year: d.year, ranked };
@@ -4200,8 +4330,9 @@
                                     <th class="py-3 px-3.5 text-right">EGX 30 Close</th>
                                     <th class="py-3 px-3.5 text-right">CI30 Fund (Net TR)</th>
                                     <th class="py-3 px-3.5 text-right">CBE Deposit</th>
-                                    <th class="py-3 px-3.5 text-right">USD/EGP</th>
-                                    <th class="py-3 px-3.5 text-right">USD Gain</th>
+                                    <th class="py-3 px-3.5 text-right">Gold-Implied FX</th>
+                                    <th class="py-3 px-3.5 text-right">Official CBE (Lag)</th>
+                                    <th class="py-3 px-3.5 text-right">USD Gain (Sagha)</th>
                                     <th class="py-3 px-3.5">Macro Context</th>
                                 </tr>
                             </thead>
@@ -4214,8 +4345,9 @@
                                         <td class="py-2.5 px-3.5 text-right text-slate-700">${macroFormatNumber(r.egxClose, 2)}</td>
                                         <td class="py-2.5 px-3.5 text-right font-bold ${r.egxFundGain >= 0 ? 'text-emerald-600' : 'text-rose-600'}">${macroFormatPct(r.egxFundGain)}</td>
                                         <td class="py-2.5 px-3.5 text-right text-indigo-600">${r.cbeRate.toFixed(2)}%</td>
-                                        <td class="py-2.5 px-3.5 text-right text-slate-700">${r.usdRate.toFixed(2)}</td>
-                                        <td class="py-2.5 px-3.5 text-right font-semibold ${r.usdGain >= 0 ? 'text-sky-600' : 'text-rose-600'}">${macroFormatPct(r.usdGain)}</td>
+                                        <td class="py-2.5 px-3.5 text-right font-bold text-amber-700">${r.impliedUsdRate.toFixed(2)}</td>
+                                        <td class="py-2.5 px-3.5 text-right font-semibold ${Math.abs(r.fxSpreadPct) >= 15 ? 'text-rose-600' : Math.abs(r.fxSpreadPct) >= 5 ? 'text-amber-600' : 'text-slate-500'}">${r.usdRate.toFixed(2)}${Math.abs(r.fxSpreadPct) >= 5 ? ` (${r.fxSpreadPct >= 0 ? '+' : ''}${r.fxSpreadPct.toFixed(0)}% lag)` : ''}</td>
+                                        <td class="py-2.5 px-3.5 text-right font-semibold ${r.impliedUsdGain >= 0 ? 'text-sky-600' : 'text-rose-600'}">${macroFormatPct(r.impliedUsdGain)}</td>
                                         <td class="py-2.5 px-3.5 font-sans text-slate-600">${escapeHtml(r.note)}</td>
                                     </tr>
                                 `).join('')}
@@ -4236,8 +4368,8 @@
                                     <th class="py-3 px-3.5 text-right">Hot Money ($B)</th>
                                     <th class="py-3 px-3.5 text-right">Hot Money / NIR</th>
                                     <th class="py-3 px-3.5 text-right">Net Cushion</th>
-                                    <th class="py-3 px-3.5 text-right">USD/EGP</th>
-                                    <th class="py-3 px-3.5 text-right">Implied FX (Spread)</th>
+                                    <th class="py-3 px-3.5 text-right">Gold-Implied FX</th>
+                                    <th class="py-3 px-3.5 text-right">Official CBE (Lag)</th>
                                     <th class="py-3 px-3.5">Regime Event</th>
                                 </tr>
                             </thead>
@@ -4250,8 +4382,8 @@
                                         <td class="py-2.5 px-3.5 text-right text-amber-600">$${r.hotMoney.toFixed(1)}B</td>
                                         <td class="py-2.5 px-3.5 text-right font-bold ${r.ratio >= 70 ? 'text-rose-600' : 'text-slate-700'}">${r.ratio.toFixed(1)}%</td>
                                         <td class="py-2.5 px-3.5 text-right text-emerald-600">${r.cushionPct.toFixed(1)}% ($${r.cushion.toFixed(2)}B)</td>
-                                        <td class="py-2.5 px-3.5 text-right text-violet-600">${r.usdEgp.toFixed(2)}</td>
-                                        <td class="py-2.5 px-3.5 text-right font-semibold ${Math.abs(r.fxSpreadPct) >= 15 ? 'text-rose-600' : Math.abs(r.fxSpreadPct) >= 5 ? 'text-amber-600' : 'text-slate-600'}">${r.impliedUsdEgp.toFixed(2)} (${r.fxSpreadPct >= 0 ? '+' : ''}${r.fxSpreadPct.toFixed(1)}%)</td>
+                                        <td class="py-2.5 px-3.5 text-right font-bold text-violet-600">${r.impliedUsdEgp.toFixed(2)}</td>
+                                        <td class="py-2.5 px-3.5 text-right font-semibold ${Math.abs(r.fxSpreadPct) >= 15 ? 'text-rose-600' : Math.abs(r.fxSpreadPct) >= 5 ? 'text-amber-600' : 'text-slate-500'}">${r.usdEgp.toFixed(2)} (${r.fxSpreadPct >= 0 ? '+' : ''}${r.fxSpreadPct.toFixed(1)}%)</td>
                                         <td class="py-2.5 px-3.5 font-sans text-slate-600">${escapeHtml(r.context)}</td>
                                     </tr>
                                 `).join('')}
@@ -4266,8 +4398,8 @@
                 let filename = '';
                 if (macroState.appendixDataset === 'assets') {
                     filename = 'egypt_4_assets_2005_2026.csv';
-                    const headers = ['Year', 'Gold_24K_EGP', 'Gold_Gain_Pct', 'EGX30_Close', 'CI30_Fund_Net_TR_Pct', 'CBE_Deposit_Pct', 'USD_EGP', 'USD_Gain_Pct', 'Note'];
-                    const lines = getMacroAssetData().map(d => [d.year, d.goldPrice, d.goldGain, d.egxClose, d.egxFundGain, d.cbeRate, d.usdRate, d.usdGain, `"${d.note.replace(/"/g, '""')}"`].join(','));
+                    const headers = ['Year', 'Gold_24K_EGP', 'Global_Gold_USD_Oz', 'Gold_Gain_Pct', 'EGX30_Close', 'CI30_Fund_Net_TR_Pct', 'CBE_Deposit_Pct', 'USD_EGP', 'Implied_USD_EGP', 'USD_Gain_Pct', 'Note'];
+                    const lines = getMacroAssetData().map(d => [d.year, d.goldPrice, d.goldUsdOz, d.goldGain, d.egxClose, d.egxFundGain, d.cbeRate, d.usdRate, d.impliedUsdRate, d.usdGain, `"${d.note.replace(/"/g, '""')}"`].join(','));
                     csv = [headers.join(','), ...lines].join('\n');
                 } else {
                     filename = 'egypt_nfa_hot_money_reserves_2016_2026.csv';
@@ -4500,6 +4632,31 @@
                         renderMacroHealthKpis();
                     });
                 }
+
+                const syncOfficialLagButtons = () => {
+                    const active = macroState.showOfficialLag;
+                    ['macroLiqOfficialLagBtn', 'macroAssetsOfficialLagBtn'].forEach(id => {
+                        const b = document.getElementById(id);
+                        if (!b) return;
+                        b.className = active
+                            ? 'inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg text-xs font-semibold border border-amber-300 bg-amber-50 text-amber-800 shadow-sm transition cursor-pointer'
+                            : 'inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg text-xs font-semibold border border-slate-200 bg-slate-100 text-slate-700 hover:bg-slate-200 transition cursor-pointer';
+                        b.textContent = active ? 'Showing Official CBE Lag ✓' : 'Compare Official CBE Lag';
+                    });
+                };
+
+                ['macroLiqOfficialLagBtn', 'macroAssetsOfficialLagBtn'].forEach(id => {
+                    const b = document.getElementById(id);
+                    if (b) {
+                        b.addEventListener('click', () => {
+                            macroState.showOfficialLag = !macroState.showOfficialLag;
+                            syncOfficialLagButtons();
+                            if (macroState.subtab === 'liquidity') updateMacroLiquidityCharts();
+                            if (macroState.subtab === 'assets') updateMacroWealthChart();
+                        });
+                    }
+                });
+                syncOfficialLagButtons();
             }
 
             // Init
