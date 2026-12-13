@@ -31,11 +31,13 @@ function handleMacroGet(e) {
   const kpis = readMacroKpisSheet_(ss.getSheetByName('Macro_KPIs'));
   const assets = readMacroTableSheet_(ss.getSheetByName('Macro_Assets'), ['year', 'usdRate', 'usdGain', 'goldPrice', 'saghaGoldPrice', 'goldUsdOz', 'goldGain', 'egxClose', 'egxPriceGain', 'grossDivYield', 'cbeRate']);
   const liquidity = readMacroTableSheet_(ss.getSheetByName('Macro_Liquidity'), ['idx', 'nir', 'nfa', 'hotMoney', 'usdEgp', 'goldEgp', 'goldUsdOz']);
+  const goldGlobal = readMacroTableSheet_(ss.getSheetByName('Macro_Gold_Global'), ['idx', 'goldUsdOz', 'us10yRealYield', 'us2yYield', 'fedFundsRate', 'dxy', 'cbBuyingTonnes', 'etfFlowsTonnes', 'gold200DmaUsd']);
 
   return macroJsonResponse({
     kpis: kpis,
     assets: assets,
     liquidity: liquidity,
+    goldGlobal: goldGlobal,
     lastUpdated: (kpis && kpis.lastUpdated) ? kpis.lastUpdated : new Date().toISOString()
   });
 }
@@ -174,9 +176,37 @@ function seedEgyptMacroSheets() {
     [22, 'Nov 2026', 'Nov 26', 'post24', 57.57, 19.8, 35.2, 49.20, 6158, 3893, 'Record $57.57B NIR & +$19.8B banking NFA surplus (after Aug 2026 $31.2B 6-yr peak)']
   ];
 
+  const goldGlobalRows = [
+    ['idx', 'date', 'goldUsdOz', 'us10yRealYield', 'us2yYield', 'fedFundsRate', 'dxy', 'cbBuyingTonnes', 'etfFlowsTonnes', 'gold200DmaUsd'],
+    [0, 'Oct 2016', 1275, 0.05, 0.85, 0.40, 98.4, 390, 540, 1265],
+    [1, 'Dec 2016', 1146, 0.50, 1.20, 0.54, 102.2, 390, 532, 1272],
+    [2, 'Jun 2017', 1245, 0.48, 1.38, 1.04, 95.6, 375, 206, 1235],
+    [3, 'Mar 2018', 1325, 0.68, 2.27, 1.51, 90.0, 420, 110, 1295],
+    [4, 'Dec 2018', 1280, 0.98, 2.48, 2.27, 96.2, 656, 70, 1255],
+    [5, 'Dec 2019', 1515, 0.15, 1.58, 1.55, 96.4, 605, 400, 1415],
+    [6, 'Feb 2020', 1586, -0.25, 0.86, 1.58, 98.1, 560, 460, 1465],
+    [7, 'May 2020', 1730, -0.45, 0.16, 0.05, 98.3, 440, 623, 1555],
+    [8, 'Dec 2020', 1896, -1.06, 0.13, 0.09, 89.9, 255, 877, 1810],
+    [9, 'Sep 2021', 1757, -0.87, 0.28, 0.08, 94.2, 415, -156, 1805],
+    [10, 'Dec 2021', 1828, -1.04, 0.73, 0.08, 95.7, 450, -173, 1798],
+    [11, 'Mar 2022', 1937, -0.52, 2.28, 0.20, 98.3, 520, 269, 1820],
+    [12, 'Aug 2022', 1711, 0.65, 3.45, 2.33, 108.7, 790, -51, 1835],
+    [13, 'Jun 2023', 1919, 1.61, 4.87, 5.08, 102.9, 1082, -130, 1855],
+    [14, 'Dec 2023', 2063, 1.72, 4.23, 5.33, 101.3, 1037, -244, 1960],
+    [15, 'Mar 2024', 2230, 1.88, 4.59, 5.33, 104.5, 1040, -210, 2005],
+    [16, 'Jun 2024', 2326, 2.08, 4.71, 5.33, 105.9, 1045, -120, 2110],
+    [17, 'Dec 2024', 2605, 2.24, 4.25, 4.48, 108.5, 1045, -7, 2450],
+    [18, 'Dec 2025', 4363, 1.92, 3.85, 4.25, 99.4, 960, 285, 3620],
+    [19, 'Feb 2026', 4100, 1.85, 3.72, 4.00, 100.2, 930, 220, 3780],
+    [20, 'Apr 2026', 3980, 1.90, 3.78, 4.00, 101.8, 910, 185, 3840],
+    [21, 'Jun 2026', 3920, 1.82, 3.68, 3.75, 101.0, 900, 160, 3880],
+    [22, 'Nov 2026', 3893, 1.75, 3.55, 3.75, 100.8, 890, 145, 3860]
+  ];
+
   writeSeedTab_(ss, 'Macro_KPIs', kpiRows);
   writeSeedTab_(ss, 'Macro_Assets', assetRows);
   writeSeedTab_(ss, 'Macro_Liquidity', liquidityRows);
+  writeSeedTab_(ss, 'Macro_Gold_Global', goldGlobalRows);
 }
 
 function writeSeedTab_(ss, name, rows) {

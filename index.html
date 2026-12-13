@@ -637,9 +637,13 @@
                         class="macro-subtab-btn px-3 py-1.5 rounded-lg text-xs font-medium transition cursor-pointer text-slate-600 hover:text-slate-900 hover:bg-slate-200/60">
                         4. DCA Planner
                     </button>
+                    <button type="button" data-macro-tab="gold"
+                        class="macro-subtab-btn px-3 py-1.5 rounded-lg text-xs font-medium transition cursor-pointer text-slate-600 hover:text-slate-900 hover:bg-slate-200/60">
+                        5. Gold Lab
+                    </button>
                     <button type="button" data-macro-tab="appendix"
                         class="macro-subtab-btn px-3 py-1.5 rounded-lg text-xs font-medium transition cursor-pointer text-slate-600 hover:text-slate-900 hover:bg-slate-200/60">
-                        5. Appendix &amp; Ledgers
+                        6. Appendix &amp; Ledgers
                     </button>
                 </nav>
             </div>
@@ -1215,7 +1219,164 @@
                 </div>
             </div>
 
-            <!-- SUB-SECTION 5: APPENDIX — MACRO PLAYBOOK, GLOSSARY & FULL LEDGERS -->
+            <!-- SUB-SECTION 5: GLOBAL GOLD PREDICTOR & 2-ENGINE EGP MATRIX -->
+            <div id="macro-sec-gold" class="macro-subpanel hidden space-y-6">
+                <div id="macroGoldHeroCard" class="bg-white rounded-2xl border border-slate-200 p-5 sm:p-6 shadow-sm space-y-5">
+                    <div class="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-4 pb-4 border-b border-slate-100">
+                        <div class="space-y-1.5">
+                            <div class="flex flex-wrap items-center gap-2">
+                                <span id="macroGoldModePill"
+                                    class="px-2 py-0.5 rounded-full text-[10px] font-bold uppercase tracking-wider bg-amber-50 text-amber-800 border border-amber-200">
+                                    LIVE · Nov 2026
+                                </span>
+                                <span class="text-xs text-slate-500 font-medium">Global USD Engine + Local EGP FX Engine</span>
+                            </div>
+                            <h3 class="text-lg sm:text-xl font-bold text-slate-900">
+                                Global Gold Driver Model &amp; 2-Engine EGP Predictor
+                            </h3>
+                            <p class="text-xs text-slate-500">
+                                Egypt 24K gold = (Global USD/oz ÷ 31.1035) × Sagha USD/EGP. Tracks US 10Y real yields, Fed cut pricing, DXY, central-bank floor, and Western ETF flows.
+                            </p>
+                        </div>
+
+                        <div class="flex flex-wrap items-center gap-3">
+                            <div class="flex items-center gap-1.5">
+                                <label for="macroGoldRewindSelect" class="text-[10px] font-bold uppercase tracking-wider text-slate-500">Snapshot:</label>
+                                <select id="macroGoldRewindSelect" aria-label="Select macro snapshot for Gold Lab"
+                                    class="px-2.5 py-1.5 rounded-lg text-xs font-mono bg-slate-50 border border-slate-200 text-slate-800 focus:outline-none focus:ring-2 focus:ring-amber-500"></select>
+                            </div>
+                            <div class="bg-slate-50 rounded-xl border border-amber-200 px-4 py-2.5 flex items-center gap-3">
+                                <div id="macroGoldScoreCircle"
+                                    class="w-12 h-12 rounded-full border-4 border-amber-200 bg-amber-50 flex items-center justify-center font-mono font-extrabold text-sm text-amber-700">
+                                    <span id="macroGoldScoreVal">50</span>
+                                </div>
+                                <div>
+                                    <div class="text-[10px] font-bold uppercase tracking-wider text-slate-400">Global Gold Score</div>
+                                    <div id="macroGoldStatusLabel" class="text-xs sm:text-sm font-bold text-amber-700">CONSTRUCTIVE</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- 2-Engine EGP Gold Matrix Callout -->
+                    <div id="macroGoldStanceBox" class="p-3.5 rounded-xl bg-amber-50/70 border border-amber-200 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+                        <div class="flex items-center gap-2 flex-wrap">
+                            <span class="text-[10px] font-bold uppercase tracking-wider text-slate-500">2-Engine EGP Gold Stance:</span>
+                            <span id="macroGoldStanceBadge" class="px-2.5 py-0.5 rounded-full text-xs font-bold border bg-amber-100 text-amber-800 border-amber-300">BALANCED HOLD</span>
+                        </div>
+                        <p id="macroGoldStanceDesc" class="text-xs text-slate-700"></p>
+                    </div>
+
+                    <!-- 5 Summary KPI Tiles -->
+                    <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-3">
+                        <div class="p-3.5 rounded-xl bg-slate-50 border border-slate-200">
+                            <div class="flex items-center justify-between gap-1">
+                                <span class="text-[10px] font-bold uppercase text-slate-500">Global Spot</span>
+                                <span id="macroGoldKpiDmaBadge" class="px-1.5 py-0.5 rounded text-[10px] font-mono bg-slate-100 text-slate-700">+0.9% 200D</span>
+                            </div>
+                            <div id="macroGoldKpiSpot" class="text-lg font-extrabold font-mono text-amber-700 mt-1">$3,893/oz</div>
+                        </div>
+                        <div class="p-3.5 rounded-xl bg-slate-50 border border-slate-200">
+                            <span class="text-[10px] font-bold uppercase text-slate-500 block">US 10Y Real Yield</span>
+                            <div id="macroGoldKpiRealYield" class="text-lg font-extrabold font-mono text-slate-900 mt-1">+1.75%</div>
+                        </div>
+                        <div class="p-3.5 rounded-xl bg-slate-50 border border-slate-200">
+                            <span class="text-[10px] font-bold uppercase text-slate-500 block">Fed Cuts (2Y − EFFR)</span>
+                            <div id="macroGoldKpiFedSpread" class="text-lg font-extrabold font-mono text-emerald-700 mt-1">-0.20%</div>
+                        </div>
+                        <div class="p-3.5 rounded-xl bg-slate-50 border border-slate-200">
+                            <span class="text-[10px] font-bold uppercase text-slate-500 block">US Dollar Index (DXY)</span>
+                            <div id="macroGoldKpiDxy" class="text-lg font-extrabold font-mono text-sky-700 mt-1">100.8</div>
+                        </div>
+                        <div class="p-3.5 rounded-xl bg-slate-50 border border-slate-200 col-span-2 sm:col-span-1">
+                            <span class="text-[10px] font-bold uppercase text-slate-500 block">CB / ETF Demand</span>
+                            <div id="macroGoldKpiCbEtf" class="text-sm font-extrabold font-mono text-indigo-700 mt-1.5">890t CB · +145t ETF</div>
+                        </div>
+                    </div>
+
+                    <!-- 5-Pillar Global Gold Diagnostic Grid -->
+                    <div id="macroGoldPillarsGrid" class="grid grid-cols-1 md:grid-cols-5 gap-3"></div>
+                </div>
+
+                <!-- Global Gold Drivers Chart -->
+                <div class="bg-white rounded-2xl border border-slate-200 p-5 sm:p-6 shadow-sm space-y-4">
+                    <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
+                        <div>
+                            <h3 class="text-base sm:text-lg font-bold text-slate-900">Global Gold (USD/oz) vs. Rate Expectations &amp; Structural Demand</h3>
+                            <p class="text-xs text-slate-500 mt-0.5">Compare spot USD gold against US real yields / Fed cut pricing or central-bank &amp; ETF tonnage (2016–2026).</p>
+                        </div>
+                        <button id="macroGoldChartModeBtn" type="button"
+                            class="px-3 py-1.5 rounded-lg text-xs font-semibold border border-amber-200 bg-amber-50 text-amber-800 hover:bg-amber-100 transition cursor-pointer shrink-0">
+                            Right Axis: Real Yield &amp; Fed Spread
+                        </button>
+                    </div>
+                    <div class="macro-chart-main">
+                        <canvas id="macroGoldDriversChart"></canvas>
+                    </div>
+                </div>
+
+                <!-- Interactive What-If Gold Scenario Simulator -->
+                <div id="macroGoldSimBox" class="bg-white rounded-2xl border border-slate-200 p-5 sm:p-6 shadow-sm space-y-4">
+                    <div class="flex flex-wrap items-center justify-between gap-2 pb-3 border-b border-slate-100">
+                        <div>
+                            <span class="px-2 py-0.5 rounded-md text-[10px] font-bold uppercase tracking-wider bg-indigo-50 text-indigo-700 border border-indigo-200">What-If Simulator</span>
+                            <h3 class="text-base sm:text-lg font-bold text-slate-900 mt-1">Test Fed Cut Cycles, DXY Shocks &amp; Central Bank Buying</h3>
+                        </div>
+                        <button id="macroGoldSimResetBtn" type="button"
+                            class="px-3 py-1.5 rounded-lg text-xs font-semibold bg-slate-100 text-slate-700 border border-slate-200 hover:bg-slate-200 transition cursor-pointer">
+                            Reset to Active Snapshot
+                        </button>
+                    </div>
+                    <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-3">
+                        <div>
+                            <label for="macroGoldSimRealYield" class="block text-[10px] font-bold uppercase text-slate-500 mb-1">10Y Real Yield (%)</label>
+                            <input id="macroGoldSimRealYield" type="number" step="0.1" value="1.75"
+                                class="w-full px-2.5 py-1.5 rounded-lg text-xs font-mono font-bold bg-slate-50 border border-slate-200 text-slate-900" />
+                        </div>
+                        <div>
+                            <label for="macroGoldSimFedSpread" class="block text-[10px] font-bold uppercase text-slate-500 mb-1">2Y − EFFR (%)</label>
+                            <input id="macroGoldSimFedSpread" type="number" step="0.05" value="-0.20"
+                                class="w-full px-2.5 py-1.5 rounded-lg text-xs font-mono font-bold bg-slate-50 border border-slate-200 text-slate-900" />
+                        </div>
+                        <div>
+                            <label for="macroGoldSimDxy" class="block text-[10px] font-bold uppercase text-slate-500 mb-1">DXY Index</label>
+                            <input id="macroGoldSimDxy" type="number" step="0.5" value="100.8"
+                                class="w-full px-2.5 py-1.5 rounded-lg text-xs font-mono font-bold bg-slate-50 border border-slate-200 text-slate-900" />
+                        </div>
+                        <div>
+                            <label for="macroGoldSimCbTonnes" class="block text-[10px] font-bold uppercase text-slate-500 mb-1">CB Buying (t/yr)</label>
+                            <input id="macroGoldSimCbTonnes" type="number" step="25" value="890"
+                                class="w-full px-2.5 py-1.5 rounded-lg text-xs font-mono font-bold bg-slate-50 border border-slate-200 text-slate-900" />
+                        </div>
+                        <div>
+                            <label for="macroGoldSimEtfTonnes" class="block text-[10px] font-bold uppercase text-slate-500 mb-1">ETF Flows (t/yr)</label>
+                            <input id="macroGoldSimEtfTonnes" type="number" step="25" value="145"
+                                class="w-full px-2.5 py-1.5 rounded-lg text-xs font-mono font-bold bg-slate-50 border border-slate-200 text-slate-900" />
+                        </div>
+                        <div>
+                            <label for="macroGoldSimUsdEgp" class="block text-[10px] font-bold uppercase text-slate-500 mb-1">Sagha USD/EGP</label>
+                            <input id="macroGoldSimUsdEgp" type="number" step="0.5" value="54.37"
+                                class="w-full px-2.5 py-1.5 rounded-lg text-xs font-mono font-bold bg-slate-50 border border-slate-200 text-slate-900" />
+                        </div>
+                    </div>
+                    <div class="p-3.5 rounded-xl bg-slate-50 border border-slate-200 grid grid-cols-1 sm:grid-cols-3 gap-3 text-xs font-mono">
+                        <div>
+                            <span class="text-[10px] text-slate-400 block uppercase">Simulated Global Gold Score</span>
+                            <strong id="macroGoldSimScoreVal" class="text-base text-amber-700">50/100</strong>
+                        </div>
+                        <div>
+                            <span class="text-[10px] text-slate-400 block uppercase">Regime Signal</span>
+                            <strong id="macroGoldSimStanceVal" class="text-base text-slate-900">CONSTRUCTIVE</strong>
+                        </div>
+                        <div>
+                            <span class="text-[10px] text-slate-400 block uppercase">Implied 24K Egypt Price (at Spot)</span>
+                            <strong id="macroGoldSimImpliedEgp" class="text-base text-emerald-700">6,806 EGP/g</strong>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- SUB-SECTION 6: APPENDIX — MACRO PLAYBOOK, GLOSSARY & FULL LEDGERS -->
             <div id="macro-sec-appendix" class="macro-subpanel hidden space-y-6">
                 <!-- Appendix Part A: Structured Macro Playbook & Key Lessons -->
                 <div class="bg-white rounded-2xl border border-slate-200 p-5 sm:p-6 shadow-sm space-y-5">
@@ -1542,6 +1703,7 @@
                                 macroMonthlySavings: Number(parsed.macroMonthlySavings) > 0 ? Number(parsed.macroMonthlySavings) : 20000,
                                 macroAssets: Array.isArray(parsed.macroAssets) && parsed.macroAssets.length ? parsed.macroAssets : null,
                                 macroLiquidity: Array.isArray(parsed.macroLiquidity) && parsed.macroLiquidity.length ? parsed.macroLiquidity : null,
+                                macroGoldGlobal: Array.isArray(parsed.macroGoldGlobal) && parsed.macroGoldGlobal.length ? parsed.macroGoldGlobal : null,
                                 macroKpis: parsed.macroKpis && typeof parsed.macroKpis === 'object' ? parsed.macroKpis : null,
                                 macroLastSync: parsed.macroLastSync || ''
                             };
@@ -1560,6 +1722,7 @@
                     macroMonthlySavings: 20000,
                     macroAssets: null,
                     macroLiquidity: null,
+                    macroGoldGlobal: null,
                     macroKpis: null,
                     macroLastSync: ''
                 };
@@ -3231,6 +3394,202 @@
                 });
             }
 
+            const MACRO_RAW_GOLD_GLOBAL_DATA = [
+                { idx: 0, date: 'Oct 2016', goldUsdOz: 1275, us10yRealYield: 0.05, us2yYield: 0.85, fedFundsRate: 0.40, dxy: 98.4, cbBuyingTonnes: 390, etfFlowsTonnes: 540, gold200DmaUsd: 1265 },
+                { idx: 1, date: 'Dec 2016', goldUsdOz: 1146, us10yRealYield: 0.50, us2yYield: 1.20, fedFundsRate: 0.54, dxy: 102.2, cbBuyingTonnes: 390, etfFlowsTonnes: 532, gold200DmaUsd: 1272 },
+                { idx: 2, date: 'Jun 2017', goldUsdOz: 1245, us10yRealYield: 0.48, us2yYield: 1.38, fedFundsRate: 1.04, dxy: 95.6, cbBuyingTonnes: 375, etfFlowsTonnes: 206, gold200DmaUsd: 1235 },
+                { idx: 3, date: 'Mar 2018', goldUsdOz: 1325, us10yRealYield: 0.68, us2yYield: 2.27, fedFundsRate: 1.51, dxy: 90.0, cbBuyingTonnes: 420, etfFlowsTonnes: 110, gold200DmaUsd: 1295 },
+                { idx: 4, date: 'Dec 2018', goldUsdOz: 1280, us10yRealYield: 0.98, us2yYield: 2.48, fedFundsRate: 2.27, dxy: 96.2, cbBuyingTonnes: 656, etfFlowsTonnes: 70, gold200DmaUsd: 1255 },
+                { idx: 5, date: 'Dec 2019', goldUsdOz: 1515, us10yRealYield: 0.15, us2yYield: 1.58, fedFundsRate: 1.55, dxy: 96.4, cbBuyingTonnes: 605, etfFlowsTonnes: 400, gold200DmaUsd: 1415 },
+                { idx: 6, date: 'Feb 2020', goldUsdOz: 1586, us10yRealYield: -0.25, us2yYield: 0.86, fedFundsRate: 1.58, dxy: 98.1, cbBuyingTonnes: 560, etfFlowsTonnes: 460, gold200DmaUsd: 1465 },
+                { idx: 7, date: 'May 2020', goldUsdOz: 1730, us10yRealYield: -0.45, us2yYield: 0.16, fedFundsRate: 0.05, dxy: 98.3, cbBuyingTonnes: 440, etfFlowsTonnes: 623, gold200DmaUsd: 1555 },
+                { idx: 8, date: 'Dec 2020', goldUsdOz: 1896, us10yRealYield: -1.06, us2yYield: 0.13, fedFundsRate: 0.09, dxy: 89.9, cbBuyingTonnes: 255, etfFlowsTonnes: 877, gold200DmaUsd: 1810 },
+                { idx: 9, date: 'Sep 2021', goldUsdOz: 1757, us10yRealYield: -0.87, us2yYield: 0.28, fedFundsRate: 0.08, dxy: 94.2, cbBuyingTonnes: 415, etfFlowsTonnes: -156, gold200DmaUsd: 1805 },
+                { idx: 10, date: 'Dec 2021', goldUsdOz: 1828, us10yRealYield: -1.04, us2yYield: 0.73, fedFundsRate: 0.08, dxy: 95.7, cbBuyingTonnes: 450, etfFlowsTonnes: -173, gold200DmaUsd: 1798 },
+                { idx: 11, date: 'Mar 2022', goldUsdOz: 1937, us10yRealYield: -0.52, us2yYield: 2.28, fedFundsRate: 0.20, dxy: 98.3, cbBuyingTonnes: 520, etfFlowsTonnes: 269, gold200DmaUsd: 1820 },
+                { idx: 12, date: 'Aug 2022', goldUsdOz: 1711, us10yRealYield: 0.65, us2yYield: 3.45, fedFundsRate: 2.33, dxy: 108.7, cbBuyingTonnes: 790, etfFlowsTonnes: -51, gold200DmaUsd: 1835 },
+                { idx: 13, date: 'Jun 2023', goldUsdOz: 1919, us10yRealYield: 1.61, us2yYield: 4.87, fedFundsRate: 5.08, dxy: 102.9, cbBuyingTonnes: 1082, etfFlowsTonnes: -130, gold200DmaUsd: 1855 },
+                { idx: 14, date: 'Dec 2023', goldUsdOz: 2063, us10yRealYield: 1.72, us2yYield: 4.23, fedFundsRate: 5.33, dxy: 101.3, cbBuyingTonnes: 1037, etfFlowsTonnes: -244, gold200DmaUsd: 1960 },
+                { idx: 15, date: 'Mar 2024', goldUsdOz: 2230, us10yRealYield: 1.88, us2yYield: 4.59, fedFundsRate: 5.33, dxy: 104.5, cbBuyingTonnes: 1040, etfFlowsTonnes: -210, gold200DmaUsd: 2005 },
+                { idx: 16, date: 'Jun 2024', goldUsdOz: 2326, us10yRealYield: 2.08, us2yYield: 4.71, fedFundsRate: 5.33, dxy: 105.9, cbBuyingTonnes: 1045, etfFlowsTonnes: -120, gold200DmaUsd: 2110 },
+                { idx: 17, date: 'Dec 2024', goldUsdOz: 2605, us10yRealYield: 2.24, us2yYield: 4.25, fedFundsRate: 4.48, dxy: 108.5, cbBuyingTonnes: 1045, etfFlowsTonnes: -7, gold200DmaUsd: 2450 },
+                { idx: 18, date: 'Dec 2025', goldUsdOz: 4363, us10yRealYield: 1.92, us2yYield: 3.85, fedFundsRate: 4.25, dxy: 99.4, cbBuyingTonnes: 960, etfFlowsTonnes: 285, gold200DmaUsd: 3620 },
+                { idx: 19, date: 'Feb 2026', goldUsdOz: 4100, us10yRealYield: 1.85, us2yYield: 3.72, fedFundsRate: 4.00, dxy: 100.2, cbBuyingTonnes: 930, etfFlowsTonnes: 220, gold200DmaUsd: 3780 },
+                { idx: 20, date: 'Apr 2026', goldUsdOz: 3980, us10yRealYield: 1.90, us2yYield: 3.78, fedFundsRate: 4.00, dxy: 101.8, cbBuyingTonnes: 910, etfFlowsTonnes: 185, gold200DmaUsd: 3840 },
+                { idx: 21, date: 'Jun 2026', goldUsdOz: 3920, us10yRealYield: 1.82, us2yYield: 3.68, fedFundsRate: 3.75, dxy: 101.0, cbBuyingTonnes: 900, etfFlowsTonnes: 160, gold200DmaUsd: 3880 },
+                { idx: 22, date: 'Nov 2026', goldUsdOz: 3893, us10yRealYield: 1.75, us2yYield: 3.55, fedFundsRate: 3.75, dxy: 100.8, cbBuyingTonnes: 890, etfFlowsTonnes: 145, gold200DmaUsd: 3860 }
+            ];
+
+            function getMacroGoldGlobalData() {
+                const raw = Array.isArray(state.macroGoldGlobal) && state.macroGoldGlobal.length ? state.macroGoldGlobal : MACRO_RAW_GOLD_GLOBAL_DATA;
+                return raw.map((d, i) => {
+                    const goldUsdOz = Number(d.goldUsdOz) || 0;
+                    const us10yRealYield = Number(d.us10yRealYield) || 0;
+                    const us2yYield = Number(d.us2yYield) || 0;
+                    const fedFundsRate = Number(d.fedFundsRate) || 0;
+                    const dxy = Number(d.dxy) || 100;
+                    const cbBuyingTonnes = Number(d.cbBuyingTonnes) || 0;
+                    const etfFlowsTonnes = Number(d.etfFlowsTonnes) || 0;
+                    const gold200DmaUsd = Number(d.gold200DmaUsd) || goldUsdOz;
+                    const fedSpread = d.fedSpread != null ? Number(d.fedSpread) : Number((us2yYield - fedFundsRate).toFixed(2));
+                    const dmaStretchPct = gold200DmaUsd > 0 ? Number((((goldUsdOz - gold200DmaUsd) / gold200DmaUsd) * 100).toFixed(1)) : 0;
+                    return {
+                        idx: d.idx != null ? Number(d.idx) : i,
+                        date: normalizeMacroMonthLabel(d.date, false),
+                        goldUsdOz,
+                        us10yRealYield,
+                        us2yYield,
+                        fedFundsRate,
+                        fedSpread,
+                        dxy,
+                        cbBuyingTonnes,
+                        etfFlowsTonnes,
+                        gold200DmaUsd,
+                        dmaStretchPct
+                    };
+                });
+            }
+
+            function computeGlobalGoldModel(goldPoint) {
+                const pt = goldPoint || {
+                    goldUsdOz: 3893, us10yRealYield: 1.75, us2yYield: 3.55, fedFundsRate: 3.75,
+                    fedSpread: -0.20, dxy: 100.8, cbBuyingTonnes: 890, etfFlowsTonnes: 145,
+                    gold200DmaUsd: 3860, dmaStretchPct: 0.9
+                };
+                const realYield = Number(pt.us10yRealYield) || 0;
+                const fedSpread = pt.fedSpread != null ? Number(pt.fedSpread) : Number(((Number(pt.us2yYield) || 0) - (Number(pt.fedFundsRate) || 0)).toFixed(2));
+                const dxy = Number(pt.dxy) || 100;
+                const cbTonnes = Number(pt.cbBuyingTonnes) || 0;
+                const etfTonnes = Number(pt.etfFlowsTonnes) || 0;
+                const dmaStretch = Number(pt.dmaStretchPct) || 0;
+
+                // 1. US 10Y Real Yield (0–25 pts)
+                const p1 = macroClamp(Math.round(((2.5 - realYield) / 3.7) * 25), 0, 25);
+                const p1Sig = p1 >= 16 ? 'GREEN' : p1 >= 9 ? 'AMBER' : 'RED';
+
+                // 2. Market Fed Cut Expectations: 2Y − Fed Funds (0–25 pts)
+                const p2 = macroClamp(Math.round(((1.25 - fedSpread) / 2.5) * 25), 0, 25);
+                const p2Sig = p2 >= 16 ? 'GREEN' : p2 >= 10 ? 'AMBER' : 'RED';
+
+                // 3. US Dollar Index DXY (0–20 pts)
+                const p3 = macroClamp(Math.round(((110 - dxy) / 20) * 20), 0, 20);
+                const p3Sig = p3 >= 13 ? 'GREEN' : p3 >= 7 ? 'AMBER' : 'RED';
+
+                // 4. Central Bank Structural Floor (0–20 pts)
+                const p4 = macroClamp(Math.round(((cbTonnes - 250) / 800) * 20), 0, 20);
+                const p4Sig = p4 >= 14 ? 'GREEN' : p4 >= 8 ? 'AMBER' : 'RED';
+
+                // 5. ETF Flows & 200-DMA Valuation (0–10 pts)
+                const etfPart = macroClamp(Math.round(((etfTonnes + 250) / 850) * 7), 0, 7);
+                const valPart = dmaStretch >= 20 ? 0 : dmaStretch >= 14 ? 1 : dmaStretch <= 3 ? 3 : 2;
+                const p5 = macroClamp(etfPart + valPart, 0, 10);
+                const p5Sig = p5 >= 7 ? 'GREEN' : p5 >= 4 ? 'AMBER' : 'RED';
+
+                const score = p1 + p2 + p3 + p4 + p5;
+                let band = 'HEADWIND';
+                let statusLabel = 'HEADWIND / CAUTION';
+                if (score >= 65) {
+                    band = 'BULLISH';
+                    statusLabel = 'STRONG GLOBAL TAILWIND';
+                } else if (score >= 45) {
+                    band = 'CONSTRUCTIVE';
+                    statusLabel = 'CONSTRUCTIVE / FLOORED';
+                }
+
+                const pillars = [
+                    {
+                        title: '1. 10Y Real Yield',
+                        score: p1,
+                        max: 25,
+                        sig: p1Sig,
+                        desc: `${realYield >= 0 ? '+' : ''}${realYield.toFixed(2)}% 10Y TIPS — ${realYield <= 0 ? 'negative real yields push capital into zero-yield bullion.' : realYield >= 1.8 ? 'high real yield creates rate competition.' : 'modest real yield drag.'}`
+                    },
+                    {
+                        title: '2. Fed Cut Pricing',
+                        score: p2,
+                        max: 25,
+                        sig: p2Sig,
+                        desc: `2Y − EFFR at ${fedSpread >= 0 ? '+' : ''}${fedSpread.toFixed(2)}% — ${fedSpread <= -0.3 ? 'bond market pricing meaningful Fed easing.' : fedSpread > 0.25 ? 'market pricing hikes / higher-for-longer.' : 'near-neutral Fed path.'}`
+                    },
+                    {
+                        title: '3. USD Index (DXY)',
+                        score: p3,
+                        max: 20,
+                        sig: p3Sig,
+                        desc: `DXY at ${dxy.toFixed(1)} — ${dxy < 96 ? 'weak USD tailwind lifts non-US bullion demand.' : dxy >= 104 ? 'strong USD creates global price friction.' : 'range-bound dollar.'}`
+                    },
+                    {
+                        title: '4. Central Bank Floor',
+                        score: p4,
+                        max: 20,
+                        sig: p4Sig,
+                        desc: `${Math.round(cbTonnes)}t/yr sovereign net buying — ${cbTonnes >= 750 ? 'heavy structural floor offsetting high US rates.' : 'moderate reserve diversification.'}`
+                    },
+                    {
+                        title: '5. ETFs & 200-DMA',
+                        score: p5,
+                        max: 10,
+                        sig: p5Sig,
+                        desc: `ETF ${etfTonnes >= 0 ? '+' : ''}${Math.round(etfTonnes)}t/yr · ${dmaStretch >= 0 ? '+' : ''}${dmaStretch.toFixed(1)}% vs 200D${dmaStretch >= 20 ? ' (stretched — pace entries)' : ''}.`
+                    }
+                ];
+
+                return { score, band, statusLabel, fedSpread, realYield, dxy, cbTonnes, etfTonnes, dmaStretch, pillars };
+            }
+
+            function computeTwoEngineGoldStance(globalModel, egyptSnapshot) {
+                const gScore = globalModel ? globalModel.score : 50;
+                const dmaStretch = globalModel ? globalModel.dmaStretch : 0;
+                const nfa = egyptSnapshot && egyptSnapshot.point ? Number(egyptSnapshot.point.nfa) : 0;
+                const ratio = egyptSnapshot && egyptSnapshot.point ? Number(egyptSnapshot.point.ratio) : 0;
+                const spread = egyptSnapshot ? Number(egyptSnapshot.spreadPct) : 0;
+                const cbeRate = egyptSnapshot ? Number(egyptSnapshot.cbeRate) : 20;
+
+                const egyptStressed = nfa < 0 || ratio >= 70 || Math.abs(spread) >= 10;
+                if (gScore >= 65 && egyptStressed && spread < 15) {
+                    return {
+                        label: 'DOUBLE TAILWIND (MAX DCA)',
+                        tone: 'emerald',
+                        desc: 'Global USD drivers are bullish AND Egypt external buffers show stress without extreme Sagha distortion — strong dual-engine setup for Gold.'
+                    };
+                }
+                if (spread >= 15 || dmaStretch >= 20) {
+                    return {
+                        label: 'PREMIUM GUARD (PACE ENTRIES)',
+                        tone: 'amber',
+                        desc: spread >= 15
+                            ? `Local Sagha price carries a +${spread.toFixed(1)}% FX distortion over Official — keep Gold exposure via DCA rather than paying full panic premium at once.`
+                            : `Global spot is stretched +${dmaStretch.toFixed(1)}% above its 200-DMA — stagger monthly Gold DCA entries rather than lump-summing.`
+                    };
+                }
+                if (gScore >= 60 && !egyptStressed) {
+                    return {
+                        label: 'GLOBAL-LED ACCUMULATION',
+                        tone: 'emerald',
+                        desc: 'Egypt FX is unified and NFAs are positive, so Gold gains depend mainly on Fed cuts / USD weakness — ideal for steady AZ-Gold / CI Gold fund DCA.'
+                    };
+                }
+                if (gScore < 45 && !egyptStressed && cbeRate >= 18) {
+                    return {
+                        label: 'CONSOLIDATION · CARRY COMPETES',
+                        tone: 'indigo',
+                        desc: 'Global gold faces rate/DXY headwinds while Egypt offers high unified T-bill carry — keep core Gold floor (~15–20%) and lean into EGP Fixed Income / EGX.'
+                    };
+                }
+                if (egyptStressed) {
+                    return {
+                        label: 'FX HEDGE MODE',
+                        tone: 'amber',
+                        desc: 'Global USD drivers are mixed, so Gold mainly acts as an EGP purchasing-power shield against NFA / carry vulnerabilities.'
+                    };
+                }
+                return {
+                    label: 'BALANCED HOLD (CORE DCA)',
+                    tone: 'amber',
+                    desc: 'Central-bank demand underpins spot prices while US real yields remain elevated and Egypt FX stays unified — maintain disciplined core allocation.'
+                };
+            }
+
             const MACRO_DEFAULT_KPIS = {
                 asOfLabel: 'As of Q4 2026 (Dec 2026) · 22-Year EGP Dataset · CBE, EGX 30 / CI30 & Bullion',
                 regimeDateBadge: 'Current Macro Regime · Dec 2026',
@@ -3256,6 +3615,7 @@
                 subtab: 'health',
                 rewindIdx: null,
                 showOfficialLag: false,
+                goldChartMode: 'rates',
                 liqEra: 'all',
                 wealthStartYear: 2005,
                 wealthScale: 'linear',
@@ -3726,6 +4086,7 @@
                 renderMacroForwardRealityBox(liq, idx, assets);
                 syncSaghaInputsFromPoint(point, isLatest, k);
                 renderMacroRecommendations();
+                if (macroState.subtab === 'gold') renderMacroGoldLab();
 
                 const syncLbl = document.getElementById('macroLastSyncLabel');
                 if (syncLbl) {
@@ -3770,17 +4131,19 @@
                     const data = await res.json();
                     if (data.error) throw new Error(data.error);
 
-                    const hasAssets = Array.isArray(data.assets) && data.assets.length > 0;
+                const hasAssets = Array.isArray(data.assets) && data.assets.length > 0;
                     const hasLiq = Array.isArray(data.liquidity) && data.liquidity.length > 0;
+                    const hasGoldGlobal = Array.isArray(data.goldGlobal) && data.goldGlobal.length > 0;
                     const hasKpis = data.kpis && typeof data.kpis === 'object' && Object.keys(data.kpis).length > 0;
 
-                    if (!hasAssets && !hasLiq && !hasKpis) {
+                    if (!hasAssets && !hasLiq && !hasGoldGlobal && !hasKpis) {
                         if (!silent) showToast('Sheet returned no macro data (check ?type=macro handler)');
                         return;
                     }
 
                     if (hasAssets) state.macroAssets = data.assets;
                     if (hasLiq) state.macroLiquidity = data.liquidity;
+                    if (hasGoldGlobal) state.macroGoldGlobal = data.goldGlobal;
                     if (hasKpis) state.macroKpis = data.kpis;
                     state.macroLastSync = data.lastUpdated ? String(data.lastUpdated) : new Date().toLocaleString();
                     saveState();
@@ -3850,7 +4213,10 @@
                 const spreadPct = isLatest
                     ? (liveOfficial > 0 ? ((liveImplied - liveOfficial) / liveOfficial) * 100 : 0)
                     : (Number(point.fxSpreadPct) || 0);
-                return { liq, assets, idx, isLatest, point, prevPoint, ptYear, assetRow, model, activeScore, cbeRate, spreadPct };
+                const goldGlobal = getMacroGoldGlobalData();
+                const goldPoint = goldGlobal.find(g => g.date === point.date) || goldGlobal[Math.min(idx, goldGlobal.length - 1)];
+                const goldModel = computeGlobalGoldModel(goldPoint);
+                return { liq, assets, idx, isLatest, point, prevPoint, ptYear, assetRow, model, activeScore, cbeRate, spreadPct, goldGlobal, goldPoint, goldModel };
             }
 
             function computeDynamicMacroAllocation(profileKey, snapshot) {
@@ -3921,6 +4287,22 @@
                     signals.push({ tone: 'emerald', text: `Resilient Regime (${activeScore}/100) · Tilt Growth/EGX` });
                 }
 
+                // 5. Global USD Gold Driver (Fed real yields, 2Y−EFFR, DXY, CB floor & 200-DMA)
+                const gModel = snapshot.goldModel;
+                const gPoint = snapshot.goldPoint;
+                if (gModel && gPoint) {
+                    if (gModel.score >= 68 && gPoint.dmaStretchPct < 20) {
+                        raw.gold += 5; raw.fixed -= 3; raw.usd -= 2;
+                        signals.push({ tone: 'amber', text: `Global Gold Tailwind (${gModel.score}/100) · Boost Gold` });
+                    } else if (gPoint.dmaStretchPct >= 20) {
+                        raw.gold -= 4; raw.fixed += 2; raw.egx += 2;
+                        signals.push({ tone: 'amber', text: `USD Gold Stretched (+${gPoint.dmaStretchPct.toFixed(1)}% vs 200-DMA) · Pace DCA` });
+                    } else if (gModel.score < 42) {
+                        raw.gold -= 4; raw.fixed += 2; raw.usd += 2;
+                        signals.push({ tone: 'indigo', text: `Global Gold Headwind (${gModel.score}/100) · Trim Gold` });
+                    }
+                }
+
                 // Guardrails per asset class
                 const bounds = { fixed: [10, 65], gold: [10, 45], egx: [5, 55], usd: [5, 35] };
                 const clamped = {};
@@ -3961,6 +4343,7 @@
             let macroVulnChartInstance = null;
             let macroWealthChartInstance = null;
             let macroDonutChartInstance = null;
+            let macroGoldDriversChartInstance = null;
 
             function macroFormatPct(val, includePlus = true) {
                 const sign = val > 0 && includePlus ? '+' : '';
@@ -4614,6 +4997,258 @@
                 });
             }
 
+            function updateMacroGoldDriversChart() {
+                const canvas = document.getElementById('macroGoldDriversChart');
+                if (!canvas) return;
+                const data = getMacroGoldGlobalData();
+                if (!data.length) return;
+                const theme = getMacroTheme();
+                const isRates = macroState.goldChartMode !== 'flows';
+
+                const modeBtn = document.getElementById('macroGoldChartModeBtn');
+                if (modeBtn) {
+                    modeBtn.textContent = isRates
+                        ? 'Right Axis: Real Yield & Fed Spread'
+                        : 'Right Axis: CB & ETF Tonnes';
+                }
+
+                const datasets = [
+                    {
+                        label: 'Global Gold (USD/oz)',
+                        data: data.map(d => d.goldUsdOz),
+                        borderColor: '#D97706',
+                        backgroundColor: 'rgba(217, 119, 6, 0.12)',
+                        borderWidth: 2.5,
+                        tension: 0.25,
+                        yAxisID: 'y',
+                        fill: true,
+                        pointRadius: 2.5
+                    }
+                ];
+
+                if (isRates) {
+                    datasets.push(
+                        {
+                            label: 'US 10Y Real Yield (%)',
+                            data: data.map(d => d.us10yRealYield),
+                            borderColor: '#E11D48',
+                            borderWidth: 2,
+                            borderDash: [5, 4],
+                            tension: 0.25,
+                            yAxisID: 'y1',
+                            pointRadius: 2
+                        },
+                        {
+                            label: '2Y − Fed Funds (%)',
+                            data: data.map(d => d.fedSpread),
+                            borderColor: '#10B981',
+                            borderWidth: 2,
+                            tension: 0.25,
+                            yAxisID: 'y1',
+                            pointRadius: 2
+                        }
+                    );
+                } else {
+                    datasets.push(
+                        {
+                            label: 'Central Bank Buying (t/yr)',
+                            data: data.map(d => d.cbBuyingTonnes),
+                            borderColor: '#4F46E5',
+                            borderWidth: 2.2,
+                            tension: 0.25,
+                            yAxisID: 'y1',
+                            pointRadius: 2
+                        },
+                        {
+                            label: 'Western ETF Flows (t/yr)',
+                            data: data.map(d => d.etfFlowsTonnes),
+                            borderColor: '#0EA5E9',
+                            borderWidth: 2,
+                            borderDash: [4, 3],
+                            tension: 0.25,
+                            yAxisID: 'y1',
+                            pointRadius: 2
+                        }
+                    );
+                }
+
+                if (macroGoldDriversChartInstance) macroGoldDriversChartInstance.destroy();
+                macroGoldDriversChartInstance = new Chart(canvas.getContext('2d'), {
+                    type: 'line',
+                    data: { labels: data.map(d => d.date), datasets },
+                    options: {
+                        responsive: true,
+                        maintainAspectRatio: false,
+                        interaction: { mode: 'index', intersect: false },
+                        plugins: {
+                            legend: { position: 'top', labels: { color: theme.tick, font: { family: 'monospace', size: 10 }, boxWidth: 12 } }
+                        },
+                        scales: {
+                            x: { ticks: { color: theme.tick, font: { size: 10 } }, grid: { display: false } },
+                            y: {
+                                type: 'linear',
+                                position: 'left',
+                                ticks: { color: '#D97706', font: { family: 'monospace', size: 10 }, callback: v => `$${v}` },
+                                grid: { color: theme.grid }
+                            },
+                            y1: {
+                                type: 'linear',
+                                position: 'right',
+                                ticks: {
+                                    color: theme.tick,
+                                    font: { family: 'monospace', size: 10 },
+                                    callback: v => isRates ? `${v}%` : `${v}t`
+                                },
+                                grid: { drawOnChartArea: false }
+                            }
+                        }
+                    }
+                });
+            }
+
+            function recalcGoldScenarioSim() {
+                const ryEl = document.getElementById('macroGoldSimRealYield');
+                const fsEl = document.getElementById('macroGoldSimFedSpread');
+                const dxyEl = document.getElementById('macroGoldSimDxy');
+                const cbEl = document.getElementById('macroGoldSimCbTonnes');
+                const etfEl = document.getElementById('macroGoldSimEtfTonnes');
+                const fxEl = document.getElementById('macroGoldSimUsdEgp');
+                const scoreEl = document.getElementById('macroGoldSimScoreVal');
+                const stanceEl = document.getElementById('macroGoldSimStanceVal');
+                const egpEl = document.getElementById('macroGoldSimImpliedEgp');
+                if (!ryEl || !scoreEl || !stanceEl || !egpEl) return;
+
+                const snap = getActiveMacroSnapshot();
+                const gSpot = snap && snap.goldPoint ? Number(snap.goldPoint.goldUsdOz) : 3893;
+                const gDma = snap && snap.goldPoint ? Number(snap.goldPoint.gold200DmaUsd) : 3860;
+                const dmaStretchPct = gDma > 0 ? Number((((gSpot - gDma) / gDma) * 100).toFixed(1)) : 0;
+
+                const simModel = computeGlobalGoldModel({
+                    goldUsdOz: gSpot,
+                    us10yRealYield: Number(ryEl.value) || 0,
+                    fedSpread: Number(fsEl ? fsEl.value : 0) || 0,
+                    dxy: Number(dxyEl ? dxyEl.value : 100) || 100,
+                    cbBuyingTonnes: Number(cbEl ? cbEl.value : 0) || 0,
+                    etfFlowsTonnes: Number(etfEl ? etfEl.value : 0) || 0,
+                    dmaStretchPct
+                });
+
+                const usdEgp = Number(fxEl ? fxEl.value : 54.37) || 54.37;
+                const implied24k = (gSpot / TROY_OZ_GRAMS) * usdEgp;
+
+                scoreEl.textContent = `${simModel.score}/100 (${simModel.band})`;
+                scoreEl.className = simModel.score >= 65
+                    ? 'text-base text-emerald-700'
+                    : simModel.score >= 45
+                        ? 'text-base text-amber-700'
+                        : 'text-base text-rose-600';
+                stanceEl.textContent = simModel.statusLabel;
+                egpEl.textContent = `${macroFormatNumber(Math.round(implied24k))} EGP/g`;
+            }
+
+            function renderMacroGoldLab() {
+                const snap = getActiveMacroSnapshot();
+                if (!snap || !snap.goldPoint || !snap.goldModel) return;
+                const { liq, idx, isLatest, point, spreadPct, goldPoint, goldModel } = snap;
+                const setText = (id, val) => {
+                    const el = document.getElementById(id);
+                    if (el && val != null) el.textContent = val;
+                };
+
+                const pill = document.getElementById('macroGoldModePill');
+                if (pill) {
+                    pill.textContent = `${isLatest ? 'LIVE' : 'REWIND'} · ${goldPoint.date}`;
+                    pill.className = isLatest
+                        ? 'px-2 py-0.5 rounded-full text-[10px] font-bold uppercase tracking-wider bg-emerald-50 text-emerald-700 border border-emerald-200'
+                        : 'px-2 py-0.5 rounded-full text-[10px] font-bold uppercase tracking-wider bg-amber-50 text-amber-800 border border-amber-200';
+                }
+
+                const sel = document.getElementById('macroGoldRewindSelect');
+                if (sel) {
+                    sel.innerHTML = liq.map((d, i) => {
+                        const suffix = i === liq.length - 1 ? ' · Live' : '';
+                        return `<option value="${i}" ${i === idx ? 'selected' : ''}>${escapeHtml(d.date)}${suffix}</option>`;
+                    }).join('');
+                    sel.value = String(idx);
+                }
+
+                const circle = document.getElementById('macroGoldScoreCircle');
+                const statusEl = document.getElementById('macroGoldStatusLabel');
+                if (circle) {
+                    circle.className = goldModel.score >= 65
+                        ? 'w-12 h-12 rounded-full border-4 border-emerald-200 bg-emerald-50 flex items-center justify-center font-mono font-extrabold text-sm text-emerald-700'
+                        : goldModel.score >= 45
+                            ? 'w-12 h-12 rounded-full border-4 border-amber-200 bg-amber-50 flex items-center justify-center font-mono font-extrabold text-sm text-amber-700'
+                            : 'w-12 h-12 rounded-full border-4 border-rose-200 bg-rose-50 flex items-center justify-center font-mono font-extrabold text-sm text-rose-700';
+                }
+                if (statusEl) {
+                    statusEl.className = goldModel.score >= 65
+                        ? 'text-xs sm:text-sm font-bold text-emerald-700'
+                        : goldModel.score >= 45
+                            ? 'text-xs sm:text-sm font-bold text-amber-700'
+                            : 'text-xs sm:text-sm font-bold text-rose-700';
+                }
+                setText('macroGoldScoreVal', String(goldModel.score));
+                setText('macroGoldStatusLabel', goldModel.statusLabel);
+
+                const stance = computeTwoEngineGoldStance(goldModel, snap);
+                const stanceBox = document.getElementById('macroGoldStanceBox');
+                const stanceBadge = document.getElementById('macroGoldStanceBadge');
+                const toneMap = {
+                    emerald: { box: 'p-3.5 rounded-xl bg-emerald-50/70 border border-emerald-200 flex flex-col sm:flex-row sm:items-center justify-between gap-2', badge: 'px-2.5 py-0.5 rounded-full text-xs font-bold border bg-emerald-100 text-emerald-800 border-emerald-300' },
+                    amber: { box: 'p-3.5 rounded-xl bg-amber-50/70 border border-amber-200 flex flex-col sm:flex-row sm:items-center justify-between gap-2', badge: 'px-2.5 py-0.5 rounded-full text-xs font-bold border bg-amber-100 text-amber-800 border-amber-300' },
+                    indigo: { box: 'p-3.5 rounded-xl bg-indigo-50/70 border border-indigo-200 flex flex-col sm:flex-row sm:items-center justify-between gap-2', badge: 'px-2.5 py-0.5 rounded-full text-xs font-bold border bg-indigo-100 text-indigo-800 border-indigo-300' }
+                };
+                const stCls = toneMap[stance.tone] || toneMap.amber;
+                if (stanceBox) stanceBox.className = stCls.box;
+                if (stanceBadge) {
+                    stanceBadge.className = stCls.badge;
+                    stanceBadge.textContent = stance.label;
+                }
+                setText('macroGoldStanceDesc', stance.desc);
+
+                setText('macroGoldKpiSpot', `$${macroFormatNumber(Math.round(goldPoint.goldUsdOz))}/oz`);
+                setText('macroGoldKpiDmaBadge', `${goldPoint.dmaStretchPct >= 0 ? '+' : ''}${goldPoint.dmaStretchPct.toFixed(1)}% 200D`);
+                setText('macroGoldKpiRealYield', `${goldPoint.us10yRealYield >= 0 ? '+' : ''}${goldPoint.us10yRealYield.toFixed(2)}%`);
+                setText('macroGoldKpiFedSpread', `${goldPoint.fedSpread >= 0 ? '+' : ''}${goldPoint.fedSpread.toFixed(2)}%`);
+                setText('macroGoldKpiDxy', goldPoint.dxy.toFixed(1));
+                setText('macroGoldKpiCbEtf', `${Math.round(goldPoint.cbBuyingTonnes)}t CB · ${goldPoint.etfFlowsTonnes >= 0 ? '+' : ''}${Math.round(goldPoint.etfFlowsTonnes)}t ETF`);
+
+                const pillarsEl = document.getElementById('macroGoldPillarsGrid');
+                if (pillarsEl) {
+                    const sigStyles = {
+                        GREEN: 'bg-emerald-50 border-emerald-200 text-emerald-800',
+                        AMBER: 'bg-amber-50 border-amber-200 text-amber-800',
+                        RED: 'bg-rose-50 border-rose-200 text-rose-800'
+                    };
+                    pillarsEl.innerHTML = goldModel.pillars.map(p => `
+                        <div class="p-3.5 rounded-xl border ${sigStyles[p.sig] || sigStyles.AMBER}">
+                            <div class="flex items-center justify-between gap-1 text-xs font-bold">
+                                <span>${escapeHtml(p.title)}</span>
+                                <span class="font-mono text-[11px] whitespace-nowrap">${p.score}/${p.max} · ${p.sig}</span>
+                            </div>
+                            <p class="text-[11px] text-slate-700 mt-1">${escapeHtml(p.desc)}</p>
+                        </div>
+                    `).join('');
+                }
+
+                // Populate What-If Simulator inputs with active snapshot values
+                const simMap = {
+                    macroGoldSimRealYield: goldPoint.us10yRealYield,
+                    macroGoldSimFedSpread: goldPoint.fedSpread,
+                    macroGoldSimDxy: goldPoint.dxy,
+                    macroGoldSimCbTonnes: goldPoint.cbBuyingTonnes,
+                    macroGoldSimEtfTonnes: goldPoint.etfFlowsTonnes,
+                    macroGoldSimUsdEgp: point ? (spreadPct >= 15 ? point.impliedUsdEgp : point.usdEgp) : 54.37
+                };
+                Object.keys(simMap).forEach(id => {
+                    const el = document.getElementById(id);
+                    if (el) el.value = simMap[id];
+                });
+                recalcGoldScenarioSim();
+                updateMacroGoldDriversChart();
+            }
+
             function renderMacroAppendixTable() {
                 const container = document.getElementById('macroAppendixTableContainer');
                 if (!container) return;
@@ -4725,13 +5360,15 @@
                     updateMacroPulseSpendSurplus();
                     syncMacroProfileButtons();
                     renderMacroRecommendations();
+                } else if (macroState.subtab === 'gold') {
+                    renderMacroGoldLab();
                 } else if (macroState.subtab === 'appendix') {
                     renderMacroAppendixTable();
                 }
             }
 
             function switchMacroSubtab(subtabName) {
-                const validSubtabs = ['health', 'liquidity', 'assets', 'recommendations', 'appendix'];
+                const validSubtabs = ['health', 'liquidity', 'assets', 'recommendations', 'gold', 'appendix'];
                 const target = validSubtabs.includes(subtabName) ? subtabName : 'health';
                 macroState.subtab = target;
 
@@ -4988,6 +5625,36 @@
                         });
                     }
                 });
+
+                const goldRewindSel = document.getElementById('macroGoldRewindSelect');
+                if (goldRewindSel) {
+                    goldRewindSel.addEventListener('change', (e) => {
+                        const liq = getMacroLiquidityData();
+                        const val = Number(e.target.value);
+                        macroState.rewindIdx = val >= liq.length - 1 ? null : val;
+                        renderMacroHealthKpis();
+                    });
+                }
+
+                const goldChartModeBtn = document.getElementById('macroGoldChartModeBtn');
+                if (goldChartModeBtn) {
+                    goldChartModeBtn.addEventListener('click', () => {
+                        macroState.goldChartMode = macroState.goldChartMode === 'rates' ? 'flows' : 'rates';
+                        updateMacroGoldDriversChart();
+                    });
+                }
+
+                ['macroGoldSimRealYield', 'macroGoldSimFedSpread', 'macroGoldSimDxy', 'macroGoldSimCbTonnes', 'macroGoldSimEtfTonnes', 'macroGoldSimUsdEgp'].forEach(id => {
+                    const el = document.getElementById(id);
+                    if (el) el.addEventListener('input', recalcGoldScenarioSim);
+                });
+
+                const goldSimResetBtn = document.getElementById('macroGoldSimResetBtn');
+                if (goldSimResetBtn) {
+                    goldSimResetBtn.addEventListener('click', () => {
+                        renderMacroGoldLab();
+                    });
+                }
                 syncOfficialLagButtons();
             }
 
