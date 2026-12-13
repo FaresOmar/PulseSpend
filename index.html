@@ -1089,21 +1089,39 @@
                             </p>
                         </div>
 
-                        <!-- Profile Selector Pills -->
-                        <div class="flex flex-wrap items-center gap-2" id="macroProfileSelector">
-                            <button type="button" data-macro-profile="conservative"
-                                class="macro-profile-btn px-3 py-1.5 rounded-lg text-xs font-semibold border transition cursor-pointer bg-slate-50 text-slate-600 border-slate-200 hover:bg-slate-100">
-                                Conservative (Capital Shield)
-                            </button>
-                            <button type="button" data-macro-profile="balanced"
-                                class="macro-profile-btn px-3 py-1.5 rounded-lg text-xs font-semibold border transition cursor-pointer bg-emerald-600 text-white border-emerald-600 shadow-sm">
-                                Balanced (Recommended)
-                            </button>
-                            <button type="button" data-macro-profile="growth"
-                                class="macro-profile-btn px-3 py-1.5 rounded-lg text-xs font-semibold border transition cursor-pointer bg-slate-50 text-slate-600 border-slate-200 hover:bg-slate-100">
-                                Growth (3–5+ Yr Horizon)
-                            </button>
+                        <!-- Profile Selector & Mode Toggle -->
+                        <div class="flex flex-col sm:flex-row sm:items-center gap-2 sm:justify-end">
+                            <div class="inline-flex items-center p-0.5 rounded-lg bg-slate-100 border border-slate-200 self-start sm:self-auto"
+                                role="group" aria-label="DCA Allocation Mode">
+                                <button id="macroDcaModeDynamicBtn" type="button"
+                                    class="px-2.5 py-1 rounded-md text-[11px] font-bold transition cursor-pointer bg-slate-900 text-white shadow-sm">
+                                    Macro-Tuned
+                                </button>
+                                <button id="macroDcaModeStaticBtn" type="button"
+                                    class="px-2.5 py-1 rounded-md text-[11px] font-semibold transition cursor-pointer text-slate-600 hover:text-slate-900">
+                                    Static Base
+                                </button>
+                            </div>
+                            <div class="flex flex-wrap items-center gap-2" id="macroProfileSelector">
+                                <button type="button" data-macro-profile="conservative"
+                                    class="macro-profile-btn px-3 py-1.5 rounded-lg text-xs font-semibold border transition cursor-pointer bg-slate-50 text-slate-600 border-slate-200 hover:bg-slate-100">
+                                    Conservative (Capital Shield)
+                                </button>
+                                <button type="button" data-macro-profile="balanced"
+                                    class="macro-profile-btn px-3 py-1.5 rounded-lg text-xs font-semibold border transition cursor-pointer bg-emerald-600 text-white border-emerald-600 shadow-sm">
+                                    Balanced (Recommended)
+                                </button>
+                                <button type="button" data-macro-profile="growth"
+                                    class="macro-profile-btn px-3 py-1.5 rounded-lg text-xs font-semibold border transition cursor-pointer bg-slate-50 text-slate-600 border-slate-200 hover:bg-slate-100">
+                                    Growth (3–5+ Yr Horizon)
+                                </button>
+                            </div>
                         </div>
+                    </div>
+
+                    <!-- Dynamic Macro Regime Signal Banner & Inline Time-Machine Selector -->
+                    <div id="macroDcaTuningBanner"
+                        class="p-3.5 sm:p-4 rounded-xl bg-slate-50 border border-slate-200 space-y-2.5">
                     </div>
 
                     <!-- Interactive Input + Donut + Bucket Breakdown -->
@@ -1520,6 +1538,7 @@
                                 sheetToken: parsed.sheetToken || '',
                                 lastSync: parsed.lastSync || '',
                                 macroProfile: parsed.macroProfile || 'balanced',
+                                macroDynamicDca: parsed.macroDynamicDca !== undefined ? Boolean(parsed.macroDynamicDca) : true,
                                 macroMonthlySavings: Number(parsed.macroMonthlySavings) > 0 ? Number(parsed.macroMonthlySavings) : 20000,
                                 macroAssets: Array.isArray(parsed.macroAssets) && parsed.macroAssets.length ? parsed.macroAssets : null,
                                 macroLiquidity: Array.isArray(parsed.macroLiquidity) && parsed.macroLiquidity.length ? parsed.macroLiquidity : null,
@@ -1537,6 +1556,7 @@
                     sheetToken: '',
                     lastSync: '',
                     macroProfile: 'balanced',
+                    macroDynamicDca: true,
                     macroMonthlySavings: 20000,
                     macroAssets: null,
                     macroLiquidity: null,
@@ -3670,6 +3690,7 @@
 
                 renderMacroForwardRealityBox(liq, idx, assets);
                 syncSaghaInputsFromPoint(point, isLatest, k);
+                renderMacroRecommendations();
 
                 const syncLbl = document.getElementById('macroLastSyncLabel');
                 if (syncLbl) {
@@ -3744,31 +3765,162 @@
                 conservative: {
                     label: 'Conservative (Capital Preservation)',
                     buckets: [
-                        { name: 'Fixed Income & Liquidity', pct: 55, color: '#6366F1', bg: 'bg-indigo-50 border-indigo-200 text-indigo-800', vehicles: '3M–12M Egyptian T-Bills, Daily Money Market Funds (AZ-Savings, BSecure), Bank CDs', role: 'Locks in ~20% nominal yield (~7.5% real) with daily/quarterly liquidity and minimal volatility.' },
-                        { name: 'Gold (24K / Gold Funds)', pct: 25, color: '#F59E0B', bg: 'bg-amber-50 border-amber-200 text-amber-800', vehicles: 'AZ-Gold / CI Gold Funds (monthly DCA) or 24K Bullion Bars (BTC / Selema for 3+ yr hold)', role: 'Long-term EGP purchasing-power shield (+21.7% CAGR since 2005).' },
-                        { name: 'EGX 30 Accumulating Fund', pct: 10, color: '#10B981', bg: 'bg-emerald-50 border-emerald-200 text-emerald-800', vehicles: 'CI30 (CI Capital EGX 30 Index Fund) or AZ-Equity via Thndr / Rumble / Bank', role: 'Captures dividend compounding (~4.5% gross yield) and rate-cut upside.' },
-                        { name: 'Hard Currency (USD)', pct: 10, color: '#0EA5E9', bg: 'bg-sky-50 border-sky-200 text-sky-800', vehicles: 'USD Money Market Funds, USD Bank Certificates, or Global S&P 500 ETFs', role: 'Emergency international liquidity buffer without idle paper-cash inflation drag.' }
+                        { key: 'fixed', name: 'Fixed Income & Liquidity', pct: 55, color: '#6366F1', bg: 'bg-indigo-50 border-indigo-200 text-indigo-800', vehicles: '3M–12M Egyptian T-Bills, Daily Money Market Funds (AZ-Savings, BSecure), Bank CDs', role: 'Locks in ~20% nominal yield (~7.5% real) with daily/quarterly liquidity and minimal volatility.' },
+                        { key: 'gold', name: 'Gold (24K / Gold Funds)', pct: 25, color: '#F59E0B', bg: 'bg-amber-50 border-amber-200 text-amber-800', vehicles: 'AZ-Gold / CI Gold Funds (monthly DCA) or 24K Bullion Bars (BTC / Selema for 3+ yr hold)', role: 'Long-term EGP purchasing-power shield (+21.7% CAGR since 2005).' },
+                        { key: 'egx', name: 'EGX 30 Accumulating Fund', pct: 10, color: '#10B981', bg: 'bg-emerald-50 border-emerald-200 text-emerald-800', vehicles: 'CI30 (CI Capital EGX 30 Index Fund) or AZ-Equity via Thndr / Rumble / Bank', role: 'Captures dividend compounding (~4.5% gross yield) and rate-cut upside.' },
+                        { key: 'usd', name: 'Hard Currency (USD)', pct: 10, color: '#0EA5E9', bg: 'bg-sky-50 border-sky-200 text-sky-800', vehicles: 'USD Money Market Funds, USD Bank Certificates, or Global S&P 500 ETFs', role: 'Emergency international liquidity buffer without idle paper-cash inflation drag.' }
                     ]
                 },
                 balanced: {
                     label: 'Balanced (Recommended Core)',
                     buckets: [
-                        { name: 'Fixed Income & Liquidity', pct: 40, color: '#6366F1', bg: 'bg-indigo-50 border-indigo-200 text-indigo-800', vehicles: '3M–12M Egyptian T-Bills & Daily Money Market Funds (AZ-Savings, BSecure)', role: 'Captures high positive real yields today and supplies dry powder to rebalance into dips.' },
-                        { name: 'Gold (24K / Gold Funds)', pct: 25, color: '#F59E0B', bg: 'bg-amber-50 border-amber-200 text-amber-800', vehicles: 'AZ-Gold / CI Gold Funds (zero masna\'eya spread for monthly DCA) + 24K Bars', role: 'Protects against sudden external shocks whenever Hot Money / NIR nears 70%+.' },
-                        { name: 'EGX 30 Accumulating Fund', pct: 25, color: '#10B981', bg: 'bg-emerald-50 border-emerald-200 text-emerald-800', vehicles: 'CI30 Open-Ended EGX 30 Index Fund (reinvests dividends net of 10% WHT)', role: 'Compounding growth engine (+17.8% CAGR since 2005) as CBE eases rates.' },
-                        { name: 'Hard Currency (USD)', pct: 10, color: '#0EA5E9', bg: 'bg-sky-50 border-sky-200 text-sky-800', vehicles: 'USD Money Market Funds or Global Index ETFs', role: 'Dedicated FX buffer for imported goods, travel, or external tail risks.' }
+                        { key: 'fixed', name: 'Fixed Income & Liquidity', pct: 40, color: '#6366F1', bg: 'bg-indigo-50 border-indigo-200 text-indigo-800', vehicles: '3M–12M Egyptian T-Bills & Daily Money Market Funds (AZ-Savings, BSecure)', role: 'Captures high positive real yields today and supplies dry powder to rebalance into dips.' },
+                        { key: 'gold', name: 'Gold (24K / Gold Funds)', pct: 25, color: '#F59E0B', bg: 'bg-amber-50 border-amber-200 text-amber-800', vehicles: 'AZ-Gold / CI Gold Funds (zero masna\'eya spread for monthly DCA) + 24K Bars', role: 'Protects against sudden external shocks whenever Hot Money / NIR nears 70%+.' },
+                        { key: 'egx', name: 'EGX 30 Accumulating Fund', pct: 25, color: '#10B981', bg: 'bg-emerald-50 border-emerald-200 text-emerald-800', vehicles: 'CI30 Open-Ended EGX 30 Index Fund (reinvests dividends net of 10% WHT)', role: 'Compounding growth engine (+17.8% CAGR since 2005) as CBE eases rates.' },
+                        { key: 'usd', name: 'Hard Currency (USD)', pct: 10, color: '#0EA5E9', bg: 'bg-sky-50 border-sky-200 text-sky-800', vehicles: 'USD Money Market Funds or Global Index ETFs', role: 'Dedicated FX buffer for imported goods, travel, or external tail risks.' }
                     ]
                 },
                 growth: {
                     label: 'Growth (3–5+ Year Horizon)',
                     buckets: [
-                        { name: 'EGX 30 Accumulating Fund', pct: 40, color: '#10B981', bg: 'bg-emerald-50 border-emerald-200 text-emerald-800', vehicles: 'CI30 Index Fund + USD-earning EGX exporters (fertilizers, petrochemicals, logistics)', role: 'Maximum equity compounding & reinvested dividends across rate-cutting cycles.' },
-                        { name: 'Gold (24K / Gold Funds)', pct: 25, color: '#F59E0B', bg: 'bg-amber-50 border-amber-200 text-amber-800', vehicles: '24K Bullion Bars (BTC / Selema) & Gold Mutual Funds', role: 'Uncorrelated macro hedge against currency devaluation waves.' },
-                        { name: 'Fixed Income & Liquidity', pct: 25, color: '#6366F1', bg: 'bg-indigo-50 border-indigo-200 text-indigo-800', vehicles: 'Daily Money Market Funds & 91-Day T-Bills', role: 'Tactical cash reserve deployed into EGX pullbacks (-10% to -15% dips).' },
-                        { name: 'Hard Currency (USD)', pct: 10, color: '#0EA5E9', bg: 'bg-sky-50 border-sky-200 text-sky-800', vehicles: 'USD Money Market Funds / Global ETFs', role: 'Hard-currency diversification anchor.' }
+                        { key: 'egx', name: 'EGX 30 Accumulating Fund', pct: 40, color: '#10B981', bg: 'bg-emerald-50 border-emerald-200 text-emerald-800', vehicles: 'CI30 Index Fund + USD-earning EGX exporters (fertilizers, petrochemicals, logistics)', role: 'Maximum equity compounding & reinvested dividends across rate-cutting cycles.' },
+                        { key: 'gold', name: 'Gold (24K / Gold Funds)', pct: 25, color: '#F59E0B', bg: 'bg-amber-50 border-amber-200 text-amber-800', vehicles: '24K Bullion Bars (BTC / Selema) & Gold Mutual Funds', role: 'Uncorrelated macro hedge against currency devaluation waves.' },
+                        { key: 'fixed', name: 'Fixed Income & Liquidity', pct: 25, color: '#6366F1', bg: 'bg-indigo-50 border-indigo-200 text-indigo-800', vehicles: 'Daily Money Market Funds & 91-Day T-Bills', role: 'Tactical cash reserve deployed into EGX pullbacks (-10% to -15% dips).' },
+                        { key: 'usd', name: 'Hard Currency (USD)', pct: 10, color: '#0EA5E9', bg: 'bg-sky-50 border-sky-200 text-sky-800', vehicles: 'USD Money Market Funds / Global ETFs', role: 'Hard-currency diversification anchor.' }
                     ]
                 }
             };
+
+            function getActiveMacroSnapshot() {
+                const liq = getMacroLiquidityData();
+                const assets = getMacroAssetData();
+                if (!liq.length) return null;
+                const k = Object.assign({}, MACRO_DEFAULT_KPIS, state.macroKpis || {});
+                const isLatest = macroState.rewindIdx === null || macroState.rewindIdx >= liq.length - 1;
+                const idx = isLatest ? liq.length - 1 : Math.max(0, macroState.rewindIdx);
+                const point = liq[idx];
+                const prevPoint = idx > 0 ? liq[idx - 1] : null;
+                const yrMatch = point.date.match(/\d{4}/);
+                const ptYear = yrMatch ? Number(yrMatch[0]) : 2026;
+                const assetRow = assets.find(a => a.year === ptYear) || assets[assets.length - 1];
+                const model = computeMacroHealthModel(point, prevPoint, assetRow);
+                const activeScore = (isLatest && state.macroKpis && state.macroKpis.healthScore != null)
+                    ? Number(k.healthScore)
+                    : model.score;
+                const cbeRate = assetRow ? Number(assetRow.cbeRate) : 20.0;
+                const liveOfficial = Number(k.officialUsdEgp) > 0 ? Number(k.officialUsdEgp) : point.usdEgp;
+                const liveImplied = (Number(k.gold24kEgp) > 0 && Number(k.goldUsdOz) > 0)
+                    ? Number((Number(k.gold24kEgp) / (Number(k.goldUsdOz) / TROY_OZ_GRAMS)).toFixed(2))
+                    : point.impliedUsdEgp;
+                const spreadPct = isLatest
+                    ? (liveOfficial > 0 ? ((liveImplied - liveOfficial) / liveOfficial) * 100 : 0)
+                    : (Number(point.fxSpreadPct) || 0);
+                return { liq, assets, idx, isLatest, point, prevPoint, ptYear, assetRow, model, activeScore, cbeRate, spreadPct };
+            }
+
+            function computeDynamicMacroAllocation(profileKey, snapshot) {
+                const prof = MACRO_PROFILES[profileKey] || MACRO_PROFILES.balanced;
+                const raw = {};
+                prof.buckets.forEach(b => { raw[b.key] = b.pct; });
+                const signals = [];
+
+                if (!snapshot || !snapshot.point) {
+                    return {
+                        buckets: prof.buckets.map(b => Object.assign({}, b, { basePct: b.pct, deltaPct: 0 })),
+                        signals,
+                        snapshot
+                    };
+                }
+
+                const { point, model, activeScore, cbeRate, spreadPct } = snapshot;
+                const nfa = Number(point.nfa) || 0;
+                const nfaDelta = model ? (Number(model.nfaDelta) || 0) : 0;
+                const ratio = Number(point.ratio) || 0;
+                const spread = Number(spreadPct) || 0;
+
+                // 1. Banking NFAs
+                if (nfa < -10) {
+                    raw.fixed -= 15; raw.gold += 8; raw.usd += 7;
+                    signals.push({ tone: 'rose', text: `Deep NFA Deficit (${macroFormatBillions(nfa, 1, true)}) · Fixed → Gold/USD` });
+                } else if (nfa < 0) {
+                    raw.fixed -= 10; raw.gold += 5; raw.usd += 5;
+                    signals.push({ tone: 'amber', text: `Negative NFAs (${macroFormatBillions(nfa, 1, true)}) · Trim Fixed → Gold/USD` });
+                } else if (nfa >= 10 && nfaDelta >= 0) {
+                    raw.fixed += 4; raw.egx += 3; raw.gold -= 4; raw.usd -= 3;
+                    signals.push({ tone: 'emerald', text: `Strong NFA Surplus (${macroFormatBillions(nfa, 1, true)}) · Support Fixed/EGX` });
+                }
+
+                // 2. Hot Money / NIR Crowding
+                if (ratio >= 75) {
+                    raw.fixed -= 10; raw.gold += 6; raw.usd += 4;
+                    signals.push({ tone: 'rose', text: `Crowded Carry (${ratio.toFixed(1)}% NIR) · Shift → Gold/USD` });
+                } else if (ratio >= 65) {
+                    raw.fixed -= 5; raw.gold += 3; raw.usd += 2;
+                    signals.push({ tone: 'amber', text: `Elevated Carry (${ratio.toFixed(1)}% NIR) · Hedge Fixed` });
+                } else if (ratio <= 50 && nfa >= 0) {
+                    raw.egx += 3; raw.fixed += 2; raw.gold -= 3; raw.usd -= 2;
+                    signals.push({ tone: 'emerald', text: `Low Carry Risk (${ratio.toFixed(1)}% NIR) · Lean EGX/Fixed` });
+                }
+
+                // 3. Sagha Gold-Implied FX Spread
+                if (spread >= 15) {
+                    raw.fixed -= 8; raw.usd += 5; raw.egx += 6; raw.gold -= 3;
+                    signals.push({ tone: 'rose', text: `Sagha FX Distortion (+${spread.toFixed(1)}%) — Gold Premium Guard` });
+                } else if (spread >= 5) {
+                    raw.fixed -= 5; raw.gold += 3; raw.usd += 2;
+                    signals.push({ tone: 'amber', text: `Sagha FX Premium (+${spread.toFixed(1)}%) · Hedge EGP` });
+                } else if (Math.abs(spread) < 5) {
+                    signals.push({ tone: 'emerald', text: `Unified FX (${spread >= 0 ? '+' : ''}${spread.toFixed(1)}% spread)` });
+                }
+
+                // 4. CBE Rate & Regime Momentum
+                if (cbeRate >= 18 && nfa >= 0 && Math.abs(spread) < 5) {
+                    raw.fixed += 6; raw.gold -= 3; raw.usd -= 3;
+                    signals.push({ tone: 'indigo', text: `High Unified Carry (${cbeRate.toFixed(2)}% CBE) · Favor Fixed` });
+                } else if (cbeRate <= 12 && nfa < 0) {
+                    raw.fixed -= 5; raw.gold += 3; raw.usd += 2;
+                    signals.push({ tone: 'rose', text: `Low Rate Under FX Stress (${cbeRate.toFixed(2)}% CBE)` });
+                }
+                if (activeScore >= 65 && nfa > 0 && ratio < 70) {
+                    raw.egx += 4; raw.gold -= 2; raw.usd -= 2;
+                    signals.push({ tone: 'emerald', text: `Resilient Regime (${activeScore}/100) · Tilt Growth/EGX` });
+                }
+
+                // Guardrails per asset class
+                const bounds = { fixed: [10, 65], gold: [10, 45], egx: [5, 55], usd: [5, 35] };
+                const clamped = {};
+                Object.keys(bounds).forEach(k => {
+                    clamped[k] = macroClamp(raw[k] || 0, bounds[k][0], bounds[k][1]);
+                });
+
+                // Bounded simplex normalization: keep every bucket inside [min, max] with exact integer sum = 100
+                const keys = Object.keys(clamped);
+                const sum = keys.reduce((s, k) => s + clamped[k], 0) || 100;
+                const floored = {};
+                keys.forEach(k => {
+                    floored[k] = macroClamp(Math.round((clamped[k] / sum) * 100), bounds[k][0], bounds[k][1]);
+                });
+                let diff = 100 - keys.reduce((s, k) => s + floored[k], 0);
+                while (diff !== 0) {
+                    const candidates = keys.filter(k => diff > 0 ? floored[k] < bounds[k][1] : floored[k] > bounds[k][0]);
+                    if (!candidates.length) break;
+                    candidates.sort((a, b) => diff > 0
+                        ? (bounds[b][1] - floored[b]) - (bounds[a][1] - floored[a])
+                        : (floored[b] - bounds[b][0]) - (floored[a] - bounds[a][0]));
+                    floored[candidates[0]] += diff > 0 ? 1 : -1;
+                    diff += diff > 0 ? -1 : 1;
+                }
+
+                return {
+                    buckets: prof.buckets.map(b => Object.assign({}, b, {
+                        basePct: b.pct,
+                        pct: floored[b.key],
+                        deltaPct: floored[b.key] - b.pct
+                    })),
+                    signals,
+                    snapshot
+                };
+            }
 
             let macroNfaChartInstance = null;
             let macroVulnChartInstance = null;
@@ -4253,28 +4405,144 @@
                 });
             }
 
+            function syncDcaModeButtons() {
+                const dynBtn = document.getElementById('macroDcaModeDynamicBtn');
+                const statBtn = document.getElementById('macroDcaModeStaticBtn');
+                const isDyn = state.macroDynamicDca !== false;
+                if (dynBtn) {
+                    dynBtn.className = isDyn
+                        ? 'px-2.5 py-1 rounded-md text-[11px] font-bold transition cursor-pointer bg-slate-900 text-white shadow-sm'
+                        : 'px-2.5 py-1 rounded-md text-[11px] font-semibold transition cursor-pointer text-slate-600 hover:text-slate-900';
+                }
+                if (statBtn) {
+                    statBtn.className = !isDyn
+                        ? 'px-2.5 py-1 rounded-md text-[11px] font-bold transition cursor-pointer bg-slate-900 text-white shadow-sm'
+                        : 'px-2.5 py-1 rounded-md text-[11px] font-semibold transition cursor-pointer text-slate-600 hover:text-slate-900';
+                }
+            }
+
             function renderMacroRecommendations() {
                 const cardsEl = document.getElementById('macroAllocationCards');
                 const donutCanvas = document.getElementById('macroAllocationDonutChart');
+                const bannerEl = document.getElementById('macroDcaTuningBanner');
                 if (!cardsEl || !donutCanvas) return;
 
-                const prof = MACRO_PROFILES[state.macroProfile] || MACRO_PROFILES.balanced;
+                syncDcaModeButtons();
+                const isDynamic = state.macroDynamicDca !== false;
+                const snapshot = getActiveMacroSnapshot();
+                const dyn = computeDynamicMacroAllocation(state.macroProfile, snapshot);
+                const activeBuckets = isDynamic
+                    ? dyn.buckets
+                    : dyn.buckets.map(b => Object.assign({}, b, { pct: b.basePct, deltaPct: 0 }));
+
+                if (bannerEl && snapshot && snapshot.point) {
+                    const { liq, assets, idx, isLatest, point, ptYear, model, activeScore } = snapshot;
+                    const modePillCls = isLatest
+                        ? 'bg-emerald-100 text-emerald-800 border-emerald-200'
+                        : 'bg-amber-100 text-amber-800 border-amber-200';
+                    const scoreCls = activeScore >= 65
+                        ? 'text-emerald-700'
+                        : activeScore >= 40
+                            ? 'text-amber-700'
+                            : 'text-rose-700';
+
+                    const rewindOpts = liq.map((d, i) => {
+                        const selAttr = i === idx ? 'selected' : '';
+                        const suffix = i === liq.length - 1 ? ' · Live' : ` (NFA ${macroFormatBillions(d.nfa, 1, true)})`;
+                        return `<option value="${i}" ${selAttr}>${escapeHtml(d.date)}${escapeHtml(suffix)}</option>`;
+                    }).join('');
+
+                    const pillToneCls = {
+                        emerald: 'bg-emerald-50 text-emerald-700 border-emerald-200',
+                        amber: 'bg-amber-50 text-amber-800 border-amber-200',
+                        rose: 'bg-rose-50 text-rose-700 border-rose-200',
+                        indigo: 'bg-indigo-50 text-indigo-700 border-indigo-200'
+                    };
+
+                    const signalsHtml = isDynamic
+                        ? (dyn.signals.length
+                            ? dyn.signals.map(s => `<span class="inline-flex items-center px-2 py-0.5 rounded-md text-[11px] font-medium border ${pillToneCls[s.tone] || pillToneCls.amber}">${escapeHtml(s.text)}</span>`).join('')
+                            : '<span class="text-[11px] text-slate-500">Neutral regime · Weights match baseline profile.</span>')
+                        : `<span class="text-[11px] text-slate-600">Static mode active — baseline weights locked. Switch to <strong>Macro-Tuned</strong> to apply ${dyn.signals.length} active regime signal${dyn.signals.length === 1 ? '' : 's'} (e.g. ${dyn.buckets.map(b => `${b.key.toUpperCase()} ${b.deltaPct >= 0 ? '+' : ''}${b.deltaPct}%`).join(', ')}).</span>`;
+
+                    let backtestHtml = '';
+                    if (!isLatest) {
+                        const nextYearRow = assets.find(a => a.year === ptYear + 1);
+                        if (nextYearRow) {
+                            const retMap = {
+                                fixed: Number(nextYearRow.cbeRate) || 0,
+                                gold: Number(nextYearRow.goldGain) || 0,
+                                egx: Number(nextYearRow.egxFundGain) || 0,
+                                usd: Number(nextYearRow.impliedUsdGain) || 0
+                            };
+                            const dynRet = dyn.buckets.reduce((s, b) => s + (b.pct / 100) * (retMap[b.key] || 0), 0);
+                            const baseRet = dyn.buckets.reduce((s, b) => s + (b.basePct / 100) * (retMap[b.key] || 0), 0);
+                            const alpha = dynRet - baseRet;
+                            const alphaCls = alpha >= 0 ? 'text-emerald-700' : 'text-rose-600';
+                            backtestHtml = `
+                                <div class="pt-2 border-t border-slate-200/80 flex flex-wrap items-center justify-between gap-2 text-xs">
+                                    <span class="font-semibold text-slate-700">1-Yr Forward Backtest (${nextYearRow.year} realized EGP returns):</span>
+                                    <span class="font-mono text-[11px] text-slate-700">
+                                        Macro-Tuned <strong class="text-slate-900">${macroFormatPct(dynRet)}</strong> vs Static <strong class="text-slate-700">${macroFormatPct(baseRet)}</strong>
+                                        · Alpha <strong class="${alphaCls}">${macroFormatPct(alpha)}</strong>
+                                    </span>
+                                </div>
+                            `;
+                        }
+                    }
+
+                    bannerEl.innerHTML = `
+                        <div class="flex flex-wrap items-center justify-between gap-2">
+                            <div class="flex flex-wrap items-center gap-2 text-xs">
+                                <span class="px-2 py-0.5 rounded-full text-[10px] font-bold uppercase tracking-wider border ${modePillCls}">${isLatest ? 'LIVE' : 'REWIND'} · ${escapeHtml(point.date)}</span>
+                                <span class="font-mono font-bold ${scoreCls}">Score ${activeScore}/100</span>
+                                <span class="text-slate-500 hidden sm:inline">· ${escapeHtml(model.regimeName)}</span>
+                            </div>
+                            <div class="flex items-center gap-1.5">
+                                <label for="macroDcaRewindSelect" class="text-[10px] font-bold uppercase tracking-wider text-slate-500">Test Point:</label>
+                                <select id="macroDcaRewindSelect" aria-label="Select macro snapshot for DCA tuning"
+                                    class="px-2 py-1 rounded-md text-[11px] font-mono bg-white border border-slate-200 text-slate-800 focus:outline-none focus:ring-2 focus:ring-emerald-500">
+                                    ${rewindOpts}
+                                </select>
+                            </div>
+                        </div>
+                        <div class="flex flex-wrap items-center gap-1.5">${signalsHtml}</div>
+                        ${backtestHtml}
+                    `;
+                }
+
                 const monthly = Math.max(0, Number(state.macroMonthlySavings) || 0);
 
-                cardsEl.innerHTML = prof.buckets.map(b => {
+                cardsEl.innerHTML = activeBuckets.map(b => {
                     const egpAmt = Math.round((monthly * b.pct) / 100);
+                    const baseAmt = Math.round((monthly * b.basePct) / 100);
+                    const diffAmt = egpAmt - baseAmt;
                     const annualAmt = egpAmt * 12;
+                    let deltaBadgeHtml = '';
+                    let baseDiffHtml = '';
+                    if (isDynamic && b.deltaPct !== 0) {
+                        const deltaCls = b.deltaPct > 0
+                            ? 'bg-emerald-100 text-emerald-800 border-emerald-200'
+                            : 'bg-rose-100 text-rose-700 border-rose-200';
+                        const sign = b.deltaPct > 0 ? '+' : '';
+                        deltaBadgeHtml = `<span class="px-1.5 py-0.5 rounded font-mono text-[11px] font-bold border ${deltaCls}">${sign}${b.deltaPct}%</span>`;
+                        baseDiffHtml = `<div class="mt-0.5 text-[10px] font-mono text-slate-500">Base: ${b.basePct}% (${diffAmt >= 0 ? '+' : '-'}${macroFormatNumber(Math.abs(diffAmt))} EGP/mo)</div>`;
+                    }
                     return `
                         <div class="p-4 rounded-xl border ${b.bg} flex flex-col justify-between space-y-2">
                             <div>
                                 <div class="flex items-center justify-between gap-2">
                                     <span class="text-xs font-extrabold uppercase tracking-wider">${b.name}</span>
-                                    <span class="px-2 py-0.5 rounded font-mono text-xs font-bold bg-white/80 border border-slate-200/70">${b.pct}%</span>
+                                    <div class="flex items-center gap-1 shrink-0">
+                                        ${deltaBadgeHtml}
+                                        <span class="px-2 py-0.5 rounded font-mono text-xs font-bold bg-white/80 border border-slate-200/70">${b.pct}%</span>
+                                    </div>
                                 </div>
                                 <div class="mt-2 flex items-baseline justify-between font-mono">
                                     <span class="text-xl font-extrabold text-slate-900 tabular-nums">${macroFormatNumber(egpAmt)} EGP<span class="text-xs font-normal text-slate-500">/mo</span></span>
                                     <span class="text-[11px] text-slate-500 tabular-nums">${macroFormatNumber(annualAmt)} EGP/yr</span>
                                 </div>
+                                ${baseDiffHtml}
                             </div>
                             <div class="text-[11px] text-slate-700 pt-2 border-t border-slate-200/80 space-y-1">
                                 <div><strong>Where to execute:</strong> ${b.vehicles}</div>
@@ -4289,10 +4557,10 @@
                 macroDonutChartInstance = new Chart(donutCanvas.getContext('2d'), {
                     type: 'doughnut',
                     data: {
-                        labels: prof.buckets.map(b => `${b.name} (${b.pct}%)`),
+                        labels: activeBuckets.map(b => `${b.name} (${b.pct}%)`),
                         datasets: [{
-                            data: prof.buckets.map(b => b.pct),
-                            backgroundColor: prof.buckets.map(b => b.color),
+                            data: activeBuckets.map(b => b.pct),
+                            backgroundColor: activeBuckets.map(b => b.color),
                             borderColor: '#FFFFFF',
                             borderWidth: 3
                         }]
@@ -4486,6 +4754,35 @@
                         renderMacroRecommendations();
                     });
                 });
+
+                const dcaDynBtn = document.getElementById('macroDcaModeDynamicBtn');
+                const dcaStatBtn = document.getElementById('macroDcaModeStaticBtn');
+                if (dcaDynBtn) {
+                    dcaDynBtn.addEventListener('click', () => {
+                        state.macroDynamicDca = true;
+                        saveState();
+                        renderMacroRecommendations();
+                    });
+                }
+                if (dcaStatBtn) {
+                    dcaStatBtn.addEventListener('click', () => {
+                        state.macroDynamicDca = false;
+                        saveState();
+                        renderMacroRecommendations();
+                    });
+                }
+
+                const dcaBannerEl = document.getElementById('macroDcaTuningBanner');
+                if (dcaBannerEl) {
+                    dcaBannerEl.addEventListener('change', (e) => {
+                        if (e.target && e.target.id === 'macroDcaRewindSelect') {
+                            const liq = getMacroLiquidityData();
+                            const val = Number(e.target.value);
+                            macroState.rewindIdx = val >= liq.length - 1 ? null : val;
+                            renderMacroHealthKpis();
+                        }
+                    });
+                }
 
                 const amtInput = document.getElementById('macroMonthlySavingsInput');
                 if (amtInput) {
