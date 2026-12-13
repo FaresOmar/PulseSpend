@@ -3157,6 +3157,41 @@
                 { idx: 22, date: 'Nov 2026', shortLabel: 'Nov 26', era: 'post24', nir: 57.57, nfa: 19.8, hotMoney: 35.2, usdEgp: 49.20, goldEgp: 6158, goldUsdOz: 3893, context: 'Record $57.57B NIR & +$19.8B banking NFA surplus (after Aug 2026 $31.2B 6-yr peak)' }
             ];
 
+            function normalizeMacroMonthLabel(raw, short = false) {
+                const s = String(raw || '').trim();
+                if (!s) return '';
+                const months = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+                // Already "Nov 2026" or "Nov 26"
+                const mShort = s.match(/^([A-Za-z]{3})\s+(\d{2}|\d{4})$/);
+                if (mShort) {
+                    const mon = mShort[1].charAt(0).toUpperCase() + mShort[1].slice(1).toLowerCase();
+                    const yr = mShort[2].length === 2 ? `20${mShort[2]}` : mShort[2];
+                    return short ? `${mon} ${yr.slice(-2)}` : `${mon} ${yr}`;
+                }
+                // JS Date.toString(): "Sun Nov 01 2026 00:00:00 GMT+0200 (...)"
+                const mJsDate = s.match(/^[A-Za-z]{3}\s+([A-Za-z]{3})\s+\d{1,2}\s+(\d{4})\b/);
+                if (mJsDate) {
+                    const mon = mJsDate[1].charAt(0).toUpperCase() + mJsDate[1].slice(1).toLowerCase();
+                    const yr = mJsDate[2];
+                    return short ? `${mon} ${yr.slice(-2)}` : `${mon} ${yr}`;
+                }
+                // ISO date: "2026-11-01..."
+                const mIso = s.match(/^(\d{4})-(\d{2})/);
+                if (mIso) {
+                    const mi = Number(mIso[2]) - 1;
+                    if (mi >= 0 && mi < 12) {
+                        return short ? `${months[mi]} ${mIso[1].slice(-2)}` : `${months[mi]} ${mIso[1]}`;
+                    }
+                }
+                const parsed = new Date(s);
+                if (!isNaN(parsed.getTime())) {
+                    const mon = months[parsed.getMonth()];
+                    const yr = String(parsed.getFullYear());
+                    return short ? `${mon} ${yr.slice(-2)}` : `${mon} ${yr}`;
+                }
+                return s;
+            }
+
             function getMacroLiquidityData() {
                 const raw = Array.isArray(state.macroLiquidity) && state.macroLiquidity.length ? state.macroLiquidity : MACRO_RAW_LIQUIDITY_DATA;
                 return raw.map((d, i) => {
@@ -3177,8 +3212,8 @@
                         : 0;
                     return {
                         idx: d.idx != null ? Number(d.idx) : i,
-                        date: String(d.date || ''),
-                        shortLabel: String(d.shortLabel || d.date || ''),
+                        date: normalizeMacroMonthLabel(d.date, false),
+                        shortLabel: normalizeMacroMonthLabel(d.shortLabel || d.date, true),
                         era: String(d.era || 'post24'),
                         nir,
                         nfa,

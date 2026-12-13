@@ -76,7 +76,13 @@ function readMacroTableSheet_(sheet, numericKeys) {
       const h = headers[c];
       if (!h) continue;
       const val = rowArr[c];
-      obj[h] = numSet[h] ? Number(val) : String(val == null ? '' : val);
+      if (numSet[h]) {
+        obj[h] = Number(val);
+      } else if (val instanceof Date) {
+        obj[h] = Utilities.formatDate(val, sheet.getParent().getSpreadsheetTimeZone(), h === 'shortLabel' ? 'MMM yy' : 'MMM yyyy');
+      } else {
+        obj[h] = String(val == null ? '' : val);
+      }
     }
     rows.push(obj);
   }
